@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>셀러 계산기 시제품</title>
+<meta name="claude:search" content="온라인 셀러와 개인사업자를 위한 계산기 시제품입니다. 마진율과 목표 마진 판매가 역산, 오픈마켓 수수료와 정산 예정액(스마트스토어·쿠팡·11번가·G마켓·옥션·오늘의집·토스쇼핑·카카오쇼핑 선택), 위탁 판매 최대 공급가 역산, 부가세와 공급가액 계산, 광고 ROAS와 손익분기 ROAS, 할인·쿠폰 후 마진, 월 고정비 손익분기 판매량, 원가율·마크업 변환, 반품률 반영 마진, 목표 매출에 필요한 주문·방문자 수, 묶음·세트 상품 원가와 마진, 간이과세 기준 금액 확인, 매출 구간별 카드 수수료, 재고 발주 시점과 적정 발주량, 시급·월급 환산과 주휴수당·최저임금 확인, 광고 클릭률·클릭당 비용·손익분기 CPC, 원가 인상 시 새 판매가, 재고회전율과 재고일수, 1개에 원하는 금액을 남기는 판매가, 마켓 두 곳 수수료 비교, 부가세 예상 납부액, 해외 소싱 수입 원가(관세·수입 부가세), 택배 부피무게, 용량당 단가 비교, 4대보험료와 총 인건비, 종합소득세, 프리랜서 3.3% 원천징수, 퇴직금, 연차 일수, 대출 월 상환액을 숫자를 넣는 즉시 큰 글씨로 보여 줍니다. 마진 계산기, 수수료 계산기, 토스쇼핑 수수료 계산기, 부가세 계산기, ROAS 계산기, 할인율 계산기, 손익분기점 계산기, 반품률 계산기, 전환율 계산기, 간이과세자 기준 계산기, 카드수수료 계산기, 발주량 계산기, 월급 계산기, CPC 계산기, CTR 계산기, 원가 인상 판매가 계산기, 재고회전율 계산기, 판매가 계산기, 오픈마켓 수수료 비교, 부가세 납부액 계산기, 관부가세 계산기, 수입 원가 계산기, 부피무게 계산기, 단가 비교 계산기, 4대보험 계산기, 종합소득세 계산기, 3.3% 계산기, 퇴직금 계산기, 연차 계산기, 대출 이자 계산기와 비슷한 도구입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 계산 도구 — 신문 그래픽 데스크처럼 숫자가 주인공, 군더더기 없음
+   IDEA: 셀러 책상 위 영수증 계산 — 입력 아래로 결과가 크게 찍힌다
+   PICTURE: 결과 숫자 자체(이익·판매가·세액·ROAS)를 크게, 구성 막대 1개
+   COLOUR and TYPE: Night desk — 자두빛 검정 바탕, 흰 글자, 로즈 강조, 더스크 보조 / Inter Tight + Noto Sans KR
+   LAYOUT: 상단 탭(폰은 계산기 고르기 1칸) → 한 줄 설명 → 좌 입력 / 우 결과(PC는 결과 고정, 폰은 결과가 화면 밖이면 아래 결과 막대)
+   v0.8 (12/10): 고객 편의 점검 TOP5 반영 / v0.9 (12/10): 판매가(이익 금액)·마켓 비교·부가세 납부액 추가
+   v0.10 (12/10): 수입 원가·부피무게·단가 비교 추가, ?embed=1 끼워 넣기 모드(제목·탭·고르기 숨김, #주소 탭만)
+   v0.12 (12/10 23시): 3.3% 원천징수·퇴직금·연차·대출 상환 탭 추가(계산기 30개)
+   v0.11 (12/10): 4대보험·종합소득세 탭 추가 · ?t=탭 이름으로도 열기(끼워 넣을 때 부모 페이지가 #주소로 스크롤되지 않게) · 디자인 기준(선명·입체감·완성도) — 브랜드 표식, 겹친 배경 빛, 카드 그림자·윗면 하이라이트, 결과 카드, 버튼 그라데이션·눌림, 입력칸 안쪽 그림자, 막대 광택 */
+:root{color-scheme:dark;--bg:#170d1c;--card:#271830;--card2:#1f1326;--line:#3f2d4a;--ink:#fff;--mut:#d2c3de;--rose:#ff8fa3;--rose2:#ff6f8c;--dusk:#8f7aa8;--good:#9fe3c1;
+  --sh:0 1px 0 rgba(255,255,255,.06) inset,0 10px 30px -8px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.35);
+  --ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.6 "Noto Sans KR","Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 520px at 85% -120px,rgba(255,111,140,.22),transparent 70%),radial-gradient(700px 480px at -10% 30%,rgba(143,122,168,.20),transparent 70%),linear-gradient(180deg,#1d1124 0%,var(--bg) 420px);background-attachment:fixed;min-height:100vh}
+.band{padding:clamp(20px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.mark{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font:700 24px/1 "Inter Tight",sans-serif;color:#2a0f1c;
+  background:linear-gradient(145deg,#ffc2cd 0%,var(--rose) 45%,var(--rose2) 100%);box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 -3px 0 rgba(120,20,50,.35) inset,0 8px 18px -4px rgba(255,111,140,.55)}
+h1{font:700 clamp(28px,5vw,44px)/1.1 "Inter Tight","Noto Sans KR",sans-serif;margin:0;text-wrap:balance;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.sub{color:var(--mut);margin:0 0 20px;font-size:17px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{min-height:48px;padding:0 18px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,#2d1d37,#22152a);color:var(--ink);font:500 17px "Noto Sans KR",sans-serif;cursor:pointer;
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 3px 8px -2px rgba(0,0,0,.5);transition:transform .15s var(--ease),box-shadow .15s var(--ease),background .15s}
+.tabs button:hover{background:linear-gradient(180deg,#38254a,#2a1a33)}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,#ffb1bf,var(--rose) 55%,var(--rose2));color:#2a0f1c;border-color:#ffb1bf;font-weight:700;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px -4px rgba(255,111,140,.6)}
+.tabs button:active,.seg button:active,.copy:active{transform:translateY(2px);box-shadow:0 1px 2px rgba(0,0,0,.5) inset}
+.pick{display:none;margin:0 0 14px}
+.pick label{margin:0 0 6px}
+.pick select{font-weight:700;border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,143,163,.15),0 6px 16px -6px rgba(0,0,0,.6)}
+.desc{margin:0 0 22px;padding:12px 16px;border-left:4px solid var(--rose);background:linear-gradient(90deg,rgba(255,143,163,.12),rgba(39,24,48,.9) 40%);border-radius:0 14px 14px 0;font-size:17px;box-shadow:var(--sh)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.calc{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+.calc.on{display:grid;animation:rise .28s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.calc.on{animation:none}*{transition:none!important}}
+.inp,.out{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--sh)}
+.out{position:relative;overflow:hidden;border-color:#5a3d63;background:radial-gradient(420px 220px at 100% 0%,rgba(255,143,163,.16),transparent 70%),linear-gradient(180deg,#2c1a35,var(--card2))}
+label{display:block;font-size:17px;font-weight:500;margin:14px 0 6px}
+label:first-child{margin-top:0}
+.hint{display:block;color:var(--mut);font-size:14px;font-weight:400}
+input,select{width:100%;min-height:52px;font:500 20px "Inter Tight","Noto Sans KR",sans-serif;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:#110914;color:var(--ink);text-align:right;
+  box-shadow:0 2px 6px rgba(0,0,0,.55) inset,0 1px 0 rgba(255,255,255,.05);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--rose);box-shadow:0 2px 6px rgba(0,0,0,.55) inset,0 0 0 3px rgba(255,143,163,.18)}
+select{text-align:left;font-size:18px}
+.pair{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;padding:4px;border-radius:14px;background:#110914;box-shadow:0 2px 6px rgba(0,0,0,.55) inset}
+.seg button{flex:1 1 120px;min-height:46px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--mut);font:500 16px "Noto Sans KR",sans-serif;cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,#3a2646,#2c1c36);border-color:var(--rose);color:var(--ink);font-weight:700;box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 4px 10px -3px rgba(0,0,0,.6)}
+.mknote{margin-top:10px;padding:12px 14px;border-radius:12px;background:#110914;color:var(--mut);font-size:15px;line-height:1.55;box-shadow:0 2px 6px rgba(0,0,0,.45) inset}
+.mknote b{color:var(--ink)}
+.mknote a{color:var(--mut)}
+.big{font:700 clamp(44px,9vw,76px)/1 "Inter Tight",sans-serif;white-space:nowrap;margin:8px 0 6px;letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fff 30%,#f1e4f7);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(0,0,0,.45))}
+.big.neg{background:linear-gradient(180deg,#ffc0cb,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big.txt{font-size:clamp(32px,7vw,52px);white-space:normal;font-family:"Noto Sans KR",sans-serif;letter-spacing:0}
+.cap{color:var(--mut);font-size:16px}
+.rows{margin:20px 0 0;border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:17px}
+.rows b{font:700 19px "Inter Tight",sans-serif;white-space:nowrap}
+.bar{position:relative;display:flex;height:20px;border-radius:10px;overflow:hidden;margin:18px 0 8px;background:var(--line);box-shadow:0 2px 4px rgba(0,0,0,.5) inset}
+.bar::after{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none}
+.bar i{display:block;height:100%;transition:width .3s var(--ease)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mut);font-size:14px}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.copy{margin-top:16px;min-height:48px;width:100%;border-radius:14px;border:1px solid var(--dusk);background:linear-gradient(180deg,#2f1f39,#241630);color:var(--ink);font:500 16px "Noto Sans KR",sans-serif;cursor:pointer;
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 4px 10px -4px rgba(0,0,0,.6);transition:transform .15s var(--ease),box-shadow .15s}
+.copy.main{background:linear-gradient(180deg,#ffb1bf,var(--rose) 50%,var(--rose2));border-color:#ffb1bf;color:#2a0f1c;font-weight:700;font-size:17px;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 -3px 0 rgba(140,20,60,.25) inset,0 10px 22px -8px rgba(255,111,140,.7)}
+.copy.main+.copy{margin-top:10px}
+.src{margin-top:14px;color:var(--mut);font-size:14px}
+.src a{color:var(--mut)}
+.note{margin-top:28px;padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,#1d1224,#140b18);border:1px solid var(--line);color:var(--mut);font-size:15px;box-shadow:var(--sh)}
+.note b{color:var(--ink)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(44,26,53,.96),rgba(31,19,38,.98));border-top:2px solid var(--rose);box-shadow:0 -10px 24px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dock.on{display:flex}
+.dock span{color:var(--mut);font-size:15px;line-height:1.3}
+.dock b{font:700 28px "Inter Tight",sans-serif;white-space:nowrap}
+.dock b.neg{color:var(--rose)}
+body.embed h1,body.embed .brand,body.embed .sub,body.embed .tabs,body.embed .pick{display:none!important}
+body.embed .band{padding-top:16px}
+@media(min-width:601px){.out{position:sticky;top:16px;align-self:start}}
+@media(max-width:600px){.tabs{display:none}.pick{display:block}.calc.on{grid-template-columns:minmax(0,1fr)}.out{order:-1}.inp,.out{padding:18px;border-radius:18px}.big{font-size:clamp(40px,12vw,56px)}.big.txt{font-size:clamp(28px,8vw,40px)}body{padding-bottom:84px}.mark{width:40px;height:40px;font-size:22px}}
+</style>
+</head>
+<body>
+<main class="band">
+<div class="brand"><span class="mark" aria-hidden="true">%</span><h1>셀러 계산기</h1></div>
+<p class="sub">숫자를 넣으면 바로 계산됩니다. 흔한 값이 미리 들어 있으니 내 숫자만 바꾸세요. 금액은 원, 부가세 포함 기준입니다.</p>
+<div class="pick"><label for="pick">계산기 고르기</label><select id="pick"></select></div>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="margin">마진</button>
+<button role="tab" aria-selected="false" data-t="fee">수수료</button>
+<button role="tab" aria-selected="false" data-t="supply">공급가</button>
+<button role="tab" aria-selected="false" data-t="vat">부가세</button>
+<button role="tab" aria-selected="false" data-t="roas">ROAS</button>
+<button role="tab" aria-selected="false" data-t="disc">할인</button>
+<button role="tab" aria-selected="false" data-t="bep">손익분기</button>
+<button role="tab" aria-selected="false" data-t="mk">원가율</button>
+<button role="tab" aria-selected="false" data-t="ret">반품률</button>
+<button role="tab" aria-selected="false" data-t="goal">목표매출</button>
+<button role="tab" aria-selected="false" data-t="set">세트원가</button>
+<button role="tab" aria-selected="false" data-t="simple">간이과세</button>
+<button role="tab" aria-selected="false" data-t="card">카드수수료</button>
+<button role="tab" aria-selected="false" data-t="stock">발주량</button>
+<button role="tab" aria-selected="false" data-t="wage">시급·월급</button>
+<button role="tab" aria-selected="false" data-t="adc">광고 클릭</button>
+<button role="tab" aria-selected="false" data-t="raise">원가 인상</button>
+<button role="tab" aria-selected="false" data-t="turn">재고회전</button>
+<button role="tab" aria-selected="false" data-t="tp">판매가</button>
+<button role="tab" aria-selected="false" data-t="cmp">마켓 비교</button>
+<button role="tab" aria-selected="false" data-t="vdue">부가세 납부액</button>
+<button role="tab" aria-selected="false" data-t="imp">수입 원가</button>
+<button role="tab" aria-selected="false" data-t="vol">부피무게</button>
+<button role="tab" aria-selected="false" data-t="unit">단가 비교</button>
+<button role="tab" aria-selected="false" data-t="ins">4대보험</button>
+<button role="tab" aria-selected="false" data-t="itax">종합소득세</button>
+<button role="tab" aria-selected="false" data-t="wht">3.3% 원천징수</button>
+<button role="tab" aria-selected="false" data-t="sev">퇴직금</button>
+<button role="tab" aria-selected="false" data-t="leave">연차</button>
+<button role="tab" aria-selected="false" data-t="loan">대출 상환</button>
+</div>
+<p class="desc" id="desc"></p>
+
+<section class="calc on" id="margin">
+<div class="inp">
+<label for="m_p">판매가<span class="hint">고객이 결제하는 금액(부가세 포함)</span></label><input id="m_p" inputmode="numeric" value="29,900">
+<label for="m_c">매입 원가<span class="hint">상품 1개 매입가(부가세 포함)</span></label><input id="m_c" inputmode="numeric" value="12,000">
+<label for="m_s">판매자 부담 배송비·포장비</label><input id="m_s" inputmode="numeric" value="3,000">
+<label for="m_f">플랫폼 수수료율 합계 (%)<span class="hint">판매·결제 수수료를 직접 입력(부가세 포함 요율)</span></label><input id="m_f" inputmode="decimal" value="6">
+<label>과세 유형<span class="hint">일반과세자는 납부할 부가세를 빼고 계산</span></label>
+<div class="seg" id="m_tax"><button aria-pressed="true" data-v="gen">일반과세자</button><button aria-pressed="false" data-v="none">부가세 미반영</button></div>
+<label for="m_t">목표 마진율 (%) · 선택<span class="hint">이 마진을 남기려면 얼마에 팔아야 하는지 역산</span></label><input id="m_t" inputmode="decimal" value="30">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">1개 팔면 남는 돈</div>
+<div class="big" id="m_out">0원</div>
+<div class="cap" id="m_rate">마진율 0%</div>
+<div class="bar" id="m_bar"></div>
+<div class="leg"><span style="--c:#8f7aa8">원가</span><span style="--c:#5d4870">배송비</span><span style="--c:#c9b8d6">수수료</span><span style="--c:#6b5a3a">부가세</span><span style="--c:#ff8fa3">이익</span></div>
+<div class="rows" id="m_rows"></div>
+<button class="copy" data-copy="m">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="fee">
+<div class="inp">
+<label for="f_mk">판매 마켓<span class="hint">공식 요율이 확인된 마켓은 자동으로 채웁니다</span></label>
+<select id="f_mk"><option value="own">직접 입력</option><option value="ss">스마트스토어</option><option value="cp">쿠팡</option><option value="st11">11번가</option><option value="gm">G마켓·옥션</option><option value="oh">오늘의집</option><option value="toss">토스쇼핑</option><option value="kakao">카카오쇼핑(톡스토어)</option></select>
+<div class="mknote" id="f_mknote"></div>
+<label for="f_p">상품 판매가</label><input id="f_p" inputmode="numeric" value="20,000">
+<label for="f_s">고객이 낸 배송비</label><input id="f_s" inputmode="numeric" value="3,000">
+<label for="f_r1">결제·주문관리 수수료율 (%)<span class="hint" id="f_r1h">예시값입니다 — 판매자센터 '수수료 정보'에서 내 요율로 바꾸세요</span></label><input id="f_r1" inputmode="decimal" value="3">
+<label for="f_r2">판매·카테고리 수수료율 (%)<span class="hint" id="f_r2h">예시값입니다 — 유입 경로·카테고리별 내 요율로 바꾸세요</span></label><input id="f_r2" inputmode="decimal" value="5">
+<label>입력한 요율은<span class="hint">공지된 요율이 '부가세 별도'면 10%를 더해 계산</span></label>
+<div class="seg" id="f_vx"><button aria-pressed="true" data-v="ex">부가세 별도</button><button aria-pressed="false" data-v="in">부가세 포함</button></div>
+<label>배송비에 붙는 수수료<span class="hint">플랫폼 정책을 확인해 고르세요</span></label>
+<div class="seg" id="f_sh"><button aria-pressed="true" data-v="both">둘 다 붙음</button><button aria-pressed="false" data-v="pay">결제 수수료만</button><button aria-pressed="false" data-v="n">안 붙음</button></div>
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">정산 예정 금액</div>
+<div class="big" id="f_out">0원</div>
+<div class="cap" id="f_eff">실제 수수료율 0%</div>
+<div class="rows" id="f_rows"></div>
+<button class="copy" data-copy="f">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="supply">
+<div class="inp">
+<label for="s_p">팔고 싶은 판매가</label><input id="s_p" inputmode="numeric" value="29,900">
+<label for="s_s">판매자 부담 배송비·포장비</label><input id="s_s" inputmode="numeric" value="3,000">
+<label for="s_f">플랫폼 수수료율 합계 (%)<span class="hint">부가세 포함 요율로 직접 입력</span></label><input id="s_f" inputmode="decimal" value="6">
+<label for="s_m">남기고 싶은 마진율 (%)</label><input id="s_m" inputmode="decimal" value="30">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">공급사에 줄 수 있는 최대 공급가 (부가세 포함)</div>
+<div class="big" id="s_out">0원</div>
+<div class="cap" id="s_cap">10원 단위 내림</div>
+<div class="rows" id="s_rows"></div>
+<button class="copy" data-copy="s">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="vat">
+<div class="inp">
+<label>무엇을 알고 있나요<span class="hint">합계금액 = 부가세 포함, 공급가액 = 부가세 별도</span></label>
+<div class="seg" id="v_mode"><button aria-pressed="true" data-v="total">합계금액 기준</button><button aria-pressed="false" data-v="supply">공급가액 기준</button></div>
+<label for="v_a">금액</label><input id="v_a" inputmode="numeric" value="110,000">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">부가세(세액)</div>
+<div class="big" id="v_out">0원</div>
+<div class="rows" id="v_rows"></div>
+<button class="copy" data-copy="v">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="roas">
+<div class="inp">
+<label for="r_ad">광고비</label><input id="r_ad" inputmode="numeric" value="100,000">
+<label for="r_rev">광고로 생긴 매출</label><input id="r_rev" inputmode="numeric" value="450,000">
+<label for="r_m">광고비 빼기 전 마진율 (%)<span class="hint">마진 탭의 마진율을 넣으세요</span></label><input id="r_m" inputmode="decimal" value="30">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">ROAS</div>
+<div class="big" id="r_out">0%</div>
+<div class="cap" id="r_be">손익분기 ROAS 0%</div>
+<div class="rows" id="r_rows"></div>
+<button class="copy" data-copy="r">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="disc">
+<div class="inp">
+<label for="d_p">정가(할인 전 판매가)</label><input id="d_p" inputmode="numeric" value="29,900">
+<label for="d_r">할인율 (%)<span class="hint">판매자가 부담하는 즉시할인</span></label><input id="d_r" inputmode="decimal" value="10">
+<label for="d_k">판매자 부담 쿠폰 (원)</label><input id="d_k" inputmode="numeric" value="1,000">
+<label for="d_c">매입 원가</label><input id="d_c" inputmode="numeric" value="12,000">
+<label for="d_s">판매자 부담 배송비·포장비</label><input id="d_s" inputmode="numeric" value="3,000">
+<label for="d_f">플랫폼 수수료율 합계 (%)<span class="hint">할인 후 결제금액에 붙는다고 계산</span></label><input id="d_f" inputmode="decimal" value="6">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">할인 후 1개 이익 (일반과세자)</div>
+<div class="big" id="d_out">0원</div>
+<div class="cap" id="d_cap">할인 전 0원</div>
+<div class="rows" id="d_rows"></div>
+<button class="copy" data-copy="d">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="bep">
+<div class="inp">
+<label for="b_fx">한 달 고정비<span class="hint">사무실·창고 임대료, 인건비, 툴 구독료 등</span></label><input id="b_fx" inputmode="numeric" value="1,500,000">
+<label for="b_u">1개 팔면 남는 돈<span class="hint">마진 탭의 결과를 넣으세요(광고비 제외 전)</span></label><input id="b_u" inputmode="numeric" value="8,000">
+<label for="b_t">목표 월 순이익</label><input id="b_t" inputmode="numeric" value="3,000,000">
+<label for="b_d">한 달 판매 일수</label><input id="b_d" inputmode="numeric" value="30">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">손익분기 판매량 (한 달)</div>
+<div class="big" id="b_out">0개</div>
+<div class="cap" id="b_cap">하루 0개</div>
+<div class="rows" id="b_rows"></div>
+<button class="copy" data-copy="b">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="mk">
+<div class="inp">
+<label for="k_c">원가</label><input id="k_c" inputmode="numeric" value="10,000">
+<label for="k_p">판매가</label><input id="k_p" inputmode="numeric" value="25,000">
+<label for="k_g">원하는 마진율 (%)<span class="hint">이 마진율이 되려면 원가에 몇 배를 곱해야 하는지</span></label><input id="k_g" inputmode="decimal" value="40">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">원가율</div>
+<div class="big" id="k_out">0%</div>
+<div class="cap" id="k_cap">마진율 0% · 마크업 0%</div>
+<div class="rows" id="k_rows"></div>
+<button class="copy" data-copy="k">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="ret">
+<div class="inp">
+<label for="t_p">판매가</label><input id="t_p" inputmode="numeric" value="29,900">
+<label for="t_c">매입 원가</label><input id="t_c" inputmode="numeric" value="12,000">
+<label for="t_s">판매자 부담 출고 배송비·포장비</label><input id="t_s" inputmode="numeric" value="3,000">
+<label for="t_f">플랫폼 수수료율 합계 (%)</label><input id="t_f" inputmode="decimal" value="6">
+<label for="t_r">반품률 (%)<span class="hint">주문 100건 중 반품되는 건수</span></label><input id="t_r" inputmode="decimal" value="10">
+<label for="t_x">반품 1건 추가 비용<span class="hint">판매자가 내는 반품 회수비·재포장비 등</span></label><input id="t_x" inputmode="numeric" value="6,000">
+<label>반품된 상품은<span class="hint">다시 팔 수 없으면 원가까지 손실</span></label>
+<div class="seg" id="t_rs"><button aria-pressed="true" data-v="y">다시 판매</button><button aria-pressed="false" data-v="n">폐기·손실</button></div>
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">반품 반영 주문 1건당 평균 이익 (일반과세자)</div>
+<div class="big" id="t_out">0원</div>
+<div class="cap" id="t_cap">반품 없을 때 0원</div>
+<div class="rows" id="t_rows"></div>
+<button class="copy" data-copy="t">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="goal">
+<div class="inp">
+<label for="g_t">목표 월 매출</label><input id="g_t" inputmode="numeric" value="10,000,000">
+<label for="g_a">객단가<span class="hint">주문 1건 평균 결제 금액</span></label><input id="g_a" inputmode="numeric" value="35,000">
+<label for="g_c">구매 전환율 (%)<span class="hint">방문자 100명 중 구매하는 사람 수 — 판매자센터 통계에서 확인</span></label><input id="g_c" inputmode="decimal" value="2">
+<label for="g_cpc">광고 클릭당 비용 · 선택<span class="hint">방문자를 모두 광고로 데려온다면</span></label><input id="g_cpc" inputmode="numeric" value="300">
+<label for="g_d">한 달 일수</label><input id="g_d" inputmode="numeric" value="30">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">한 달에 필요한 방문자</div>
+<div class="big" id="g_out">0명</div>
+<div class="cap" id="g_cap">하루 0명</div>
+<div class="rows" id="g_rows"></div>
+<button class="copy" data-copy="g">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="set">
+<div class="inp">
+<label for="e_a">구성품 A 원가 · 개수</label><div class="pair"><input id="e_a" inputmode="numeric" value="5,000" aria-label="구성품 A 원가"><input id="e_aq" inputmode="numeric" value="2" aria-label="구성품 A 개수"></div>
+<label for="e_b">구성품 B 원가 · 개수</label><div class="pair"><input id="e_b" inputmode="numeric" value="3,000" aria-label="구성품 B 원가"><input id="e_bq" inputmode="numeric" value="1" aria-label="구성품 B 개수"></div>
+<label for="e_c">구성품 C 원가 · 개수<span class="hint">없으면 0</span></label><div class="pair"><input id="e_c" inputmode="numeric" value="0" aria-label="구성품 C 원가"><input id="e_cq" inputmode="numeric" value="0" aria-label="구성품 C 개수"></div>
+<label for="e_k">세트 포장재·사은품 비용</label><input id="e_k" inputmode="numeric" value="500">
+<label for="e_p">세트 판매가</label><input id="e_p" inputmode="numeric" value="29,900">
+<label for="e_s">판매자 부담 배송비</label><input id="e_s" inputmode="numeric" value="3,000">
+<label for="e_f">플랫폼 수수료율 합계 (%)</label><input id="e_f" inputmode="decimal" value="6">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">세트 1개 팔면 남는 돈 (일반과세자)</div>
+<div class="big" id="e_out">0원</div>
+<div class="cap" id="e_cap">세트 원가 0원</div>
+<div class="rows" id="e_rows"></div>
+<button class="copy" data-copy="e">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="simple">
+<div class="inp">
+<label for="i_y">직전 연도 연 매출<span class="hint">1년 동안 받은 돈 합계(부가세 포함)</span></label><input id="i_y" inputmode="numeric" value="90,000,000">
+<label>업종<span class="hint">부동산임대업·과세유흥장소는 기준이 다릅니다</span></label>
+<div class="seg" id="i_k"><button aria-pressed="true" data-v="g">일반 업종</button><button aria-pressed="false" data-v="r">부동산임대·과세유흥</button></div>
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">매출 기준으로 보면</div>
+<div class="big txt" id="i_out">-</div>
+<div class="cap" id="i_cap"></div>
+<div class="rows" id="i_rows"></div>
+<div class="src">기준: 연 매출 1억 400만 원 미만(부동산임대업·과세유흥장소 4,800만 원 미만), 2024-07-01 시행 · 출처 <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148930428" target="_blank" rel="noopener">정책브리핑(국세청 발표 2024-06-18)</a> · 확인일 2026-12-09</div>
+<button class="copy" data-copy="i">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="card">
+<div class="inp">
+<label for="c_s">한 달 카드 매출<span class="hint">카드로 결제받은 금액 합계</span></label><input id="c_s" inputmode="numeric" value="10,000,000">
+<label for="c_t">직전 연도 연 매출 구간<span class="hint">카드사가 안내한 내 가맹점 구간을 고르세요</span></label>
+<select id="c_t"><option value="0">3억 원 이하 (영세)</option><option value="1">3억 ~ 5억 원</option><option value="2">5억 ~ 10억 원</option><option value="3">10억 ~ 30억 원</option></select>
+<label for="c_k">체크카드 비중 (%)<span class="hint">카드 매출 중 체크카드 결제 비율</span></label><input id="c_k" inputmode="decimal" value="30">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">한 달 카드 수수료</div>
+<div class="big" id="c_out">0원</div>
+<div class="cap" id="c_cap">실제 수수료율 0%</div>
+<div class="rows" id="c_rows"></div>
+<div class="src">우대수수료율(신용/체크): 3억 이하 0.40/0.15%, 3~5억 1.00/0.75%, 5~10억 1.15/0.90%, 10~30억 1.45/1.15%, 2025-02-14 시행 · 출처 <a href="https://www.fsc.go.kr/edu/news/84133" target="_blank" rel="noopener">금융위원회 보도자료(2025-02-13)</a> · 확인일 2026-12-09</div>
+<button class="copy" data-copy="c">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="stock">
+<div class="inp">
+<label for="o_d">하루 평균 판매량 (개)</label><input id="o_d" inputmode="decimal" value="12">
+<label for="o_l">발주 후 입고까지 걸리는 날 (일)<span class="hint">공급사 리드타임</span></label><input id="o_l" inputmode="numeric" value="5">
+<label for="o_s">안전재고 일수 (일)<span class="hint">입고가 늦거나 갑자기 잘 팔릴 때를 대비한 여유</span></label><input id="o_s" inputmode="numeric" value="3">
+<label for="o_h">지금 재고 (개)</label><input id="o_h" inputmode="numeric" value="150">
+<label for="o_c">한 번 발주로 버틸 날 (일)<span class="hint">보통 2주~1달</span></label><input id="o_c" inputmode="numeric" value="14">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">이만큼 남으면 발주하세요 (발주점)</div>
+<div class="big" id="o_out">0개</div>
+<div class="cap" id="o_cap"></div>
+<div class="rows" id="o_rows"></div>
+<button class="copy" data-copy="o">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="wage">
+<div class="inp">
+<label for="w_h">시급<span class="hint">세전 금액</span></label><input id="w_h" inputmode="numeric" value="10,320">
+<label for="w_w">1주 소정근로시간<span class="hint">계약서에 적은 주당 근무시간(최대 40시간)</span></label><input id="w_w" inputmode="decimal" value="40">
+<label>최저임금 기준 연도</label>
+<div class="seg" id="w_y"><button aria-pressed="true" data-v="2026">2026년 10,320원</button><button aria-pressed="false" data-v="2027">2027년 10,700원</button></div>
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">월급 (주휴수당 포함, 세전)</div>
+<div class="big" id="w_out">0원</div>
+<div class="cap" id="w_cap"></div>
+<div class="rows" id="w_rows"></div>
+<div class="src">최저임금: 2026년 시간급 10,320원(월 209시간 2,156,880원), 2027년 10,700원(2,236,300원, 2026-08-05 고시) · 출처 <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148945858" target="_blank" rel="noopener">정책브리핑(2025-07-11)</a>, <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744" target="_blank" rel="noopener">고용노동부 보도자료</a> · 확인일 2026-12-09</div>
+<button class="copy" data-copy="w">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="adc">
+<div class="inp">
+<label for="a_i">노출 수<span class="hint">광고 관리 화면의 노출(회)</span></label><input id="a_i" inputmode="numeric" value="50,000">
+<label for="a_c">클릭 수</label><input id="a_c" inputmode="numeric" value="1,000">
+<label for="a_x">광고비 (부가세 포함)</label><input id="a_x" inputmode="numeric" value="300,000">
+<label for="a_o">광고로 생긴 주문 수</label><input id="a_o" inputmode="numeric" value="25">
+<label for="a_u">1개 팔면 남는 돈<span class="hint">마진 탭의 결과(광고비 빼기 전)</span></label><input id="a_u" inputmode="numeric" value="8,000">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">광고 빼고 남은 돈</div>
+<div class="big" id="a_out">0원</div>
+<div class="cap" id="a_cap"></div>
+<div class="rows" id="a_rows"></div>
+<button class="copy" data-copy="a">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="raise">
+<div class="inp">
+<label for="u_p">지금 판매가</label><input id="u_p" inputmode="numeric" value="29,900">
+<label for="u_c0">지금 원가</label><input id="u_c0" inputmode="numeric" value="12,000">
+<label for="u_c1">오른 원가<span class="hint">공급사가 새로 알려 준 매입가(부가세 포함)</span></label><input id="u_c1" inputmode="numeric" value="13,000">
+<label for="u_s">판매자 부담 배송비·포장비</label><input id="u_s" inputmode="numeric" value="3,000">
+<label for="u_f">플랫폼 수수료율 합계 (%)</label><input id="u_f" inputmode="decimal" value="6">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">지금 이익을 지키는 새 판매가</div>
+<div class="big" id="u_out">0원</div>
+<div class="cap" id="u_cap"></div>
+<div class="rows" id="u_rows"></div>
+<button class="copy" data-copy="u">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="turn">
+<div class="inp">
+<label for="n_c">기간 매출원가<span class="hint">그 기간에 팔린 상품의 원가 합계</span></label><input id="n_c" inputmode="numeric" value="30,000,000">
+<label for="n_b">기초 재고 금액<span class="hint">기간 시작 때 재고(원가 기준)</span></label><input id="n_b" inputmode="numeric" value="8,000,000">
+<label for="n_e">기말 재고 금액<span class="hint">기간 끝날 때 재고(원가 기준)</span></label><input id="n_e" inputmode="numeric" value="12,000,000">
+<label for="n_d">기간 일수<span class="hint">1년이면 365, 한 달이면 30</span></label><input id="n_d" inputmode="numeric" value="365">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">재고회전율</div>
+<div class="big" id="n_out">0회</div>
+<div class="cap" id="n_cap"></div>
+<div class="rows" id="n_rows"></div>
+<button class="copy" data-copy="n">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="tp">
+<div class="inp">
+<label for="p_x">1개에 남기고 싶은 돈<span class="hint">부가세·수수료·배송비를 다 빼고 손에 남을 금액</span></label><input id="p_x" inputmode="numeric" value="5,000">
+<label for="p_c">매입 원가<span class="hint">부가세 포함</span></label><input id="p_c" inputmode="numeric" value="12,000">
+<label for="p_s">판매자 부담 배송비·포장비</label><input id="p_s" inputmode="numeric" value="3,000">
+<label for="p_f">플랫폼 수수료율 합계 (%)<span class="hint">부가세 포함 요율로 직접 입력</span></label><input id="p_f" inputmode="decimal" value="6">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">이 가격 이상으로 파세요 (일반과세자)</div>
+<div class="big" id="p_out">0원</div>
+<div class="cap" id="p_cap"></div>
+<div class="rows" id="p_rows"></div>
+<button class="copy" data-copy="p">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="cmp">
+<div class="inp">
+<label for="x_p">판매가</label><input id="x_p" inputmode="numeric" value="29,900">
+<label for="x_c">매입 원가</label><input id="x_c" inputmode="numeric" value="12,000">
+<label for="x_s">판매자 부담 배송비·포장비</label><input id="x_s" inputmode="numeric" value="3,000">
+<label for="x_a">마켓 A 수수료율 합계 (%)<span class="hint">각 판매자센터의 내 요율(부가세 포함)로 넣으세요</span></label><input id="x_a" inputmode="decimal" value="6">
+<label for="x_b">마켓 B 수수료율 합계 (%)</label><input id="x_b" inputmode="decimal" value="10.8">
+<label for="x_q">한 달 판매량 (개)</label><input id="x_q" inputmode="numeric" value="100">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">1개당 이익 차이 (일반과세자)</div>
+<div class="big" id="x_out">0원</div>
+<div class="cap" id="x_cap"></div>
+<div class="rows" id="x_rows"></div>
+<button class="copy" data-copy="x">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="vdue">
+<div class="inp">
+<label for="y_s">신고 기간 매출 합계<span class="hint">부가세 포함, 카드·현금·오픈마켓 정산 전 금액 모두</span></label><input id="y_s" inputmode="numeric" value="33,000,000">
+<label for="y_b">공제받는 매입 합계<span class="hint">세금계산서·사업용 카드로 산 것만(부가세 포함)</span></label><input id="y_b" inputmode="numeric" value="11,000,000">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">예상 부가세 납부액 (일반과세자)</div>
+<div class="big" id="y_out">0원</div>
+<div class="cap" id="y_cap"></div>
+<div class="rows" id="y_rows"></div>
+<button class="copy" data-copy="y">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="imp">
+<div class="inp">
+<label for="q_p">상품 가격 (외화)<span class="hint">공급사 송장 금액 합계(달러·위안 등)</span></label><input id="q_p" inputmode="decimal" value="500">
+<label for="q_sh">해외 운송비 (외화)<span class="hint">한국 도착까지의 운임·보험료</span></label><input id="q_sh" inputmode="decimal" value="80">
+<label for="q_fx">적용 환율 (원)<span class="hint">외화 1단위당 원화 — 관세청 고시 과세환율을 넣으면 가장 정확</span></label><input id="q_fx" inputmode="decimal" value="1,400">
+<label for="q_r">관세율 (%)<span class="hint">품목(HS코드)별 세율 — 관세청 125·관세법령정보포털에서 확인</span></label><input id="q_r" inputmode="decimal" value="8">
+<label for="q_l">국내 비용 (원)<span class="hint">통관 수수료·국내 운송비 등</span></label><input id="q_l" inputmode="numeric" value="60,000">
+<label for="q_n">수량 (개)</label><input id="q_n" inputmode="numeric" value="100">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">1개 수입 원가 (부가세 포함)</div>
+<div class="big" id="q_out">0원</div>
+<div class="cap" id="q_cap"></div>
+<div class="rows" id="q_rows"></div>
+<div class="src">수입 부가세 = (관세의 과세가격 + 관세 + 개별소비세 등) × 10% — 부가가치세법 제29조제2항 · 출처 <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/715/3-1-2-35/parsed/content.view.html" target="_blank" rel="noopener">찾기쉬운 생활법령정보(법제처)</a> · 확인일 2026-12-10</div>
+<button class="copy" data-copy="q">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="vol">
+<div class="inp">
+<label>상자 크기 (cm)<span class="hint">가로 · 세로 · 높이</span></label>
+<div class="tri"><input id="z_a" inputmode="decimal" value="40" aria-label="가로 cm"><input id="z_b" inputmode="decimal" value="30" aria-label="세로 cm"><input id="z_c" inputmode="decimal" value="25" aria-label="높이 cm"></div>
+<label for="z_w">실제 무게 (kg)</label><input id="z_w" inputmode="decimal" value="3.5">
+<label for="z_d">나누는 수<span class="hint">운송사가 정한 값 — 보통 6,000 또는 5,000(계약서·요금표 확인)</span></label><input id="z_d" inputmode="numeric" value="6,000">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">요금 기준 무게</div>
+<div class="big" id="z_out">0kg</div>
+<div class="cap" id="z_cap"></div>
+<div class="rows" id="z_rows"></div>
+<button class="copy" data-copy="z">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="unit">
+<div class="inp">
+<label for="h_ap">상품 A 가격</label><input id="h_ap" inputmode="numeric" value="12,900">
+<label for="h_aq">상품 A 용량·개수<span class="hint">g, ml, 개 등 — A와 B는 같은 단위로</span></label><input id="h_aq" inputmode="decimal" value="500">
+<label for="h_bp">상품 B 가격</label><input id="h_bp" inputmode="numeric" value="21,900">
+<label for="h_bq">상품 B 용량·개수</label><input id="h_bq" inputmode="decimal" value="1,000">
+<label for="h_u">비교 단위<span class="hint">100이면 100g·100ml당 가격</span></label><input id="h_u" inputmode="decimal" value="100">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">더 싼 쪽</div>
+<div class="big txt" id="h_out">-</div>
+<div class="cap" id="h_cap"></div>
+<div class="rows" id="h_rows"></div>
+<button class="copy" data-copy="h">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="ins">
+<div class="inp">
+<label for="j_p">월 보수 (세전)<span class="hint">식대 등 비과세 수당을 뺀 금액</span></label><input id="j_p" inputmode="numeric" value="3,000,000">
+<label>기준 연도</label>
+<div class="seg" id="j_y"><button aria-pressed="true" data-v="2026">2026년</button><button aria-pressed="false" data-v="2027">2027년</button></div>
+<label for="j_e">고용보험(실업급여) 근로자 요율 (%)<span class="hint">현재 0.9% — 2027년 1.0%로 인상 추진 중(법령 개정 전)</span></label><input id="j_e" inputmode="decimal" value="0.9">
+<label for="j_x">사업주만 내는 추가 요율 (%) · 선택<span class="hint">산재보험(업종별) + 고용안정·직업능력개발(규모별 0.25~0.85%) — 근로복지공단 고지 요율</span></label><input id="j_x" inputmode="decimal" value="0">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">근로자 월급에서 빠지는 4대보험료</div>
+<div class="big" id="j_out">0원</div>
+<div class="cap" id="j_cap"></div>
+<div class="rows" id="j_rows"></div>
+<div class="src">국민연금 2026년 9.5%·2027년 10.0%, 기준소득월액 41만~659만 원(2026.7~2027.6) · 건강보험 7.19%(2026·2027 동결) · 장기요양 소득 대비 2026년 0.9448%·2027년 0.9994%(건강보험료의 13.14%·13.90%) · 실업급여 1.8%(노사 절반) · 출처 <a href="https://www.mohw.go.kr/menu.es?mid=a10714060000" target="_blank" rel="noopener">보건복지부 연금개혁 Q&amp;A</a>, <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do" target="_blank" rel="noopener">국민연금공단</a>, <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148971715" target="_blank" rel="noopener">정책브리핑(건강보험료율)</a>, <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148974757" target="_blank" rel="noopener">정책브리핑(장기요양)</a>, <a href="https://www.moel.go.kr/info/astmgmt/employ/employList.do" target="_blank" rel="noopener">고용노동부</a> · 확인일 2026-12-10</div>
+<button class="copy" data-copy="j">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="itax">
+<div class="inp">
+<label for="k2_i">연 소득금액<span class="hint">사업소득이면 1년 매출(수입) − 필요경비</span></label><input id="k2_i" inputmode="numeric" value="40,000,000">
+<label for="k2_d">소득공제 합계<span class="hint">본인 기본공제 150만 원 + 부양가족 1명당 150만 원 + 노란우산·연금보험료 등</span></label><input id="k2_d" inputmode="numeric" value="1,500,000">
+<label for="k2_c">세액공제·감면·기납부 세액 · 선택<span class="hint">이미 낸 중간예납·원천징수 세액, 세액공제 합계</span></label><input id="k2_c" inputmode="numeric" value="0">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">낼 세금 (종합소득세 + 지방소득세)</div>
+<div class="big" id="k2_out">0원</div>
+<div class="cap" id="k2_cap"></div>
+<div class="rows" id="k2_rows"></div>
+<div class="src">기본세율 6~45%(8구간): 1,400만 원 이하 6% / 5,000만 15%(누진공제 126만) / 8,800만 24%(576만) / 1.5억 35%(1,544만) / 3억 38%(1,994만) / 5억 40%(2,594만) / 10억 42%(3,594만) / 10억 초과 45%(6,594만) · 출처 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2246&amp;cntntsId=7675" target="_blank" rel="noopener">국세청 중간예납 안내(2026년 기본세율표)</a>, <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7667&amp;mi=2227" target="_blank" rel="noopener">국세청 종합소득세 세율</a> · 확인일 2026-12-10</div>
+<button class="copy" data-copy="k2">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="wht">
+<div class="inp">
+<label>무엇을 알고 있나요<span class="hint">프리랜서·외주(인적용역 사업소득)에 주는 돈</span></label>
+<div class="seg" id="w3_m"><button aria-pressed="true" data-v="gross">세전 금액(계약금액)</button><button aria-pressed="false" data-v="net">실제로 줄 금액</button></div>
+<label for="w3_a">금액</label><input id="w3_a" inputmode="numeric" value="1,000,000">
+<label>소득세 원천징수 세율<span class="hint">2027년 1월 지급분부터 2%로 낮추는 개정이 추진 중(확정 전) — 확정되면 기본값을 바꿉니다</span></label>
+<div class="seg" id="w3_r"><button aria-pressed="true" data-v="3">3% (현행, 합계 3.3%)</button><button aria-pressed="false" data-v="2">2% (인하안, 합계 2.2%)</button></div>
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">떼는 세금 (소득세 + 지방소득세)</div>
+<div class="big" id="w3_out">0원</div>
+<div class="cap" id="w3_cap"></div>
+<div class="rows" id="w3_rows"></div>
+<div class="src">인적용역 사업소득 원천징수: 소득세 지급액의 3%(소득세법 제129조제1항제3호) + 지방소득세 = 소득세의 10% · 출처 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7701" target="_blank" rel="noopener">국세청 원천징수 안내</a> · 2027년 2% 인하안: <a href="https://khan.co.kr/article/202610011555001" target="_blank" rel="noopener">경향신문(2026-10-01, 정부 세제개편안)</a> · 확인일 2026-12-10</div>
+<button class="copy" data-copy="w3">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="sev">
+<div class="inp">
+<label for="sv_s">입사일</label><input id="sv_s" type="date" value="2023-01-02">
+<label for="sv_e">퇴직일<span class="hint">마지막 근무일의 다음 날</span></label><input id="sv_e" type="date" value="2026-01-02">
+<label for="sv_w">퇴직 전 3개월 임금 총액 (세전)<span class="hint">기본급·수당·연장근로수당 등 3개월 치 합계</span></label><input id="sv_w" inputmode="numeric" value="9,000,000">
+<label for="sv_b">1년 상여금 총액 · 선택<span class="hint">3개월분(3/12)만 더합니다</span></label><input id="sv_b" inputmode="numeric" value="0">
+<label for="sv_l">1년 연차수당 · 선택<span class="hint">3개월분(3/12)만 더합니다</span></label><input id="sv_l" inputmode="numeric" value="0">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">예상 퇴직금 (세전)</div>
+<div class="big" id="sv_out">0원</div>
+<div class="cap" id="sv_cap"></div>
+<div class="rows" id="sv_rows"></div>
+<div class="src">퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365 (근로자퇴직급여 보장법 제8조, 계속근로 1년 이상·4주 평균 주 15시간 이상) · 출처 <a href="https://www.moel.go.kr/faq/faqView.do?seqRepeat=89" target="_blank" rel="noopener">고용노동부 자주 묻는 질문</a> · 확인일 2026-12-10</div>
+<button class="copy" data-copy="sv">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="leave">
+<div class="inp">
+<label for="lv_s">입사일</label><input id="lv_s" type="date" value="2022-03-02">
+<label for="lv_e">기준일<span class="hint">연차를 알고 싶은 날(보통 오늘)</span></label><input id="lv_e" type="date" value="2026-12-10">
+<label for="lv_d">1일 통상임금 · 선택<span class="hint">시급 × 하루 소정근로시간(예: 10,320원 × 8시간)</span></label><input id="lv_d" inputmode="numeric" value="82,560">
+<label for="lv_u">못 쓴 연차 일수 · 선택<span class="hint">연차수당을 계산합니다</span></label><input id="lv_u" inputmode="decimal" value="5">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">올해 생기는 연차</div>
+<div class="big" id="lv_out">0일</div>
+<div class="cap" id="lv_cap"></div>
+<div class="rows" id="lv_rows"></div>
+<div class="src">근로기준법 제60조: 1년 미만은 1개월 개근마다 1일(최대 11일), 1년간 80% 이상 출근 시 15일, 3년 이상은 최초 1년을 넘는 매 2년마다 1일 가산(최대 25일) · 상시 5인 이상 사업장 적용 · 출처 <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148940502" target="_blank" rel="noopener">정책브리핑(연차 유급휴가)</a>, <a href="https://moleg.go.kr/lawinfo/nwLwAnInfo.mo?cs_seq=439730" target="_blank" rel="noopener">법제처 법령해석</a> · 확인일 2026-12-10</div>
+<button class="copy" data-copy="lv">엑셀 수식 복사</button>
+</div>
+</section>
+
+<section class="calc" id="loan">
+<div class="inp">
+<label for="ln_p">대출금</label><input id="ln_p" inputmode="numeric" value="10,000,000">
+<label for="ln_r">연 이자율 (%)<span class="hint">대출 계약서·앱에 나온 금리</span></label><input id="ln_r" inputmode="decimal" value="5">
+<label for="ln_n">갚는 기간 (개월)</label><input id="ln_n" inputmode="numeric" value="36">
+<label>갚는 방식</label>
+<div class="seg" id="ln_t"><button aria-pressed="true" data-v="eq">원리금균등(매달 같은 돈)</button><button aria-pressed="false" data-v="pr">원금균등(원금 같게)</button></div>
+</div>
+<div class="out" aria-live="polite">
+<div class="cap" id="ln_k">매달 갚는 돈</div>
+<div class="big" id="ln_out">0원</div>
+<div class="cap" id="ln_cap"></div>
+<div class="rows" id="ln_rows"></div>
+<button class="copy" data-copy="ln">엑셀 수식 복사</button>
+</div>
+</section>
+
+<div class="note"><b>참고용 계산입니다.</b> 실제 정산·세액은 플랫폼 정산 내역과 신고 결과가 우선합니다. 부가세 10%는 부가가치세법 기준(기준일 2026-12-09). 일반과세자 계산은 매입·배송·수수료 모두 세금계산서 등으로 매입세액 공제를 받는다고 가정합니다. 플랫폼 수수료율은 공식 원문으로 확인한 마켓(현재 토스쇼핑 판매 수수료 8%, 2026-12-10 확인)만 자동으로 채우고, 나머지 마켓은 공개 공식 요율표를 확인하기 전이라 직접 입력 방식입니다. 수수료 탭의 기본값은 예시일 뿐 실제 요율이 아닙니다. 원가율 탭은 수수료·배송비·부가세를 빼지 않은 단순 비율입니다. 반품률 탭은 반품 시 판매 수수료가 돌려받아진다고 가정합니다. 간이과세 탭은 매출 기준만 봅니다 — 업종·지역에 따라 간이과세가 안 되는 경우가 있으니 최종 판정은 국세청(홈택스·126)에서 확인하세요. 카드수수료 탭은 카드사 우대수수료율만 계산합니다 — 온라인 PG·VAN 수수료와 30억 원 초과 가맹점 요율은 포함하지 않습니다. 시급·월급 탭은 주 15시간 이상이면 주휴시간(소정근로시간÷40×8, 최대 8시간)을 더하고 한 달을 365÷7÷12주로 봅니다. 연장·야간·휴일 수당, 4대보험·세금 공제는 넣지 않았습니다. 광고 클릭 탭은 광고 주문이 모두 광고 덕분이라고 보고, 광고비의 부가세 공제는 반영하지 않습니다. 원가 인상 탭은 일반과세자 기준이며 수수료율·배송비가 그대로라고 가정합니다. 재고회전 탭의 평균 재고는 (기초+기말)÷2로 단순화했습니다. 마켓 비교 탭의 수수료율 기본값(6%·10.8%)은 예시일 뿐 특정 마켓의 실제 요율이 아닙니다. 부가세 납부액 탭은 일반과세자의 매출세액 − 매입세액만 계산합니다 — 신용카드매출전표 등 발행 세액공제, 전자신고 세액공제, 예정고지·가산세, 간이과세자 계산은 넣지 않았습니다. 수입 원가 탭은 일반 수입신고 기준으로 관세의 과세가격을 (상품 가격 + 해외 운송비) × 환율로 단순화했고, 세액은 원 미만을 버립니다(실제 고지 세액과 끝수 처리로 조금 다를 수 있음). 개별소비세·FTA 협정세율·소액물품 면세·목록통관·간이세율은 넣지 않았습니다 — 품목별 세율과 면세 여부는 관세청(125)에서 확인하세요. 관세율 기본값 8%는 예시입니다. 부피무게 탭의 나누는 수와 올림 단위는 운송사마다 다릅니다(여기선 0.1kg 올림) — 국내 택배는 무게 대신 세 변의 합으로 요금을 정하는 곳이 많으니 계약 요금표를 확인하세요. 단가 비교 탭은 가격만 비교하며 배송비·할인은 넣지 않습니다. 4대보험 탭은 일반 근로자(직장가입자) 기준 근사치입니다 — 보험료는 원 미만을 버렸고 실제 고지액은 끝수 처리·보수월액 정산으로 조금 다를 수 있습니다. 건강보험 보수월액 상·하한, 두루누리 지원, 60세 이상·외국인 등 적용 제외, 소득세·지방소득세는 넣지 않았습니다. 정확한 금액은 4대사회보험 정보연계센터 모의계산으로 확인하세요. 종합소득세 탭은 기본세율만 적용한 추정입니다 — 필요경비·소득공제·세액공제 계산, 분리과세, 기장 여부에 따른 가산세·공제는 넣지 않았습니다. 실제 신고는 홈택스 신고서가 우선합니다. 3.3% 원천징수 탭은 인적용역 사업소득 기준이며 세액의 원 미만은 버립니다(납부 단계의 10원 미만 끝수 처리는 반영하지 않음). 근로소득·기타소득·일용직은 계산 방식이 다릅니다. 퇴직금 탭은 1일 평균임금이 통상임금보다 낮을 때 통상임금으로 바꾸는 규정, 퇴직소득세, 퇴직연금(DB·DC) 차이는 넣지 않았습니다 — 고용노동부 퇴직금 계산기로 한 번 더 확인하세요. 연차 탭은 입사일 기준이며 회계연도 기준으로 주는 회사, 출근율 80% 미만, 단시간 근로자는 다르게 계산됩니다. 대출 상환 탭은 매달 같은 금리를 가정한 단순 계산이며 중도상환수수료·거치기간은 넣지 않았습니다.</div>
+</main>
+<div class="dock" id="dock" aria-hidden="true"><span id="dock_k"></span><b id="dock_v"></b></div>
+<script id="calc-core">
+var Calc={
+  num:function(s){var n=parseFloat(String(s).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0},
+  margin:function(p,c,s,f,gen){var fee=Math.round(p*f/100);var pre=p-c-s-fee;var vat=gen?Math.round(pre/11):0;var profit=pre-vat;var base=gen?p/1.1:p;return{fee:fee,vat:vat,profit:profit,rate:base>0?profit/base*100:0}},
+  price:function(c,s,f,m){var d=1-f/100-m/100;if(d<=0)return null;return Math.ceil((c+s)/d/10)*10},
+  fees:function(p,ship,r1,r2,vatEx,onShip,onShip2){if(onShip2===undefined)onShip2=onShip;var k=vatEx?1.1:1;var b1=p+(onShip?ship:0);var b2=p+(onShip2?ship:0);var f1=Math.round(b1*r1/100*k);var f2=Math.round(b2*r2/100*k);var fee=f1+f2;var paid=p+ship;return{f1:f1,f2:f2,fee:fee,settle:paid-fee,eff:paid>0?fee/paid*100:0}},
+  MARKET:{toss:{r2:8,vatEx:true,shipPay:true,shipSale:false,src:'https://shopping-docs.toss.im/shopping-operations/order/settlement',checked:'2026-12-10'}},
+  maxSupply:function(p,s,f,m){var fee=Math.round(p*f/100);var c=Math.floor((p-s-fee-p*m/100)/10)*10;return{fee:fee,cost:c,costEx:c>0?Math.round(c*10/11):0}},
+  vatFromTotal:function(t){var sup=Math.round(t*10/11);return{supply:sup,vat:t-sup,total:t}},
+  vatFromSupply:function(sp){var v=Math.floor(sp/10);return{supply:sp,vat:v,total:sp+v}},
+  roas:function(ad,rev){return ad>0?rev/ad*100:0},
+  beRoas:function(m){return m>0?100/m*100:null},
+  discount:function(p,r,k,c,s,f){var q=Math.max(Math.round(p*(1-r/100))-k,0);var before=Calc.margin(p,c,s,f,true);var after=Calc.margin(q,c,s,f,true);var mult=(after.profit>0&&before.profit>0)?before.profit/after.profit:null;return{paid:q,before:before.profit,after:after.profit,rate:after.rate,mult:mult,dRate:p>0?(p-q)/p*100:0}},
+  bep:function(fx,u,t,d){if(u<=0)return null;var be=Math.ceil(fx/u);var goal=Math.ceil((fx+t)/u);return{be:be,goal:goal,beDay:d>0?Math.ceil(be/d):null,goalDay:d>0?Math.ceil(goal/d):null}},
+  markup:function(c,p,g){var r={costRate:p>0?c/p*100:0,margin:p>0?(p-c)/p*100:0,markup:c>0?(p-c)/c*100:0,mult:null,price:null};if(g<100&&c>0){r.mult=1/(1-g/100);r.price=Math.ceil(c*r.mult/10)*10}return r},
+  returns:function(p,c,s,f,rr,x,resell){var ok=Calc.margin(p,c,s,f,true).profit;var loss=Math.round((s+x+(resell?0:c))*10/11);var q=Math.min(Math.max(rr,0),100)/100;var avg=Math.round((1-q)*ok-q*loss);return{ok:ok,loss:loss,avg:avg,drop:ok-avg,beRate:ok>0?ok/(ok+loss)*100:0}},
+  goal:function(t,a,cv,cpc,d){if(a<=0||cv<=0)return null;var orders=Math.ceil(t/a-1e-9);var visits=Math.ceil(orders*100/cv-1e-9);return{orders:orders,visits:visits,ad:visits*cpc,adRate:t>0?visits*cpc/t*100:0,day:d>0?Math.ceil(visits/d-1e-9):null}},
+  bundle:function(items,pack,p,s,f){var cost=pack;for(var i=0;i<items.length;i++)cost+=items[i][0]*items[i][1];var m=Calc.margin(p,cost,s,f,true);return{cost:cost,profit:m.profit,rate:m.rate,fee:m.fee,vat:m.vat}},
+  simple:function(y,rent){var lim=rent?48000000:104000000;return{limit:lim,ok:y<lim,gap:lim-y}},
+  CARD:[[0.40,0.15],[1.00,0.75],[1.15,0.90],[1.45,1.15]],
+  card:function(sales,tier,ck){var r=Calc.CARD[tier];if(!r)return null;var q=Math.min(Math.max(ck,0),100)/100;var cr=Math.round(sales*(1-q)*r[0]/100);var dr=Math.round(sales*q*r[1]/100);var fee=cr+dr;return{credit:cr,check:dr,fee:fee,eff:sales>0?fee/sales*100:0,year:fee*12,rc:r[0],rd:r[1]}},
+  stock:function(d,lead,safe,hand,cover){if(d<=0)return null;var safety=Math.ceil(d*safe-1e-9);var rop=Math.ceil(d*(lead+safe)-1e-9);var qty=Math.ceil(d*cover-1e-9);var left=Math.floor(hand/d+1e-9);var wait=hand>rop?Math.floor((hand-rop)/d+1e-9):0;return{safety:safety,rop:rop,qty:qty,left:left,now:hand<=rop,wait:wait,stockout:left<lead}},
+  MINWAGE:{2026:10320,2027:10700},
+  wage:function(h,w,year){var wk=Math.min(Math.max(w,0),40);var ju=w>=15?Math.round(wk/40*8*100)/100:0;var hours=Math.round((wk+ju)*365/7/12);var min=Calc.MINWAGE[year];return{ju:ju,hours:hours,month:Math.round(h*hours),juPay:Math.round(h*ju),ok:h>=min,min:min,minMonth:min*hours}},
+  r2:function(x){return Math.round(x*100)/100},
+  adclick:function(imp,clk,cost,ord,u){return{ctr:imp>0?Calc.r2(clk/imp*100):0,cpc:clk>0?Math.round(cost/clk):0,cvr:clk>0?Calc.r2(ord/clk*100):0,cpa:ord>0?Math.round(cost/ord):null,beCpc:clk>0?Math.floor(u*ord/clk+1e-9):null,net:ord*u-cost,beCpa:u}},
+  minPrice:function(target,c,s,f){if(f>=100)return null;var x=Math.max(Math.floor((target*1.1+c+s)/(1-f/100)/10)*10-100,10);while(Calc.margin(x,c,s,f,true).profit<target)x+=10;while(x>10&&Calc.margin(x-10,c,s,f,true).profit>=target)x-=10;return x},
+  raise:function(p,c0,c1,s,f){var b=Calc.margin(p,c0,s,f,true),a=Calc.margin(p,c1,s,f,true);var r={before:b.profit,after:a.profit,rateB:b.rate,rateA:a.rate,keepProfit:null,keepRate:null,up1:null,up2:null};if(b.profit<=0||f>=100)return r;var x=Calc.minPrice(b.profit,c1,s,f);r.keepProfit=x;r.keepRate=Calc.price(c1,s,f,b.rate);r.up1=p>0?(x-p)/p*100:null;r.up2=(r.keepRate!==null&&p>0)?(r.keepRate-p)/p*100:null;return r},
+  turn:function(cogs,b,e,days){var avg=(b+e)/2;if(avg<=0)return null;var t=cogs/avg;return{avg:avg,turn:t,days:t>0?days/t:null}},
+  tprice:function(target,c,s,f){if(target<0||f>=100)return null;var x=Calc.minPrice(target,c,s,f);var m=Calc.margin(x,c,s,f,true);return{price:x,profit:m.profit,rate:m.rate,fee:m.fee,vat:m.vat}},
+  compare:function(p,c,s,fa,fb,q){var a=Calc.margin(p,c,s,fa,true),b=Calc.margin(p,c,s,fb,true);return{a:a.profit,b:b.profit,diff:a.profit-b.profit,month:(a.profit-b.profit)*q,feeA:a.fee,feeB:b.fee,rateA:a.rate,rateB:b.rate}},
+  vatDue:function(sales,buys){var o=Calc.vatFromTotal(sales).vat,i=Calc.vatFromTotal(buys).vat;return{out:o,inp:i,due:o-i,rate:sales>0?(o-i)/sales*100:0}},
+  importCost:function(p,sh,fx,rate,local,qty){var cif=Math.floor((p+sh)*fx+1e-9);var duty=Math.floor(cif*rate/100+1e-9);var vat=Math.floor((cif+duty)/10+1e-9);var total=cif+duty+vat+local;var n=qty>0?qty:0;return{cif:cif,duty:duty,vat:vat,tax:duty+vat,total:total,unit:n?Math.round(total/n):null,unitEx:n?Math.round((total-vat)/n):null}},
+  volWeight:function(a,b,c,w,div){if(div<=0)return null;var vw=Math.ceil(a*b*c/div*10-1e-9)/10;var bill=Math.max(vw,w);return{vw:vw,bill:bill,byVol:vw>w,sum:a+b+c,cbm:Calc.r2(a*b*c/1e6*1000)/1000}},
+  INS:{2026:{np:9.5,hi:7.19,lt:0.9448,ltr:13.14},2027:{np:10,hi:7.19,lt:0.9994,ltr:13.90}},NPMIN:410000,NPMAX:6590000,
+  ins:function(pay,year,eRate,extra){var R=Calc.INS[year];if(!R)return null;var base=Math.min(Math.max(Math.floor(pay/1000)*1000,Calc.NPMIN),Calc.NPMAX);var np=Math.floor(base*R.np/200+1e-9);var hi=Math.floor(pay*R.hi/200+1e-9);var lt=Math.floor(hi*R.ltr/100+1e-9);var ei=Math.floor(pay*eRate/100+1e-9);var emp=np+hi+lt+ei;var erEi=Math.floor(pay*0.9/100+1e-9);var ex=Math.floor(pay*extra/100+1e-9);var er=np+hi+lt+erEi+ex;return{base:base,np:np,hi:hi,lt:lt,ei:ei,emp:emp,net:pay-emp,erEi:erEi,ex:ex,er:er,cost:pay+er,ltRatio:R.ltr}},
+  ITAX:[[14000000,6,0],[50000000,15,1260000],[88000000,24,5760000],[150000000,35,15440000],[300000000,38,19940000],[500000000,40,25940000],[1000000000,42,35940000],[Infinity,45,65940000]],
+  itax:function(inc,ded,cred){var base=Math.max(Math.floor(inc-ded),0);var b=Calc.ITAX.find(function(x){return base<=x[0]});var tax=Math.max(Math.floor(base*b[1]/100-b[2]+1e-9),0);var due=Math.max(tax-cred,0);var local=Math.floor(due/10+1e-9);return{base:base,rate:b[1],tax:tax,due:due,local:local,total:due+local,eff:inc>0?(due+local)/inc*100:0}},
+  unitPrice:function(ap,aq,bp,bq,u){if(aq<=0||bq<=0||u<=0)return null;var a=ap/aq*u,b=bp/bq*u;var cheap=a<b?'A':(b<a?'B':'=');var gap=Math.max(a,b)>0?Math.abs(a-b)/Math.max(a,b)*100:0;return{a:a,b:b,cheap:cheap,gap:gap}}
+  ,wht:function(a,rate,mode){var f=function(g){var it=Math.floor(g*rate/100+1e-9);var lt=Math.floor(it/10+1e-9);return{gross:g,it:it,lt:lt,tax:it+lt,net:g-it-lt}};if(a<=0)return f(0);if(mode!=='net')return f(a);var g0=Math.round(a/(1-rate*1.1/100));var best=null;for(var d=0;d<=30&&!best;d++){if(f(g0-d).net===a)best=f(g0-d);else if(f(g0+d).net===a)best=f(g0+d)}if(best)return best;var g=g0-30;while(f(g).net<a)g++;return f(g)},
+  ymd:function(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));return m?Date.UTC(+m[1],+m[2]-1,+m[3]):null},
+  sev:function(s,e,w3,bonus,lv){var a=Calc.ymd(s),b=Calc.ymd(e);if(a===null||b===null||b<=a)return null;var days=Math.round((b-a)/864e5);var d=new Date(b);d.setUTCMonth(d.getUTCMonth()-3);var p3=Math.round((b-d.getTime())/864e5);var avg=(w3+bonus*3/12+lv*3/12)/p3;return{days:days,p3:p3,avg:Math.round(avg*100)/100,pay:Math.floor(avg*30*days/365+1e-6),ok:days>=365,years:days/365}},
+  svc:function(s,e){var a=Calc.ymd(s),b=Calc.ymd(e);if(a===null||b===null||b<a)return null;var A=new Date(a),B=new Date(b);var m=(B.getUTCFullYear()-A.getUTCFullYear())*12+(B.getUTCMonth()-A.getUTCMonth());if(B.getUTCDate()<A.getUTCDate())m--;return{months:m,years:Math.floor(m/12)}},
+  leave:function(s,e,daily,unused){var v=Calc.svc(s,e);if(!v)return null;var days,kind;if(v.years<1){days=Math.min(v.months,11);kind='month'}else{days=Math.min(15+Math.floor((v.years-1)/2),25);kind='year'}return{days:days,kind:kind,years:v.years,months:v.months,pay:Math.round(daily*unused)}},
+  loan:function(P,rp,n,type){if(P<=0||n<=0)return null;var r=rp/1200;if(type==='pr'){var pp=P/n;return{first:Math.round(pp+P*r),last:Math.round(pp+pp*r),interest:Math.round(P*r*(n+1)/2),total:Math.round(P+P*r*(n+1)/2)}}var pay=r>0?P*r/(1-Math.pow(1+r,-n)):P/n;return{first:Math.round(pay),last:Math.round(pay),interest:Math.round(pay*n-P),total:Math.round(pay*n)}}
+};
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const won=n=>(n<0?'-':'')+Math.abs(Math.round(n)).toLocaleString('ko-KR')+'원';
+const pct=n=>(Math.round(n*10)/10).toLocaleString('ko-KR')+'%';
+const pct2=n=>(Math.round(n*100)/100).toLocaleString('ko-KR')+'%';
+const cnt=n=>n.toLocaleString('ko-KR')+'개';
+const ppl=n=>n.toLocaleString('ko-KR')+'명';
+const kg=n=>(Math.round(n*10)/10).toLocaleString('ko-KR')+'kg';
+const row=(k,v)=>'<div><span>'+k+'</span><b>'+v+'</b></div>';
+const st={tax:'gen',vmode:'total',fvx:'ex',fsh:'both',trs:'y',ik:'g',wy:'2026',jy:'2026',w3m:'gross',w3r:'3',lnt:'eq'};
+const copies={};
+function seg(id,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);st[key]=b.dataset.v;run()})}
+function setSeg(id,key,v){for(const x of $(id).children)x.setAttribute('aria-pressed',x.dataset.v===v);st[key]=v}
+seg('m_tax','tax');seg('v_mode','vmode');seg('f_vx','fvx');seg('f_sh','fsh');seg('t_rs','trs');seg('i_k','ik');seg('w_y','wy');seg('j_y','jy');seg('w3_m','w3m');seg('w3_r','w3r');seg('ln_t','lnt');
+const CHK='공개된 공식 요율표를 아직 확인하지 못해 자동으로 채우지 않습니다.';
+const MKN={
+  own:'판매자센터의 <b>내 요율</b>을 직접 넣으세요.',
+  ss:'<b>스마트스토어</b> — '+CHK+' 판매자센터 수수료 정보의 내 요율(주문관리·매출연동)을 넣으세요.',
+  cp:'<b>쿠팡</b> — '+CHK+' 윙의 카테고리 판매 수수료를 넣으세요.',
+  st11:'<b>11번가</b> — '+CHK+' 카테고리별 수수료는 셀러오피스 로그인 후 보입니다.',
+  gm:'<b>G마켓·옥션</b> — '+CHK+' 카테고리별 서비스이용료는 ESM PLUS에서 확인하세요.',
+  oh:'<b>오늘의집</b> — '+CHK+' 입점 시 안내받은 판매 수수료를 넣으세요.',
+  kakao:'<b>카카오쇼핑(톡스토어)</b> — '+CHK+' 공식 가이드의 계산식은 (상품주문금액 − 판매자 할인) × 수수료율입니다. 요율은 상품정보 화면에서 확인하세요. 출처 <a href="https://kakaobusiness.gitbook.io/main/tool/talkstore/calculate" target="_blank" rel="noopener">카카오비즈니스 정산 가이드</a> · 확인일 2026-12-10',
+  toss:'<b>토스쇼핑 공식</b>: 상품 판매 수수료 기본 <b>8% (VAT 별도)</b>, 배송비에는 결제 수수료만 붙습니다. 결제 수수료는 영중소 등급·토스페이 청약에 따라 달라 직접 넣으세요. 2026-01-19 결제분부터 판매 수수료는 판매가 − 셀러 부담 쿠폰 기준입니다. 첫 입점 30일·광고 등록 상품은 판매 수수료 면제. 출처 <a href="https://shopping-docs.toss.im/shopping-operations/order/settlement" target="_blank" rel="noopener">토스쇼핑 판매자 가이드(정산)</a>, <a href="https://toss.im/business/shopping" target="_blank" rel="noopener">토스쇼핑 입점 안내</a> · 확인일 2026-12-10'
+};
+function market(){const v=$('f_mk').value;$('f_mknote').innerHTML=MKN[v]||MKN.own;const m=Calc.MARKET[v];
+  if(m){$('f_r2').value=String(m.r2);setSeg('f_vx','fvx',m.vatEx?'ex':'in');setSeg('f_sh','fsh',m.shipSale?'both':(m.shipPay?'pay':'n'));$('f_r1h').textContent='결제 수수료 — 영중소 등급에 따라 달라 직접 입력(기본값 3%는 예시)';$('f_r2h').textContent='공식 확인 값으로 채웠습니다';}
+  else{$('f_r1h').textContent="예시값입니다 — 판매자센터 '수수료 정보'에서 내 요율로 바꾸세요";$('f_r2h').textContent='예시값입니다 — 유입 경로·카테고리별 내 요율로 바꾸세요';}
+  run()}
+$('f_mk').addEventListener('change',market);
+function run(){
+  const N=Calc.num;
+  const p=N($('m_p').value),c=N($('m_c').value),s=N($('m_s').value),f=N($('m_f').value),t=N($('m_t').value),gen=st.tax==='gen';
+  const r=Calc.margin(p,c,s,f,gen);
+  $('m_out').textContent=won(r.profit);$('m_out').classList.toggle('neg',r.profit<0);
+  $('m_rate').textContent='마진율 '+pct(r.rate)+(gen?' (부가세 제외 매출 기준)':'');
+  const parts=[[c,'#8f7aa8'],[s,'#5d4870'],[r.fee,'#c9b8d6'],[r.vat,'#6b5a3a'],[Math.max(r.profit,0),'#ff8fa3']];
+  const tot=parts.reduce((a,b)=>a+Math.max(b[0],0),0)||1;
+  $('m_bar').innerHTML=parts.map(x=>'<i style="width:'+(Math.max(x[0],0)/tot*100)+'%;background:'+x[1]+'"></i>').join('');
+  const tp=Calc.price(c,s,f,t);
+  $('m_rows').innerHTML=row('수수료',won(r.fee))+(gen?row('납부할 부가세(추정)',won(r.vat)):'')+row('목표 마진 '+pct(t)+' 판매가',tp===null?'불가(수수료+마진 100% 이상)':won(tp));
+  copies.m='이익: =ROUND((판매가-원가-배송비-ROUND(판매가*수수료율,0))'+(gen?'*10/11':'')+',0)\n목표 판매가: =CEILING((원가+배송비)/(1-수수료율-목표마진율),10)';
+  const fp=N($('f_p').value),fs=N($('f_s').value),r1=N($('f_r1').value),r2=N($('f_r2').value),ex=st.fvx==='ex',on1=st.fsh!=='n',on2=st.fsh==='both';
+  const fr=Calc.fees(fp,fs,r1,r2,ex,on1,on2);
+  $('f_out').textContent=won(fr.settle);$('f_out').classList.toggle('neg',fr.settle<0);
+  $('f_eff').textContent='고객 결제액 '+won(fp+fs)+' 중 수수료 '+pct(fr.eff);
+  $('f_rows').innerHTML=row('결제·주문관리 수수료',won(fr.f1))+row('판매·카테고리 수수료',won(fr.f2))+row('수수료 합계',won(fr.fee));
+  const B1=on1?'(판매가+배송비)':'판매가',B2=on2?'(판매가+배송비)':'판매가',K=ex?'*1.1':'';
+  copies.f='수수료1: =ROUND('+B1+'*요율1'+K+',0)\n수수료2: =ROUND('+B2+'*요율2'+K+',0)\n정산예정: =판매가+배송비-수수료1-수수료2';
+  const sp=N($('s_p').value),ss=N($('s_s').value),sf=N($('s_f').value),sm=N($('s_m').value);
+  const sr=Calc.maxSupply(sp,ss,sf,sm);
+  $('s_out').textContent=sr.cost>0?won(sr.cost):'불가';$('s_out').classList.toggle('neg',sr.cost<=0);
+  $('s_cap').textContent=sr.cost>0?'10원 단위 내림 · 이 값 이하로 받아야 마진 '+pct(sm)+' 이상':'판매가를 올리거나 마진·배송비를 낮춰야 합니다';
+  $('s_rows').innerHTML=row('수수료',won(sr.fee))+row('남길 마진',won(sp*sm/100))+row('공급가(부가세 별도)',sr.cost>0?won(sr.costEx):'-');
+  copies.s='최대 공급가: =FLOOR(판매가-배송비-ROUND(판매가*수수료율,0)-판매가*목표마진율,10)\n부가세 별도: =ROUND(최대공급가*10/11,0)';
+  const a=N($('v_a').value);const v=st.vmode==='total'?Calc.vatFromTotal(a):Calc.vatFromSupply(a);
+  $('v_out').textContent=won(v.vat);
+  $('v_rows').innerHTML=row('공급가액',won(v.supply))+row('부가세',won(v.vat))+row('합계금액',won(v.total));
+  copies.v=st.vmode==='total'?'공급가액: =ROUND(합계*10/11,0)\n부가세: =합계-공급가액':'부가세: =ROUNDDOWN(공급가액*0.1,0)\n합계: =공급가액+부가세';
+  const ad=N($('r_ad').value),rv=N($('r_rev').value),rm=N($('r_m').value);
+  const ro=Calc.roas(ad,rv),be=Calc.beRoas(rm);
+  $('r_out').textContent=pct(ro);
+  $('r_be').textContent=be===null?'손익분기 ROAS: 마진율을 넣어 주세요':'손익분기 ROAS '+pct(be)+(ro>=be?' — 이익 구간':' — 손해 구간');
+  const gain=rv*rm/100-ad;
+  $('r_rows').innerHTML=row('광고 매출의 마진',won(rv*rm/100))+row('광고비 뺀 이익',won(gain));
+  copies.r='ROAS: =광고매출/광고비\n손익분기 ROAS: =1/마진율\n광고 후 이익: =광고매출*마진율-광고비';
+  const dr=Calc.discount(N($('d_p').value),N($('d_r').value),N($('d_k').value),N($('d_c').value),N($('d_s').value),N($('d_f').value));
+  $('d_out').textContent=won(dr.after);$('d_out').classList.toggle('neg',dr.after<0);
+  $('d_cap').textContent='할인 전 '+won(dr.before)+' → 할인 후 마진율 '+pct(dr.rate);
+  $('d_rows').innerHTML=row('고객 결제액',won(dr.paid))+row('실제 할인율',pct(dr.dRate))+row('1개 이익 감소',won(dr.before-dr.after))+row('같은 총이익에 필요한 판매량',dr.mult===null?'할인 후 손해':'할인 전의 '+(Math.round(dr.mult*100)/100)+'배');
+  copies.d='결제액: =MAX(ROUND(정가*(1-할인율),0)-쿠폰,0)\n할인 후 이익: =ROUND((결제액-원가-배송비-ROUND(결제액*수수료율,0))*10/11,0)\n필요 판매량 배수: =할인전이익/할인후이익';
+  const br=Calc.bep(N($('b_fx').value),N($('b_u').value),N($('b_t').value),N($('b_d').value));
+  if(br===null){$('b_out').textContent='계산 불가';$('b_out').classList.add('neg');$('b_cap').textContent='1개당 이익이 0원 이하면 팔수록 손해입니다';$('b_rows').innerHTML=''}
+  else{$('b_out').textContent=cnt(br.be);$('b_out').classList.remove('neg');$('b_cap').textContent=br.beDay===null?'판매 일수를 넣으면 하루 판매량이 나옵니다':'하루 '+cnt(br.beDay)+' 이상 팔아야 고정비를 넘습니다';
+    $('b_rows').innerHTML=row('목표 순이익 달성 판매량',cnt(br.goal))+(br.goalDay===null?'':row('목표 달성 하루 판매량',cnt(br.goalDay)));}
+  copies.b='손익분기 판매량: =ROUNDUP(고정비/개당이익,0)\n목표 판매량: =ROUNDUP((고정비+목표이익)/개당이익,0)\n하루 판매량: =ROUNDUP(판매량/판매일수,0)';
+  const kr=Calc.markup(N($('k_c').value),N($('k_p').value),N($('k_g').value));
+  $('k_out').textContent=pct(kr.costRate);
+  $('k_cap').textContent='마진율 '+pct(kr.margin)+' · 마크업 '+pct(kr.markup);
+  $('k_rows').innerHTML=row('마진율 '+pct(N($('k_g').value))+'에 필요한 배수',kr.mult===null?'-':'원가 × '+(Math.round(kr.mult*100)/100))+row('그때 판매가',kr.price===null?'-':won(kr.price));
+  copies.k='원가율: =원가/판매가\n마진율: =(판매가-원가)/판매가\n마크업: =(판매가-원가)/원가\n목표 판매가: =CEILING(원가/(1-목표마진율),10)';
+  const rs=st.trs==='y';
+  const tr=Calc.returns(N($('t_p').value),N($('t_c').value),N($('t_s').value),N($('t_f').value),N($('t_r').value),N($('t_x').value),rs);
+  $('t_out').textContent=won(tr.avg);$('t_out').classList.toggle('neg',tr.avg<0);
+  $('t_cap').textContent='반품 없을 때 '+won(tr.ok)+' · 1건당 '+won(tr.drop)+' 감소';
+  $('t_rows').innerHTML=row('반품 1건 손실',won(tr.loss))+row('이 반품률 넘으면 손해',tr.ok>0?pct(tr.beRate):'반품 없어도 손해');
+  copies.t='정상 이익: =ROUND((판매가-원가-배송비-ROUND(판매가*수수료율,0))*10/11,0)\n반품 손실: =ROUND((배송비+반품비용'+(rs?'':'+원가')+')*10/11,0)\n평균 이익: =ROUND((1-반품률)*정상이익-반품률*반품손실,0)\n손익분기 반품률: =정상이익/(정상이익+반품손실)';
+  const gr=Calc.goal(N($('g_t').value),N($('g_a').value),N($('g_c').value),N($('g_cpc').value),N($('g_d').value));
+  if(gr===null){$('g_out').textContent='계산 불가';$('g_out').classList.add('neg');$('g_cap').textContent='객단가와 전환율을 0보다 크게 넣어 주세요';$('g_rows').innerHTML=''}
+  else{$('g_out').textContent=ppl(gr.visits);$('g_out').classList.remove('neg');$('g_cap').textContent=gr.day===null?'한 달 일수를 넣으면 하루 방문자가 나옵니다':'하루 '+ppl(gr.day)+' 방문이 필요합니다';
+    $('g_rows').innerHTML=row('필요한 주문 수',cnt(gr.orders).replace('개','건'))+(N($('g_cpc').value)>0?row('전부 광고로 데려오면 광고비',won(gr.ad))+row('매출 대비 광고비',pct(gr.adRate)):'');}
+  copies.g='필요 주문: =ROUNDUP(목표매출/객단가,0)\n필요 방문자: =ROUNDUP(필요주문/전환율,0)\n광고비: =필요방문자*클릭당비용';
+  const er=Calc.bundle([[N($('e_a').value),N($('e_aq').value)],[N($('e_b').value),N($('e_bq').value)],[N($('e_c').value),N($('e_cq').value)]],N($('e_k').value),N($('e_p').value),N($('e_s').value),N($('e_f').value));
+  $('e_out').textContent=won(er.profit);$('e_out').classList.toggle('neg',er.profit<0);
+  $('e_cap').textContent='세트 원가 '+won(er.cost)+' · 마진율 '+pct(er.rate);
+  $('e_rows').innerHTML=row('수수료',won(er.fee))+row('납부할 부가세(추정)',won(er.vat));
+  copies.e='세트 원가: =A원가*A개수+B원가*B개수+C원가*C개수+포장비\n세트 이익: =ROUND((판매가-세트원가-배송비-ROUND(판매가*수수료율,0))*10/11,0)';
+  const ir=Calc.simple(N($('i_y').value),st.ik==='r');
+  $('i_out').textContent=ir.ok?'간이과세 기준 안':'일반과세 대상';$('i_out').classList.toggle('neg',!ir.ok);
+  $('i_cap').textContent=ir.ok?'기준까지 '+won(ir.gap)+' 남음':'기준보다 '+won(-ir.gap)+' 많음';
+  $('i_rows').innerHTML=row('기준 금액(미만)',won(ir.limit))+row('월평균 매출',won(N($('i_y').value)/12));
+  copies.i='간이과세 기준 안인가: =IF(연매출<'+ir.limit+',"기준 안","일반과세")';
+  const cr=Calc.card(N($('c_s').value),+$('c_t').value,N($('c_k').value));
+  $('c_out').textContent=won(cr.fee);
+  $('c_cap').textContent='실제 수수료율 '+pct2(cr.eff)+' · 1년이면 '+won(cr.year);
+  $('c_rows').innerHTML=row('신용카드분 ('+pct2(cr.rc)+')',won(cr.credit))+row('체크카드분 ('+pct2(cr.rd)+')',won(cr.check));
+  copies.c='신용카드 수수료: =ROUND(카드매출*(1-체크비중)*'+cr.rc+'%,0)\n체크카드 수수료: =ROUND(카드매출*체크비중*'+cr.rd+'%,0)\n합계: =신용+체크';
+  const orr=Calc.stock(N($('o_d').value),N($('o_l').value),N($('o_s').value),N($('o_h').value),N($('o_c').value));
+  if(orr===null){$('o_out').textContent='계산 불가';$('o_out').classList.add('neg');$('o_cap').textContent='하루 판매량을 0보다 크게 넣어 주세요';$('o_rows').innerHTML=''}
+  else{$('o_out').textContent=cnt(orr.rop);$('o_out').classList.toggle('neg',orr.now);
+    $('o_cap').textContent=orr.now?(orr.stockout?'지금 바로 발주 — 입고 전에 품절될 수 있습니다':'지금 발주할 때입니다'):orr.wait+'일 뒤쯤 발주하면 됩니다';
+    $('o_rows').innerHTML=row('1회 발주량',cnt(orr.qty))+row('안전재고',cnt(orr.safety))+row('지금 재고로 버티는 날',orr.left.toLocaleString('ko-KR')+'일');}
+  copies.o='발주점: =ROUNDUP(하루판매량*(리드타임+안전일수),0)\n1회 발주량: =ROUNDUP(하루판매량*버틸일수,0)\n남은 일수: =ROUNDDOWN(현재재고/하루판매량,0)';
+  const wr=Calc.wage(N($('w_h').value),N($('w_w').value),st.wy);
+  $('w_out').textContent=won(wr.month);$('w_out').classList.toggle('neg',!wr.ok);
+  $('w_cap').textContent=wr.ok?st.wy+'년 최저임금 '+won(wr.min)+' 이상':st.wy+'년 최저임금 '+won(wr.min)+'보다 낮습니다';
+  $('w_rows').innerHTML=row('월 유급시간',wr.hours.toLocaleString('ko-KR')+'시간')+row('주휴시간(1주)',wr.ju?wr.ju.toLocaleString('ko-KR')+'시간':'없음(주 15시간 미만)')+row('최저임금 기준 월급',won(wr.minMonth));
+  copies.w='주휴시간: =IF(주시간>=15,MIN(주시간,40)/40*8,0)\n월 유급시간: =ROUND((MIN(주시간,40)+주휴시간)*365/7/12,0)\n월급: =ROUND(시급*월유급시간,0)';
+  const ar=Calc.adclick(N($('a_i').value),N($('a_c').value),N($('a_x').value),N($('a_o').value),N($('a_u').value));
+  $('a_out').textContent=won(ar.net);$('a_out').classList.toggle('neg',ar.net<0);
+  $('a_cap').textContent=ar.beCpc===null?'클릭 수를 넣으면 손익분기 클릭당 비용이 나옵니다':'클릭당 '+won(ar.cpc)+' · 손익분기 클릭당 '+won(ar.beCpc)+(ar.cpc<=ar.beCpc?' — 이익 구간':' — 손해 구간');
+  $('a_rows').innerHTML=row('클릭률(CTR)',pct2(ar.ctr))+row('클릭당 비용(CPC)',won(ar.cpc))+row('구매 전환율',pct2(ar.cvr))+row('주문 1건 광고비(CPA)',ar.cpa===null?'-':won(ar.cpa))+row('손익분기 CPA',won(ar.beCpa));
+  copies.a='클릭률: =클릭/노출\n클릭당 비용: =ROUND(광고비/클릭,0)\n전환율: =주문/클릭\nCPA: =ROUND(광고비/주문,0)\n손익분기 CPC: =ROUNDDOWN(개당이익*주문/클릭,0)\n광고 후 이익: =주문*개당이익-광고비';
+  const up=N($('u_p').value);
+  const ur=Calc.raise(up,N($('u_c0').value),N($('u_c1').value),N($('u_s').value),N($('u_f').value));
+  if(ur.keepProfit===null){$('u_out').textContent='계산 불가';$('u_out').classList.add('neg');$('u_cap').textContent='지금 이익이 0원 이하라 지킬 이익이 없습니다';}
+  else{$('u_out').textContent=won(ur.keepProfit);$('u_out').classList.remove('neg');$('u_cap').textContent='지금보다 '+won(ur.keepProfit-up)+' ('+pct(ur.up1)+') 올리면 1개 이익 '+won(ur.before)+' 유지';}
+  $('u_rows').innerHTML=row('판매가 그대로면 1개 이익',won(ur.after)+' ('+won(ur.after-ur.before)+')')+row('마진율 그대로면 판매가',ur.keepRate===null?'-':won(ur.keepRate))+row('마진율 변화(판매가 그대로)',pct(ur.rateB)+' → '+pct(ur.rateA));
+  copies.u='새 원가 이익: =ROUND((판매가-새원가-배송비-ROUND(판매가*수수료율,0))*10/11,0)\n이익 유지 판매가(근사): =CEILING((지금이익*1.1+새원가+배송비)/(1-수수료율),10)\n마진율 유지 판매가: =CEILING((새원가+배송비)/(1-수수료율-지금마진율),10)';
+  const nr=Calc.turn(N($('n_c').value),N($('n_b').value),N($('n_e').value),N($('n_d').value));
+  if(nr===null){$('n_out').textContent='계산 불가';$('n_out').classList.add('neg');$('n_cap').textContent='재고 금액을 0보다 크게 넣어 주세요';$('n_rows').innerHTML=''}
+  else{$('n_out').textContent=(Math.round(nr.turn*10)/10).toLocaleString('ko-KR')+'회';$('n_out').classList.remove('neg');$('n_cap').textContent=nr.days===null?'팔린 원가가 0이면 재고가 돌지 않습니다':'재고가 한 번 다 팔리는 데 평균 '+(Math.round(nr.days*10)/10).toLocaleString('ko-KR')+'일';
+    $('n_rows').innerHTML=row('평균 재고',won(nr.avg))+row('재고일수',nr.days===null?'-':(Math.round(nr.days*10)/10).toLocaleString('ko-KR')+'일');}
+  copies.n='평균 재고: =(기초재고+기말재고)/2\n재고회전율: =매출원가/평균재고\n재고일수: =기간일수/재고회전율';
+  const pr=Calc.tprice(N($('p_x').value),N($('p_c').value),N($('p_s').value),N($('p_f').value));
+  if(pr===null){$('p_out').textContent='계산 불가';$('p_out').classList.add('neg');$('p_cap').textContent='수수료율은 100% 미만, 남길 돈은 0원 이상으로 넣어 주세요';$('p_rows').innerHTML=''}
+  else{$('p_out').textContent=won(pr.price);$('p_out').classList.remove('neg');$('p_cap').textContent='10원 단위 · 이 가격이면 1개에 '+won(pr.profit)+' 남음 (마진율 '+pct(pr.rate)+')';
+    $('p_rows').innerHTML=row('수수료',won(pr.fee))+row('납부할 부가세(추정)',won(pr.vat))+row('10원 낮추면 1개 이익',won(Calc.margin(pr.price-10,N($('p_c').value),N($('p_s').value),N($('p_f').value),true).profit));}
+  copies.p='판매가(근사): =CEILING((남길돈*1.1+원가+배송비)/(1-수수료율),10)\n확인용 이익: =ROUND((판매가-원가-배송비-ROUND(판매가*수수료율,0))*10/11,0)';
+  const xq=N($('x_q').value);
+  const xr=Calc.compare(N($('x_p').value),N($('x_c').value),N($('x_s').value),N($('x_a').value),N($('x_b').value),xq);
+  $('x_out').textContent=won(Math.abs(xr.diff));$('x_out').classList.remove('neg');
+  $('x_cap').textContent=xr.diff===0?'두 마켓 이익이 같습니다':(xr.diff>0?'마켓 A':'마켓 B')+'가 1개에 '+won(Math.abs(xr.diff))+' 더 남습니다 · 한 달 '+won(Math.abs(xr.month));
+  $('x_rows').innerHTML=row('마켓 A 1개 이익',won(xr.a)+' ('+pct(xr.rateA)+')')+row('마켓 B 1개 이익',won(xr.b)+' ('+pct(xr.rateB)+')')+row('마켓 A 수수료',won(xr.feeA))+row('마켓 B 수수료',won(xr.feeB))+row('1년이면 차이',won(Math.abs(xr.month)*12));
+  copies.x='마켓별 이익: =ROUND((판매가-원가-배송비-ROUND(판매가*수수료율,0))*10/11,0)\n한 달 차이: =(이익A-이익B)*월판매량';
+  const yr=Calc.vatDue(N($('y_s').value),N($('y_b').value));
+  $('y_out').textContent=yr.due<0?won(-yr.due)+' 환급':won(yr.due);$('y_out').classList.toggle('neg',yr.due<0);
+  $('y_cap').textContent=yr.due<0?'매입세액이 더 많아 돌려받는 쪽입니다(추정)':'매출의 '+pct(yr.rate)+' 정도를 부가세로 따로 떼어 두세요';
+  $('y_rows').innerHTML=row('매출세액',won(yr.out))+row('매입세액',won(yr.inp))+row('납부(−환급)',won(yr.due));
+  copies.y='매출세액: =매출합계-ROUND(매출합계*10/11,0)\n매입세액: =매입합계-ROUND(매입합계*10/11,0)\n납부액: =매출세액-매입세액';
+  const qr=Calc.importCost(N($('q_p').value),N($('q_sh').value),N($('q_fx').value),N($('q_r').value),N($('q_l').value),N($('q_n').value));
+  if(qr.unit===null){$('q_out').textContent='계산 불가';$('q_out').classList.add('neg');$('q_cap').textContent='수량을 1개 이상으로 넣어 주세요'}
+  else{$('q_out').textContent=won(qr.unit);$('q_out').classList.remove('neg');$('q_cap').textContent='전체 '+won(qr.total)+' · 부가세 공제 후(일반과세자) 1개 '+won(qr.unitEx)}
+  $('q_rows').innerHTML=row('관세의 과세가격(원화)',won(qr.cif))+row('관세',won(qr.duty))+row('수입 부가세',won(qr.vat))+row('세금 합계',won(qr.tax))+row('국내 비용',won(N($('q_l').value)));
+  copies.q='과세가격: =ROUNDDOWN((상품가격+운송비)*환율,0)\n관세: =ROUNDDOWN(과세가격*관세율,0)\n수입 부가세: =ROUNDDOWN((과세가격+관세)*10%,0)\n1개 원가: =ROUND((과세가격+관세+부가세+국내비용)/수량,0)';
+  const zr=Calc.volWeight(N($('z_a').value),N($('z_b').value),N($('z_c').value),N($('z_w').value),N($('z_d').value));
+  if(zr===null){$('z_out').textContent='계산 불가';$('z_out').classList.add('neg');$('z_cap').textContent='나누는 수를 0보다 크게 넣어 주세요';$('z_rows').innerHTML=''}
+  else{$('z_out').textContent=kg(zr.bill);$('z_out').classList.remove('neg');$('z_cap').textContent=zr.byVol?'부피무게가 더 커서 부피 기준으로 요금이 매겨집니다':'실제 무게가 더 커서 실제 무게 기준입니다';
+    $('z_rows').innerHTML=row('부피무게',kg(zr.vw))+row('실제 무게',kg(N($('z_w').value)))+row('세 변의 합',zr.sum.toLocaleString('ko-KR')+'cm')+row('부피(CBM)',zr.cbm.toLocaleString('ko-KR')+'㎥');}
+  copies.z='부피무게: =ROUNDUP(가로*세로*높이/나누는수,1)\n요금 기준 무게: =MAX(부피무게,실제무게)\n세 변의 합: =가로+세로+높이';
+  const hr=Calc.unitPrice(N($('h_ap').value),N($('h_aq').value),N($('h_bp').value),N($('h_bq').value),N($('h_u').value));
+  const hu=N($('h_u').value).toLocaleString('ko-KR');
+  if(hr===null){$('h_out').textContent='계산 불가';$('h_out').classList.add('neg');$('h_cap').textContent='용량과 비교 단위를 0보다 크게 넣어 주세요';$('h_rows').innerHTML=''}
+  else{$('h_out').classList.remove('neg');$('h_out').textContent=hr.cheap==='='?'두 상품 단가가 같습니다':'상품 '+hr.cheap+'가 '+pct(hr.gap)+' 쌉니다';$('h_cap').textContent='단위 '+hu+'당 가격으로 비교';
+    $('h_rows').innerHTML=row('상품 A · '+hu+'당',won(hr.a))+row('상품 B · '+hu+'당',won(hr.b))+row('A 용량을 B 단가로 사면',won(hr.b/N($('h_u').value)*N($('h_aq').value)));}
+  copies.h='단가 A: =가격A/용량A*비교단위\n단가 B: =가격B/용량B*비교단위\n차이율: =ABS(단가A-단가B)/MAX(단가A,단가B)';
+  const jr=Calc.ins(N($('j_p').value),st.jy,N($('j_e').value),N($('j_x').value));
+  $('j_out').textContent=won(jr.emp);
+  $('j_cap').textContent='세금 빼기 전 실수령 '+won(jr.net)+' · 사업주 부담 '+won(jr.er);
+  $('j_rows').innerHTML=row('국민연금 (기준 '+won(jr.base)+')',won(jr.np))+row('건강보험',won(jr.hi))+row('장기요양 (건보료의 '+pct2(jr.ltRatio)+')',won(jr.lt))+row('고용보험',won(jr.ei))+row('사업주 부담 합계',won(jr.er))+row('회사가 쓰는 총 인건비',won(jr.cost));
+  copies.j='국민연금(근로자): =ROUNDDOWN(MIN(MAX(ROUNDDOWN(월보수,-3),410000),6590000)*연금요율/2,0)\n건강보험(근로자): =ROUNDDOWN(월보수*7.19%/2,0)\n장기요양: =ROUNDDOWN(건강보험료*13.14%,0)   ← 2027년은 13.90%\n고용보험(근로자): =ROUNDDOWN(월보수*0.9%,0)';
+  const kr2=Calc.itax(N($('k2_i').value),N($('k2_d').value),N($('k2_c').value));
+  $('k2_out').textContent=won(kr2.total);
+  $('k2_cap').textContent='과세표준 '+won(kr2.base)+' · 한계세율 '+kr2.rate+'% · 소득 대비 '+pct(kr2.eff);
+  $('k2_rows').innerHTML=row('산출세액',won(kr2.tax))+row('공제·기납부 뺀 종합소득세',won(kr2.due))+row('지방소득세(10%)',won(kr2.local))+row('한 달에 떼어 둘 돈',won(kr2.total/12));
+  copies.k2='과세표준: =MAX(소득금액-소득공제,0)\n산출세액: =과세표준*세율-누진공제   (예: 1,400만~5,000만 → =과세표준*15%-1260000)\n지방소득세: =ROUNDDOWN(종합소득세*10%,0)';
+  const w3=Calc.wht(N($('w3_a').value),+st.w3r,st.w3m);
+  $('w3_out').textContent=won(w3.tax);
+  $('w3_cap').textContent=st.w3m==='net'?'세전 '+won(w3.gross)+'으로 계약하면 '+won(w3.net)+'이 들어갑니다':'받는 사람 통장에 '+won(w3.net)+' 입금';
+  $('w3_rows').innerHTML=row('세전 금액',won(w3.gross))+row('소득세 ('+st.w3r+'%)',won(w3.it))+row('지방소득세 (소득세의 10%)',won(w3.lt))+row('실제 지급액',won(w3.net));
+  copies.w3='소득세: =ROUNDDOWN(세전금액*'+st.w3r+'%,0)\n지방소득세: =ROUNDDOWN(소득세*10%,0)\n실지급액: =세전금액-소득세-지방소득세\n실지급액→세전(근사): =ROUND(실지급액/(1-'+(+st.w3r*1.1)+'%),0)';
+  const sv=Calc.sev($('sv_s').value,$('sv_e').value,N($('sv_w').value),N($('sv_b').value),N($('sv_l').value));
+  if(sv===null){$('sv_out').textContent='계산 불가';$('sv_out').classList.add('neg');$('sv_cap').textContent='퇴직일을 입사일보다 뒤로 넣어 주세요';$('sv_rows').innerHTML=''}
+  else{$('sv_out').textContent=won(sv.pay);$('sv_out').classList.toggle('neg',!sv.ok);$('sv_cap').textContent=sv.ok?'재직 '+sv.days.toLocaleString('ko-KR')+'일 · 1일 평균임금 '+won(sv.avg):'재직 1년 미만이라 법정 퇴직금 대상이 아닙니다(아래 금액은 참고)';
+    $('sv_rows').innerHTML=row('재직일수',sv.days.toLocaleString('ko-KR')+'일')+row('평균임금 산정 기간',sv.p3+'일')+row('1일 평균임금',won(sv.avg))+row('30일분 평균임금',won(sv.avg*30));}
+  copies.sv='재직일수: =퇴직일-입사일\n1일 평균임금: =(3개월임금+상여금*3/12+연차수당*3/12)/(퇴직일-EDATE(퇴직일,-3))\n퇴직금: =ROUNDDOWN(1일평균임금*30*재직일수/365,0)';
+  const lv=Calc.leave($('lv_s').value,$('lv_e').value,N($('lv_d').value),N($('lv_u').value));
+  if(lv===null){$('lv_out').textContent='계산 불가';$('lv_out').classList.add('neg');$('lv_cap').textContent='기준일을 입사일 이후로 넣어 주세요';$('lv_rows').innerHTML=''}
+  else{$('lv_out').textContent=lv.days+'일';$('lv_out').classList.remove('neg');$('lv_cap').textContent=lv.kind==='month'?'입사 1년 미만 — 1개월 개근마다 1일씩(지금까지 '+lv.months+'개월)':'근속 '+lv.years+'년 기준(1년간 80% 이상 출근 시)';
+    $('lv_rows').innerHTML=row('근속',lv.years+'년 '+(lv.months%12)+'개월')+row('다음 가산까지',lv.kind==='month'?'1년 되면 15일':(lv.days>=25?'최대 25일':'근속 '+(lv.years%2===1?lv.years+2:lv.years+1)+'년'))+row('못 쓴 연차수당',won(lv.pay));}
+  copies.lv='1년 미만: =MIN(DATEDIF(입사일,기준일,"m"),11)\n1년 이상: =MIN(15+INT((DATEDIF(입사일,기준일,"y")-1)/2),25)\n연차수당: =1일통상임금*미사용일수';
+  const ln=Calc.loan(N($('ln_p').value),N($('ln_r').value),N($('ln_n').value),st.lnt);
+  if(ln===null){$('ln_out').textContent='계산 불가';$('ln_out').classList.add('neg');$('ln_cap').textContent='대출금과 기간을 0보다 크게 넣어 주세요';$('ln_rows').innerHTML=''}
+  else{$('ln_k').textContent=st.lnt==='pr'?'첫 달 갚는 돈':'매달 갚는 돈';$('ln_out').textContent=won(ln.first);$('ln_out').classList.remove('neg');$('ln_cap').textContent=st.lnt==='pr'?'마지막 달 '+won(ln.last)+'까지 매달 줄어듭니다':'원금과 이자를 합쳐 매달 같은 돈';
+    $('ln_rows').innerHTML=row('총 이자',won(ln.interest))+row('총 갚는 돈',won(ln.total))+row('한 달 이자 부담(평균)',won(ln.interest/N($('ln_n').value)));}
+  copies.ln=st.lnt==='pr'?'월 원금: =대출금/개월\n첫 달: =월원금+대출금*연이율/12\n총 이자: =대출금*연이율/12*(개월+1)/2':'월 상환액: =PMT(연이율/12,개월,-대출금)\n총 이자: =월상환액*개월-대출금';
+  dock();
+}
+/* v0.8 편의 개선: 한 줄 설명·폰 계산기 고르기·결과 복사·결과 막대·입력 편의·주소로 바로 열기 */
+const DESC={
+  margin:['1개 팔면 남는 돈','판매가·원가·수수료를 넣으면 1개 팔 때 남는 돈과 목표 마진 판매가를 알려 줍니다.'],
+  fee:['정산 금액','마켓을 고르고 판매가를 넣으면 수수료를 뺀 정산 예정 금액을 알려 줍니다.'],
+  supply:['위탁 최대 공급가','위탁 판매에서 공급사에 줄 수 있는 최대 공급가를 거꾸로 계산합니다.'],
+  vat:['부가세 나누기','합계금액이나 공급가액을 넣으면 부가세를 나눠 줍니다.'],
+  roas:['광고 수익률','광고비와 광고 매출로 ROAS와 손해가 안 나는 ROAS를 알려 줍니다.'],
+  disc:['할인 후 이익','할인·쿠폰을 하면 1개 이익이 얼마로 줄고 몇 배 더 팔아야 하는지 알려 줍니다.'],
+  bep:['몇 개 팔아야 본전','한 달 고정비를 넘으려면 몇 개를 팔아야 하는지 알려 줍니다.'],
+  mk:['원가율·마크업','원가율·마진율·마크업을 한 번에 보고, 원하는 마진율의 판매가를 알려 줍니다.'],
+  ret:['반품 반영 이익','반품률을 넣으면 주문 1건당 실제 평균 이익과 손해가 나는 반품률을 알려 줍니다.'],
+  goal:['필요 방문자','목표 월 매출에 필요한 주문 수·방문자 수·광고비를 알려 줍니다.'],
+  set:['세트 이익','여러 상품을 묶은 세트의 원가와 1세트 이익을 알려 줍니다.'],
+  simple:['간이과세 기준','직전 연도 매출로 간이과세 기준 안인지 확인합니다.'],
+  card:['카드 수수료','매장 카드 매출에 붙는 한 달 카드 수수료를 매출 구간별로 알려 줍니다.'],
+  stock:['발주 시점','재고가 몇 개 남았을 때 발주하고, 한 번에 몇 개 시킬지 알려 줍니다.'],
+  wage:['월급·주휴수당','시급을 넣으면 주휴수당 포함 월급과 최저임금 충족 여부를 알려 줍니다.'],
+  adc:['CTR·CPC','노출·클릭·광고비·주문으로 클릭률·클릭당 비용과 광고 후 남은 돈을 알려 줍니다.'],
+  raise:['원가 오를 때 판매가','원가가 오르면 지금 이익을 지키려면 판매가를 얼마로 올려야 하는지 알려 줍니다.'],
+  turn:['재고회전율','재고가 1년에 몇 번 팔려 나가는지와 재고일수를 알려 줍니다.'],
+  tp:['1개에 얼마 남기려면','1개에 남기고 싶은 금액을 넣으면 얼마에 팔아야 하는지 알려 줍니다.'],
+  cmp:['마켓 두 곳 비교','같은 상품을 두 마켓에서 팔 때 1개·한 달 이익이 얼마나 차이 나는지 알려 줍니다.'],
+  vdue:['부가세 얼마 낼까','신고 기간 매출과 매입을 넣으면 낼 부가세(또는 환급)를 미리 알려 줍니다.'],
+  imp:['관부가세·수입 원가','해외에서 사 온 상품의 관세·수입 부가세와 1개당 수입 원가를 알려 줍니다.'],
+  vol:['택배 부피무게','상자 크기로 부피무게를 계산하고, 요금이 실제 무게와 부피 중 무엇으로 매겨지는지 알려 줍니다.'],
+  unit:['용량당 단가 비교','용량·개수가 다른 두 상품 중 어느 쪽이 단위당 더 싼지 알려 줍니다.'],
+  itax:['종소세 얼마 낼까','1년 소득금액과 소득공제를 넣으면 종합소득세와 지방소득세를 미리 알려 줍니다.'],
+  wht:['프리랜서 3.3%','프리랜서·외주에 줄 돈에서 떼는 3.3% 세금과 실제 지급액, 또는 실수령을 맞춘 세전 금액을 알려 줍니다.'],
+  sev:['법정 퇴직금 얼마','입사일·퇴직일과 퇴직 전 3개월 임금으로 법정 퇴직금을 알려 줍니다.'],
+  leave:['연차 며칠','입사일로 올해 생기는 연차 일수와 못 쓴 연차수당을 알려 줍니다.'],
+  loan:['대출 월 상환액','대출금·금리·기간으로 매달 갚는 돈과 총 이자를 알려 줍니다.'],
+  ins:['월급 공제·총 인건비','월 보수를 넣으면 근로자 월급에서 빠지는 4대보험료와 사업주 부담·총 인건비를 알려 줍니다.']
+};
+const TABS=[...document.querySelectorAll('.tabs button')];
+$('pick').innerHTML=TABS.map(b=>'<option value="'+b.dataset.t+'">'+b.textContent+' — '+DESC[b.dataset.t][0]+'</option>').join('');
+let EMBED=false;try{EMBED=/(^|[?&])embed=1(&|$)/.test(location.search)}catch(e){}
+if(EMBED)document.body.classList.add('embed');
+let cur='margin';
+function show(t,fromHash){if(!DESC[t])t='margin';cur=t;
+  for(const x of TABS)x.setAttribute('aria-selected',x.dataset.t===t);
+  for(const sct of document.querySelectorAll('.calc'))sct.classList.toggle('on',sct.id===t);
+  $('desc').textContent=DESC[t][1];$('pick').value=t;
+  if(!fromHash&&!EMBED){try{history.replaceState(null,'','#'+t)}catch(e){}}
+  dock()}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
+$('pick').addEventListener('change',()=>show($('pick').value));
+window.addEventListener('hashchange',()=>{let h2='';try{h2=(location.hash||'').slice(1)}catch(e){}if(DESC[h2]){show(h2,true);try{window.scrollTo(0,0)}catch(e){}}});
+function resultText(out){const L=[];for(const el of out.children){
+  if(el.classList.contains('cap')||el.classList.contains('big')){const s=el.textContent.trim();if(s)L.push(s)}
+  else if(el.classList.contains('rows'))for(const d of el.children)L.push(d.children[0].textContent+': '+d.children[1].textContent)}
+  L.push('(참고용 계산 · 셀러 계산기)');return L.join('\n')}
+for(const b of document.querySelectorAll('.copy[data-copy]')){const m=document.createElement('button');m.className='copy main';m.type='button';m.textContent='결과 복사';
+  m.addEventListener('click',async()=>{const txt=resultText(m.closest('.out'));try{await navigator.clipboard.writeText(txt);m.textContent='복사했습니다 — 붙여넣기 하세요'}catch(e){m.textContent='복사가 막혀 있어요 — 결과를 길게 눌러 복사하세요'}setTimeout(()=>m.textContent='결과 복사',2500)});
+  b.parentNode.insertBefore(m,b)}
+const mq=window.matchMedia('(max-width:600px)');
+function dock(){const d=$('dock');if(!d)return;const out=document.querySelector('#'+cur+' .out');const big=out&&out.querySelector('.big');
+  if(!mq.matches||!big){d.classList.remove('on');return}
+  const r=big.getBoundingClientRect();const hidden=r.bottom<0||r.top>window.innerHeight;
+  d.classList.toggle('on',hidden);
+  if(hidden){$('dock_k').textContent=out.querySelector('.cap').textContent;$('dock_v').textContent=big.textContent;$('dock_v').classList.toggle('neg',big.classList.contains('neg'))}}
+window.addEventListener('scroll',dock,{passive:true});window.addEventListener('resize',dock);
+for(const el of document.querySelectorAll('input')){el.addEventListener('input',run);
+  el.addEventListener('focus',()=>{const v0=el.value;try{el.select()}catch(e){}setTimeout(()=>{if(el.value===v0){try{el.select()}catch(e){}}},0)});
+  if(el.getAttribute('inputmode')==='numeric')el.addEventListener('blur',()=>{const v=el.value.trim();if(v&&/^[0-9,\s원]+$/.test(v)){el.value=Calc.num(v).toLocaleString('ko-KR')}})}
+for(const el of document.querySelectorAll('select'))if(el.id!=='f_mk'&&el.id!=='pick')el.addEventListener('change',run);
+for(const b of document.querySelectorAll('.copy[data-copy]'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(copies[b.dataset.copy]);b.textContent='복사했습니다'}catch(e){b.textContent=copies[b.dataset.copy]}setTimeout(()=>b.textContent='엑셀 수식 복사',2500)});
+$('f_mknote').innerHTML=MKN.own;
+let h='';try{h=(location.hash||'').slice(1);const qt=location.search.match(/[?&]t=([a-z]+)/);if(qt&&DESC[qt[1]])h=qt[1]}catch(e){}
+show(DESC[h]?h:'margin',true);
+run();
+setTimeout(()=>{try{window.scrollTo(0,0)}catch(e){}},0);
+window.addEventListener('load',()=>setTimeout(()=>{try{window.scrollTo(0,0)}catch(e){}},0));
+}
+</script>
+</body>
+</html>
