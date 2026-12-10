@@ -1,12 +1,18 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>발주점·발주량 계산기 | 셀러 계산기</title>
-<meta name="description" content="언제, 얼마나 발주할지. 공식 출처 기준, 무료, 입력값 저장 안 함.">
+<meta name="description" content="언제, 얼마나 발주할지. 예: 1회 발주량 360개, 지금 재고로 약 12일 버팀 → 약 2일 뒤 발주. 공식 출처 기준, 무료, 입력값 저장 안 함.">
 <meta name="theme-color" content="#170d1c">
 <link rel="canonical" href="https://delocalc.com/calc/reorder/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="셀러 계산기"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="발주점·발주량 계산기 | 셀러 계산기"><meta property="og:description" content="언제, 얼마나 발주할지. 예: 1회 발주량 360개, 지금 재고로 약 12일 버팀 → 약 2일 뒤 발주. 공식 출처 기준, 무료, 입력값 저장 안 함."><meta property="og:url" content="https://delocalc.com/calc/reorder/">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"발주점·발주량 계산기","url":"https://delocalc.com/calc/reorder/","description":"언제, 얼마나 발주할지","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"JavaScript","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://delocalc.com/"},{"@type":"ListItem","position":2,"name":"발주점·발주량 계산기","item":"https://delocalc.com/calc/reorder/"}]}</script>
 <!-- ADSENSE: 7주 차 승인 후 자동광고/광고 단위 코드 삽입 자리 -->
 </head><body>
 <header><div class="wrap top"><a class="logo" href="/"><span class="mark" aria-hidden="true">%</span>셀러 계산기</a>
@@ -15,6 +21,14 @@
 <iframe class="calc" src="/app/index.html?embed=1&amp;t=stock" title="발주점·발주량 계산기" loading="eager"></iframe>
 <div class="note">참고용 계산입니다. 수수료·세율 출처와 확인일은 계산기 아래와 <a href="/sources/">기준·출처</a>에 있습니다.</div>
 <!-- AD_SLOT: 계산기 아래 — 결과를 가리지 않는 위치 -->
+<section class="info" aria-label="발주점·발주량 계산기 설명">
+<h2>이 계산기로 알 수 있는 것</h2><p>재고가 몇 개 남았을 때 발주하고, 한 번에 몇 개 시킬지 알려 줍니다.</p>
+<h2>계산 방법</h2><ol><li>안전재고 = 하루 판매량 × 안전 일수 (올림)</li><li>발주점 = 하루 판매량 × (입고 기간 + 안전 일수) (올림) — 재고가 이만큼 남으면 발주</li><li>1회 발주량 = 하루 판매량 × 버틸 일수 (올림)</li></ol>
+<h2>예시</h2><div class="ex"><p><b>입력</b> 하루 12개 판매, 입고까지 7일, 안전 3일, 현재 재고 150개, 30일분 발주</p><p>→ 발주점 120개(안전재고 36개)</p><p>→ 1회 발주량 360개, 지금 재고로 약 12일 버팀 → 약 2일 뒤 발주</p></div>
+<p class="srcline">예시 숫자는 위 계산기와 같은 계산식으로 자동 계산한 값입니다.</p>
+<h2>자주 묻는 질문</h2><div class="qa"><b>안전 일수는 며칠로 하나요?</b><p>입고가 자주 늦거나 판매가 들쭉날쭉할수록 길게 잡습니다. 품절이 반복되면 늘리고, 재고가 쌓이면 줄이세요.</p></div>
+<h2>기준과 출처</h2><p class="srcline">이 계산기는 법정 요율이 없는 계산이라 입력한 값으로만 계산합니다. 마켓 수수료처럼 판매자마다 다른 값은 내 판매자 화면의 요율을 직접 넣으세요. 공식 출처 목록은 <a href="/sources/">기준·출처</a>에 있습니다.</p>
+</section>
 <!-- GUIDES:reorder 관련 해설 자리 -->
 <h2>같이 쓰는 계산기</h2><div class="grid"><a class="card" href="/calc/return-rate/"><b>반품률 반영 마진</b><span>반품까지 넣은 평균 이익과 버틸 수 있는 반품률</span></a><a class="card" href="/calc/bundle-cost/"><b>묶음·세트 원가</b><span>여러 상품 세트의 원가와 마진</span></a><a class="card" href="/calc/inventory-turnover/"><b>재고회전</b><span>재고 회전율·재고일수·묶인 돈</span></a></div></main>
 <footer><div class="wrap">

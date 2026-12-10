@@ -1,12 +1,18 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>대출 월 상환액 계산기 | 셀러 계산기</title>
-<meta name="description" content="대출금·금리·기간으로 매달 갚는 돈과 총 이자. 공식 출처 기준, 무료, 입력값 저장 안 함.">
+<meta name="description" content="대출금·금리·기간으로 매달 갚는 돈과 총 이자. 예: 원금균등 첫 달 1,041,667원 → 마지막 달 836,806원, 총 이자 6,354,167원. 공식 출처 기준, 무료, 입력값 저장 안 함.">
 <meta name="theme-color" content="#170d1c">
 <link rel="canonical" href="https://delocalc.com/calc/loan-payment/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="셀러 계산기"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="대출 월 상환액 계산기 | 셀러 계산기"><meta property="og:description" content="대출금·금리·기간으로 매달 갚는 돈과 총 이자. 예: 원금균등 첫 달 1,041,667원 → 마지막 달 836,806원, 총 이자 6,354,167원. 공식 출처 기준, 무료, 입력값 저장 안 함."><meta property="og:url" content="https://delocalc.com/calc/loan-payment/">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"대출 월 상환액 계산기","url":"https://delocalc.com/calc/loan-payment/","description":"대출금·금리·기간으로 매달 갚는 돈과 총 이자","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"JavaScript","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://delocalc.com/"},{"@type":"ListItem","position":2,"name":"대출 월 상환액 계산기","item":"https://delocalc.com/calc/loan-payment/"}]}</script>
 <!-- ADSENSE: 7주 차 승인 후 자동광고/광고 단위 코드 삽입 자리 -->
 </head><body>
 <header><div class="wrap top"><a class="logo" href="/"><span class="mark" aria-hidden="true">%</span>셀러 계산기</a>
@@ -15,7 +21,15 @@
 <iframe class="calc" src="/app/index.html?embed=1&amp;t=loan" title="대출 월 상환액 계산기" loading="eager"></iframe>
 <div class="note">참고용 계산입니다. 수수료·세율 출처와 확인일은 계산기 아래와 <a href="/sources/">기준·출처</a>에 있습니다.</div>
 <!-- AD_SLOT: 계산기 아래 — 결과를 가리지 않는 위치 -->
-<!-- GUIDES:loan-payment 관련 해설 자리 -->
+<section class="info" aria-label="대출 월 상환액 계산기 설명">
+<h2>이 계산기로 알 수 있는 것</h2><p>대출금·금리·기간으로 매달 갚는 돈과 총 이자를 알려 줍니다.</p>
+<h2>계산 방법</h2><ol><li>원리금균등: 월 상환액 = 대출금 × 월이율 ÷ (1 − (1 + 월이율)^−개월 수)</li><li>원금균등: 매달 원금 = 대출금 ÷ 개월 수, 이자는 남은 원금 × 월이율</li><li>월이율 = 연 금리 ÷ 12</li></ol>
+<h2>예시</h2><div class="ex"><p><b>입력</b> 대출 50,000,000원, 연 5%, 60개월</p><p>→ 원리금균등 월 943,562원, 총 이자 6,613,701원</p><p>→ 원금균등 첫 달 1,041,667원 → 마지막 달 836,806원, 총 이자 6,354,167원</p></div>
+<p class="srcline">예시 숫자는 위 계산기와 같은 계산식으로 자동 계산한 값입니다.</p>
+<h2>자주 묻는 질문</h2><div class="qa"><b>어느 방식이 이자가 적나요?</b><p>원금을 빨리 갚는 원금균등이 총 이자가 적습니다. 대신 초기 상환액이 큽니다. 실제 금액은 금융회사 약정(거치 기간·중도상환수수료)에 따라 다릅니다.</p></div>
+<h2>기준과 출처</h2><p class="srcline">이 계산기는 법정 요율이 없는 계산이라 입력한 값으로만 계산합니다. 마켓 수수료처럼 판매자마다 다른 값은 내 판매자 화면의 요율을 직접 넣으세요. 공식 출처 목록은 <a href="/sources/">기준·출처</a>에 있습니다.</p>
+</section>
+<h2>관련 해설</h2><div class="grid"><a class="card" href="/guide/loan-repayment-methods/"><b>대출 월 상환액 — 원리금균등 vs 원금균등 이자 차이</b><span>1,000만 원을 연 5%로 36개월 빌리면 원리금균등은 매달 299,709원(총 이자 789,523원), 원금균등은 첫 달 319,444원에서 줄고 총 이자 770,833원.</span></a></div>
 <h2>같이 쓰는 계산기</h2><div class="grid"><a class="card" href="/calc/roas/"><b>ROAS</b><span>광고비 대비 매출과 손익분기 ROAS</span></a><a class="card" href="/calc/break-even/"><b>손익분기 판매량</b><span>고정비를 넘기려면 한 달·하루 몇 개</span></a><a class="card" href="/calc/sales-target/"><b>목표 매출 방문자·광고비</b><span>목표 매출에 필요한 주문·방문·광고비</span></a></div></main>
 <footer><div class="wrap">
 <div>계산 결과는 참고용입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 신고 결과가 우선합니다.</div>

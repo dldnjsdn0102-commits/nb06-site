@@ -1,12 +1,18 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>부가세 계산기 | 셀러 계산기</title>
-<meta name="description" content="합계 ↔ 공급가·세액 나누기. 공식 출처 기준, 무료, 입력값 저장 안 함.">
+<meta name="description" content="합계 ↔ 공급가·세액 나누기. 예: 공급가액 50,000원 → 세액 5,000원, 합계 55,000원. 공식 출처 기준, 무료, 입력값 저장 안 함.">
 <meta name="theme-color" content="#170d1c">
 <link rel="canonical" href="https://delocalc.com/calc/vat/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="셀러 계산기"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="부가세 계산기 | 셀러 계산기"><meta property="og:description" content="합계 ↔ 공급가·세액 나누기. 예: 공급가액 50,000원 → 세액 5,000원, 합계 55,000원. 공식 출처 기준, 무료, 입력값 저장 안 함."><meta property="og:url" content="https://delocalc.com/calc/vat/">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"부가세 계산기","url":"https://delocalc.com/calc/vat/","description":"합계 ↔ 공급가·세액 나누기","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"JavaScript","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://delocalc.com/"},{"@type":"ListItem","position":2,"name":"부가세 계산기","item":"https://delocalc.com/calc/vat/"}]}</script>
 <!-- ADSENSE: 7주 차 승인 후 자동광고/광고 단위 코드 삽입 자리 -->
 </head><body>
 <header><div class="wrap top"><a class="logo" href="/"><span class="mark" aria-hidden="true">%</span>셀러 계산기</a>
@@ -15,7 +21,15 @@
 <iframe class="calc" src="/app/index.html?embed=1&amp;t=vat" title="부가세 계산기" loading="eager"></iframe>
 <div class="note">참고용 계산입니다. 수수료·세율 출처와 확인일은 계산기 아래와 <a href="/sources/">기준·출처</a>에 있습니다.</div>
 <!-- AD_SLOT: 계산기 아래 — 결과를 가리지 않는 위치 -->
-<h2>관련 해설</h2><div class="grid"><a class="card" href="/guide/simplified-vat-calculation/"><b>간이과세자 부가세 계산법 — 업종별 부가가치율 표와 예시</b><span>간이과세자 부가세는 매출 × 업종별 부가가치율 × 10% − 매입 × 0.5%. 소매업 15% 등 국세청 표와 매출 6천만 원 예시.</span></a></div>
+<section class="info" aria-label="부가세 계산기 설명">
+<h2>이 계산기로 알 수 있는 것</h2><p>합계금액이나 공급가액을 넣으면 부가세를 나눠 줍니다.</p>
+<h2>계산 방법</h2><ol><li>합계금액(부가세 포함) → 공급가액 = 합계 × 10/11 (원 단위 반올림), 세액 = 합계 − 공급가액</li><li>공급가액 → 세액 = 공급가액 × 10% (원 미만 버림), 합계 = 공급가액 + 세액</li></ol>
+<h2>예시</h2><div class="ex"><p><b>입력</b> 합계 55,000원 / 공급가액 50,000원</p><p>→ 합계 55,000원 → 공급가액 50,000원, 세액 5,000원</p><p>→ 공급가액 50,000원 → 세액 5,000원, 합계 55,000원</p></div>
+<p class="srcline">예시 숫자는 위 계산기와 같은 계산식으로 자동 계산한 값입니다.</p>
+<h2>자주 묻는 질문</h2><div class="qa"><b>왜 합계를 1.1로 나누나요?</b><p>일반과세자의 부가가치세율이 10%라서 합계금액 = 공급가액 × 1.1입니다. 그래서 합계 ÷ 1.1(= × 10/11)이 공급가액입니다.</p></div><div class="qa"><b>끝자리 1원 차이는 왜 생기나요?</b><p>원 미만 처리(반올림·버림) 방식 차이 때문입니다. 세금계산서는 발행 시스템의 끝수 처리를 따르세요.</p></div>
+<h2>기준과 출처</h2><p class="srcline">이 계산기는 법정 요율이 없는 계산이라 입력한 값으로만 계산합니다. 마켓 수수료처럼 판매자마다 다른 값은 내 판매자 화면의 요율을 직접 넣으세요. 공식 출처 목록은 <a href="/sources/">기준·출처</a>에 있습니다.</p>
+</section>
+<h2>관련 해설</h2><div class="grid"><a class="card" href="/guide/simplified-vat-calculation/"><b>간이과세자 부가세 계산법 — 업종별 부가가치율 표와 예시</b><span>간이과세자 부가세는 매출 × 업종별 부가가치율 × 10% − 매입 × 0.5%. 소매업 15% 등 국세청 표와 매출 6천만 원 예시.</span></a><a class="card" href="/guide/simplified-vat-threshold-2026/"><b>간이과세자 기준 금액 2026 — 1억 400만 원</b><span>간이과세자 기준은 직전 연도 매출 1억 400만 원 미만(부동산임대·과세유흥 4,800만 원). 2024-07-01 시행.</span></a><a class="card" href="/guide/vat-1-1-calculation/"><b>부가세 계산법 1.1 — 합계에서 부가세 10% 빼는 법</b><span>부가세 포함 금액에서 공급가액은 ÷1.1, 부가세는 합계−공급가액. 합계×10%로 빼면 틀리는 이유와 엑셀 수식.</span></a></div>
 <h2>같이 쓰는 계산기</h2><div class="grid"><a class="card" href="/calc/simplified-vat/"><b>간이과세 기준</b><span>연 매출로 간이과세 해당 여부</span></a><a class="card" href="/calc/vat-payable/"><b>부가세 납부액</b><span>매출세액−매입세액, 환급 여부</span></a><a class="card" href="/calc/import-cost/"><b>관부가세·수입 원가</b><span>해외 소싱 상품의 관세·수입 부가세와 1개 원가</span></a></div></main>
 <footer><div class="wrap">
 <div>계산 결과는 참고용입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 신고 결과가 우선합니다.</div>

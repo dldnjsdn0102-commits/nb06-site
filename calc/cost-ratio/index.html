@@ -1,12 +1,18 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>원가율·마크업 계산기 | 셀러 계산기</title>
-<meta name="description" content="원가율·마진율·마크업과 목표 판매가. 공식 출처 기준, 무료, 입력값 저장 안 함.">
+<meta name="description" content="원가율·마진율·마크업과 목표 판매가. 예: 마진 40% 판매가 11,670원. 공식 출처 기준, 무료, 입력값 저장 안 함.">
 <meta name="theme-color" content="#170d1c">
 <link rel="canonical" href="https://delocalc.com/calc/cost-ratio/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="셀러 계산기"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="원가율·마크업 계산기 | 셀러 계산기"><meta property="og:description" content="원가율·마진율·마크업과 목표 판매가. 예: 마진 40% 판매가 11,670원. 공식 출처 기준, 무료, 입력값 저장 안 함."><meta property="og:url" content="https://delocalc.com/calc/cost-ratio/">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"원가율·마크업 계산기","url":"https://delocalc.com/calc/cost-ratio/","description":"원가율·마진율·마크업과 목표 판매가","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"JavaScript","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://delocalc.com/"},{"@type":"ListItem","position":2,"name":"원가율·마크업 계산기","item":"https://delocalc.com/calc/cost-ratio/"}]}</script>
 <!-- ADSENSE: 7주 차 승인 후 자동광고/광고 단위 코드 삽입 자리 -->
 </head><body>
 <header><div class="wrap top"><a class="logo" href="/"><span class="mark" aria-hidden="true">%</span>셀러 계산기</a>
@@ -15,7 +21,15 @@
 <iframe class="calc" src="/app/index.html?embed=1&amp;t=mk" title="원가율·마크업 계산기" loading="eager"></iframe>
 <div class="note">참고용 계산입니다. 수수료·세율 출처와 확인일은 계산기 아래와 <a href="/sources/">기준·출처</a>에 있습니다.</div>
 <!-- AD_SLOT: 계산기 아래 — 결과를 가리지 않는 위치 -->
-<!-- GUIDES:cost-ratio 관련 해설 자리 -->
+<section class="info" aria-label="원가율·마크업 계산기 설명">
+<h2>이 계산기로 알 수 있는 것</h2><p>원가율·마진율·마크업을 한 번에 보고, 원하는 마진율의 판매가를 알려 줍니다.</p>
+<h2>계산 방법</h2><ol><li>원가율 = 원가 ÷ 판매가 × 100</li><li>마진율 = (판매가 − 원가) ÷ 판매가 × 100</li><li>마크업 = (판매가 − 원가) ÷ 원가 × 100</li><li>목표 마진율 판매가 = 원가 ÷ (1 − 목표 마진율), 10원 단위 올림</li></ol>
+<h2>예시</h2><div class="ex"><p><b>입력</b> 원가 7,000원, 판매가 10,000원, 목표 마진율 40%</p><p>→ 원가율 70%, 마진율 30%, 마크업 42.9%</p><p>→ 마진 40% 판매가 11,670원</p></div>
+<p class="srcline">예시 숫자는 위 계산기와 같은 계산식으로 자동 계산한 값입니다.</p>
+<h2>자주 묻는 질문</h2><div class="qa"><b>원가에 2배를 붙이면 마진율 50%인가요?</b><p>네. 판매가가 원가의 2배면 마크업 100%, 마진율 50%입니다. 다만 수수료·배송비·부가세를 빼면 실제로 남는 비율은 더 낮습니다.</p></div>
+<h2>기준과 출처</h2><p class="srcline">이 계산기는 법정 요율이 없는 계산이라 입력한 값으로만 계산합니다. 마켓 수수료처럼 판매자마다 다른 값은 내 판매자 화면의 요율을 직접 넣으세요. 공식 출처 목록은 <a href="/sources/">기준·출처</a>에 있습니다.</p>
+</section>
+<h2>관련 해설</h2><div class="grid"><a class="card" href="/guide/margin-rate-formula/"><b>마진율 계산 공식 — 마진율·원가율·마크업 차이</b><span>마진율 = (판매가-원가)÷판매가. 원가 1만 원을 2만 5천 원에 팔면 마진율 60%, 마크업 150%. 엑셀 수식 포함.</span></a></div>
 <h2>같이 쓰는 계산기</h2><div class="grid"><a class="card" href="/calc/margin/"><b>마진·판매가 역산</b><span>원가·배송비·수수료로 남는 돈과 목표 마진 판매가를 계산</span></a><a class="card" href="/calc/market-fee/"><b>오픈마켓 수수료·정산</b><span>마켓별 판매·결제 수수료와 실제 정산 금액</span></a><a class="card" href="/calc/supply-price/"><b>위탁 최대 공급가</b><span>판매가에서 거꾸로 받아도 되는 최대 공급가</span></a></div></main>
 <footer><div class="wrap">
 <div>계산 결과는 참고용입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 신고 결과가 우선합니다.</div>

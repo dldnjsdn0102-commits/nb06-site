@@ -1,12 +1,18 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>시급·월급 계산기 | 셀러 계산기</title>
-<meta name="description" content="주휴수당 포함 월급과 시급 환산. 공식 출처 기준, 무료, 입력값 저장 안 함.">
+<meta name="description" content="주휴수당 포함 월급과 시급 환산. 예: 월급 2,156,880원 — 2026 최저임금 월 환산과 같음. 공식 출처 기준, 무료, 입력값 저장 안 함.">
 <meta name="theme-color" content="#170d1c">
 <link rel="canonical" href="https://delocalc.com/calc/wage/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="셀러 계산기"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="시급·월급 계산기 | 셀러 계산기"><meta property="og:description" content="주휴수당 포함 월급과 시급 환산. 예: 월급 2,156,880원 — 2026 최저임금 월 환산과 같음. 공식 출처 기준, 무료, 입력값 저장 안 함."><meta property="og:url" content="https://delocalc.com/calc/wage/">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"시급·월급 계산기","url":"https://delocalc.com/calc/wage/","description":"주휴수당 포함 월급과 시급 환산","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"JavaScript","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://delocalc.com/"},{"@type":"ListItem","position":2,"name":"시급·월급 계산기","item":"https://delocalc.com/calc/wage/"}]}</script>
 <!-- ADSENSE: 7주 차 승인 후 자동광고/광고 단위 코드 삽입 자리 -->
 </head><body>
 <header><div class="wrap top"><a class="logo" href="/"><span class="mark" aria-hidden="true">%</span>셀러 계산기</a>
@@ -15,7 +21,15 @@
 <iframe class="calc" src="/app/index.html?embed=1&amp;t=wage" title="시급·월급 계산기" loading="eager"></iframe>
 <div class="note">참고용 계산입니다. 수수료·세율 출처와 확인일은 계산기 아래와 <a href="/sources/">기준·출처</a>에 있습니다.</div>
 <!-- AD_SLOT: 계산기 아래 — 결과를 가리지 않는 위치 -->
-<!-- GUIDES:wage 관련 해설 자리 -->
+<section class="info" aria-label="시급·월급 계산기 설명">
+<h2>이 계산기로 알 수 있는 것</h2><p>시급을 넣으면 주휴수당 포함 월급과 최저임금 충족 여부를 알려 줍니다.</p>
+<h2>계산 방법</h2><ol><li>주휴시간 = 주 15시간 이상이면 (주 소정근로시간 ÷ 40) × 8시간</li><li>월 환산 시간 = (주 근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12 (반올림)</li><li>월급 = 시급 × 월 환산 시간</li></ol>
+<h2>예시</h2><div class="ex"><p><b>입력</b> 시급 10,320원(2026 최저임금), 주 40시간</p><p>→ 주휴 8시간, 월 209시간</p><p>→ 월급 2,156,880원 — 2026 최저임금 월 환산과 같음</p></div>
+<p class="srcline">예시 숫자는 위 계산기와 같은 계산식으로 자동 계산한 값입니다.</p>
+<h2>자주 묻는 질문</h2><div class="qa"><b>주 15시간 미만이면?</b><p>주휴수당이 생기지 않아 월 환산 시간에서 주휴시간이 빠집니다.</p></div><div class="qa"><b>2027년 최저임금은?</b><p>시간급 10,700원(월 209시간 2,236,300원)으로 고시됐습니다. 계산기에서 연도를 바꿔 비교하세요.</p></div>
+<h2>기준과 출처</h2><p class="srcline">최저임금: 2026년 시간급 10,320원(월 209시간 2,156,880원), 2027년 10,700원(2,236,300원, 2026-08-05 고시) · 출처 <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148945858" target="_blank" rel="noopener">정책브리핑(2025-07-11)</a>, <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744" target="_blank" rel="noopener">고용노동부 보도자료</a> · 확인일 2026-12-09</p>
+</section>
+<h2>관련 해설</h2><div class="grid"><a class="card" href="/guide/annual-leave-days/"><b>연차 계산법 — 1년 15일, 3년 16일, 최대 25일</b><span>입사 1년 미만은 1개월 개근마다 1일(최대 11일), 1년이 되면 15일, 3년부터 2년마다 1일씩 늘어 최대 25일입니다. 연차수당 계산 포함.</span></a><a class="card" href="/guide/four-insurance-calculation/"><b>4대보험 계산법 — 월급 300만 원이면 얼마 빠지나</b><span>2026년 월 보수 300만 원이면 국민연금 142,500원·건강보험 107,850원·장기요양 14,171원·고용보험 27,000원, 근로자 몫 합계 291,521원이 빠집니다.</span></a><a class="card" href="/guide/minimum-wage-2027-monthly/"><b>2027 최저임금 월급 환산 — 주휴수당 포함 2,236,300원</b><span>2027년 최저임금 10,700원, 주 40시간이면 월 2,236,300원(209시간). 2026년은 10,320원·2,156,880원.</span></a></div>
 <h2>같이 쓰는 계산기</h2><div class="grid"><a class="card" href="/calc/four-insurance/"><b>4대보험료</b><span>월 보수로 근로자 공제액·사업주 부담·총 인건비</span></a><a class="card" href="/calc/severance-pay/"><b>퇴직금</b><span>입사일·퇴직일·3개월 임금으로 법정 퇴직금</span></a><a class="card" href="/calc/annual-leave/"><b>연차 일수·연차수당</b><span>입사일로 올해 연차 일수와 못 쓴 연차수당</span></a></div></main>
 <footer><div class="wrap">
 <div>계산 결과는 참고용입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 신고 결과가 우선합니다.</div>

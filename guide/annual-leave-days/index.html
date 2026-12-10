@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연차 계산법 — 1년 15일, 3년 16일, 최대 25일 | 셀러 계산기</title>
+<meta name="description" content="입사 1년 미만은 1개월 개근마다 1일(최대 11일), 1년이 되면 15일, 3년부터 2년마다 1일씩 늘어 최대 25일입니다. 연차수당 계산 포함.">
+<meta name="theme-color" content="#170d1c">
+<link rel="canonical" href="https://delocalc.com/guide/annual-leave-days/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="셀러 계산기"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="연차 계산법 — 1년 15일, 3년 16일, 최대 25일 | 셀러 계산기"><meta property="og:description" content="입사 1년 미만은 1개월 개근마다 1일(최대 11일), 1년이 되면 15일, 3년부터 2년마다 1일씩 늘어 최대 25일입니다. 연차수당 계산 포함."><meta property="og:url" content="https://delocalc.com/guide/annual-leave-days/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"연차 계산법 — 1년 15일, 3년 16일, 최대 25일","description":"입사 1년 미만은 1개월 개근마다 1일(최대 11일), 1년이 되면 15일, 3년부터 2년마다 1일씩 늘어 최대 25일입니다. 연차수당 계산 포함.","inLanguage":"ko-KR","mainEntityOfPage":"https://delocalc.com/guide/annual-leave-days/","author":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"publisher":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"datePublished":"2026-12-10","dateModified":"2026-12-10"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://delocalc.com/"},{"@type":"ListItem","position":2,"name":"해설","item":"https://delocalc.com/guide/"},{"@type":"ListItem","position":3,"name":"연차 계산법 — 1년 15일, 3년 16일, 최대 25일","item":"https://delocalc.com/guide/annual-leave-days/"}]}</script>
+<!-- ADSENSE: 7주 차 승인 후 자동광고/광고 단위 코드 삽입 자리 -->
+</head><body>
+<header><div class="wrap top"><a class="logo" href="/"><span class="mark" aria-hidden="true">%</span>셀러 계산기</a>
+<nav><a href="/#all">계산기</a><a href="/guide/">해설</a><a href="/about/">소개</a></nav></div></header>
+<main class="wrap"><article><h1>연차 계산법 — 1년 15일, 3년 16일, 최대 25일</h1><p class="lead">입사 1년 미만은 1개월 개근마다 1일(최대 11일), 1년이 되면 15일, 3년부터 2년마다 1일씩 늘어 최대 25일입니다. 연차수당 계산 포함.</p><span class="badge">작성·확인 2026-12-10</span>
+<p><b>한 줄 답</b>: 근속 1년 이상 연차 = 15 + (근속연수 − 1) ÷ 2의 몫, 최대 25일. 예시 → 근속 3년 <b>16일</b>.</p>
+<h2>근속별 연차</h2>
+<div class="tbl"><table><thead><tr><th>입사일(기준일 2026-12-10)</th><th>근속</th><th>올해 연차</th></tr></thead><tbody><tr><td>2026-06-10</td><td>6개월</td><td>6일(월 1일씩)</td></tr><tr><td>2025-12-10</td><td>1년</td><td>15일</td></tr><tr><td>2024-12-10</td><td>2년</td><td>15일</td></tr><tr><td>2023-12-10</td><td>3년</td><td>16일</td></tr><tr><td>2021-12-10</td><td>5년</td><td>17일</td></tr><tr><td>2016-12-10</td><td>10년</td><td>19일</td></tr><tr><td>2005-12-10</td><td>21년</td><td>25일(최대)</td></tr></tbody></table></div>
+<h2>못 쓴 연차수당</h2>
+<p>연차수당 = 1일 통상임금 × 남은 일수. 시급 10,320원 × 8시간 = 82,560원 × 5일 = <b>412,800원</b>입니다(2027 최저임금 10,700원이면 428,000원).</p>
+<pre><code>1년 미만: =MIN(DATEDIF(입사일,기준일,&quot;m&quot;),11)
+1년 이상: =MIN(15+INT((DATEDIF(입사일,기준일,&quot;y&quot;)-1)/2),25)
+연차수당: =1일통상임금*미사용일수</code></pre>
+<h2>근거</h2>
+<ul><li>근로기준법 제60조(1항 15일·2항 1개월 개근 1일·4항 가산 최대 25일), 정책브리핑·법제처 법령해석(확인 2026-12-10).</li><li>1년 근무 후 퇴사해도 첫해 월 개근분 11일이 생기고, 1년을 넘겨 계속 일하면 15일이 따로 생깁니다(대법원·법제처 해석).</li></ul>
+<h2>주의</h2>
+<ul><li>상시 5인 미만 사업장은 법정 연차 의무가 없습니다.</li><li>1년간 출근율 80% 미만, 주 15시간 미만, 단시간 근로자(비례 부여), 회계연도 기준으로 주는 회사는 다르게 계산됩니다.</li></ul></article>
+<div class="note">참고용 설명입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 홈택스 신고 결과가 우선하며, 세무 판단은 세무사 또는 국세청 126에 확인하세요. 기준·출처는 <a href="/sources/">기준·출처</a>.</div>
+<!-- AD_SLOT: 해설 하단 -->
+<h2>바로 계산하기</h2><div class="grid"><a class="card" href="/calc/annual-leave/"><b>연차 일수·연차수당</b><span>입사일로 올해 연차 일수와 못 쓴 연차수당</span></a><a class="card" href="/calc/wage/"><b>시급·월급</b><span>주휴수당 포함 월급과 시급 환산</span></a></div><h2>같이 읽을 해설</h2><div class="grid"><a class="card" href="/guide/four-insurance-calculation/"><b>4대보험 계산법 — 월급 300만 원이면 얼마 빠지나</b><span>2026년 월 보수 300만 원이면 국민연금 142,500원·건강보험 107,850원·장기요양 14,171원·고용보험 27,000원, 근로자 몫 합계 291,521원이 빠집니다.</span></a><a class="card" href="/guide/minimum-wage-2027-monthly/"><b>2027 최저임금 월급 환산 — 주휴수당 포함 2,236,300원</b><span>2027년 최저임금 10,700원, 주 40시간이면 월 2,236,300원(209시간). 2026년은 10,320원·2,156,880원.</span></a></div></main>
+<footer><div class="wrap">
+<div>계산 결과는 참고용입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 신고 결과가 우선합니다.</div>
+<div>기준일 2026-12-10 · 운영 DELO(대표 이원우)</div>
+<a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/sources/">기준·출처</a><a href="/about/#contact">문의</a>
+</div></footer></body></html>
