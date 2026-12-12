@@ -144,9 +144,14 @@ body.embed .desc{display:none}
 @media(max-width:600px){.out{order:0}
   .inp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 10px;align-items:end;padding:16px}
   .inp>*{grid-column:1/-1}.inp>.f.h{grid-column:auto}
-  .inp label,.f label{margin:0 0 6px}.f .hint{font-size:13px;line-height:1.35}
+  .inp label,.f label{margin:0 0 6px}.f .hint{font-size:14px;line-height:1.35}
   .inp>label:first-child{margin-top:0}}
 /* m1-compact */@media(max-width:600px){body.embed .band{padding-top:6px}.calc.on{gap:12px}.out{padding:14px 18px}.inp label,.f label{line-height:1.3}.inp{gap:8px 10px}.f .hint{line-height:1.3}}
+
+/* q1-16px */
+.hint,.f .hint,.mknote,.leg,.src,.note,.dock span{font-size:16px}
+.src{line-height:2.1}
+.src a,.note a,.mknote a{padding-block:12px}
 </style>
 </head>
 <body>
@@ -704,7 +709,7 @@ body.embed .desc{display:none}
 </div>
 </section>
 
-<div class="note"><b>참고용 계산입니다.</b> 실제 정산·세액은 플랫폼 정산 내역과 신고 결과가 우선합니다. 부가세 10%는 부가가치세법 기준(기준일 2026-12-09). 일반과세자 계산은 매입·배송·수수료 모두 세금계산서 등으로 매입세액 공제를 받는다고 가정합니다. 플랫폼 수수료율은 공식 원문으로 확인한 마켓(현재 토스쇼핑 판매 수수료 8%, 2026-12-10 확인)만 자동으로 채우고, 나머지 마켓은 공개 공식 요율표를 확인하기 전이라 직접 입력 방식입니다. 수수료 탭의 기본값은 예시일 뿐 실제 요율이 아닙니다. 원가율 탭은 수수료·배송비·부가세를 빼지 않은 단순 비율입니다. 반품률 탭은 반품 시 판매 수수료가 돌려받아진다고 가정합니다. 간이과세 탭은 매출 기준만 봅니다 — 업종·지역에 따라 간이과세가 안 되는 경우가 있으니 최종 판정은 국세청(홈택스·126)에서 확인하세요. 카드수수료 탭은 카드사 우대수수료율만 계산합니다 — 온라인 PG·VAN 수수료와 30억 원 초과 가맹점 요율은 포함하지 않습니다. 시급·월급 탭은 주 15시간 이상이면 주휴시간(소정근로시간÷40×8, 최대 8시간)을 더하고 한 달을 365÷7÷12주로 봅니다. 연장·야간·휴일 수당, 4대보험·세금 공제는 넣지 않았습니다. 광고 클릭 탭은 광고 주문이 모두 광고 덕분이라고 보고, 광고비의 부가세 공제는 반영하지 않습니다. 원가 인상 탭은 일반과세자 기준이며 수수료율·배송비가 그대로라고 가정합니다. 재고회전 탭의 평균 재고는 (기초+기말)÷2로 단순화했습니다. 마켓 비교 탭의 수수료율 기본값(6%·10.8%)은 예시일 뿐 특정 마켓의 실제 요율이 아닙니다. 부가세 납부액 탭은 일반과세자의 매출세액 − 매입세액만 계산합니다 — 신용카드매출전표 등 발행 세액공제, 전자신고 세액공제, 예정고지·가산세, 간이과세자 계산은 넣지 않았습니다. 수입 원가 탭은 일반 수입신고 기준으로 관세의 과세가격을 (상품 가격 + 해외 운송비) × 환율로 단순화했고, 세액은 원 미만을 버립니다(실제 고지 세액과 끝수 처리로 조금 다를 수 있음). 개별소비세·FTA 협정세율·소액물품 면세·목록통관·간이세율은 넣지 않았습니다 — 품목별 세율과 면세 여부는 관세청(125)에서 확인하세요. 관세율 기본값 8%는 예시입니다. 부피무게 탭의 나누는 수와 올림 단위는 운송사마다 다릅니다(여기선 0.1kg 올림) — 국내 택배는 무게 대신 세 변의 합으로 요금을 정하는 곳이 많으니 계약 요금표를 확인하세요. 단가 비교 탭은 가격만 비교하며 배송비·할인은 넣지 않습니다. 4대보험 탭은 일반 근로자(직장가입자) 기준 근사치입니다 — 보험료는 원 미만을 버렸고 실제 고지액은 끝수 처리·보수월액 정산으로 조금 다를 수 있습니다. 건강보험 보수월액 상·하한, 두루누리 지원, 60세 이상·외국인 등 적용 제외, 소득세·지방소득세는 넣지 않았습니다. 정확한 금액은 4대사회보험 정보연계센터 모의계산으로 확인하세요. 종합소득세 탭은 기본세율만 적용한 추정입니다 — 필요경비·소득공제·세액공제 계산, 분리과세, 기장 여부에 따른 가산세·공제는 넣지 않았습니다. 실제 신고는 홈택스 신고서가 우선합니다. 3.3% 원천징수 탭은 인적용역 사업소득 기준이며 세액의 원 미만은 버립니다(납부 단계의 10원 미만 끝수 처리는 반영하지 않음). 근로소득·기타소득·일용직은 계산 방식이 다릅니다. 퇴직금 탭은 1일 평균임금이 통상임금보다 낮을 때 통상임금으로 바꾸는 규정, 퇴직소득세, 퇴직연금(DB·DC) 차이는 넣지 않았습니다 — 고용노동부 퇴직금 계산기로 한 번 더 확인하세요. 연차 탭은 입사일 기준이며 회계연도 기준으로 주는 회사, 출근율 80% 미만, 단시간 근로자는 다르게 계산됩니다. 대출 상환 탭은 매달 같은 금리를 가정한 단순 계산이며 중도상환수수료·거치기간은 넣지 않았습니다.</div>
+<div class="note"><b>참고용 계산입니다.</b> 실제 정산·세액은 플랫폼 정산 내역과 신고 결과가 우선합니다. 부가세 10%는 부가가치세법 기준(기준일 2026-12-09). 일반과세자 계산은 매입·배송·수수료 모두 세금계산서 등으로 매입세액 공제를 받는다고 가정합니다. 플랫폼 수수료율은 공식 원문으로 확인한 마켓(현재 토스쇼핑 판매 수수료 8%, 2026-12-10 확인)만 자동으로 채우고, 나머지 마켓은 공개 공식 요율표를 확인하기 전이라 직접 입력 방식입니다. 수수료 탭의 기본값은 예시일 뿐 실제 요율이 아닙니다. 원가율 탭은 수수료·배송비·부가세를 빼지 않은 단순 비율입니다. 반품률 탭은 반품 시 판매 수수료가 돌려받아진다고 가정합니다. 간이과세 탭은 매출 기준만 봅니다 — 업종·지역에 따라 간이과세가 안 되는 경우가 있으니 최종 판정은 국세청(홈택스·126)에서 확인하세요. 카드수수료 탭은 카드사 우대수수료율만 계산합니다 — 온라인 PG·VAN 수수료와 30억 원 초과 가맹점 요율은 포함하지 않습니다. 시급·월급 탭은 주 15시간 이상이면 주휴시간(소정근로시간÷40×8, 최대 8시간)을 더하고 한 달을 365÷7÷12주로 봅니다. 연장·야간·휴일 수당, 4대보험·세금 공제는 넣지 않았습니다. 광고 클릭 탭은 광고 주문이 모두 광고 덕분이라고 보고, 광고비의 부가세 공제는 반영하지 않습니다. 원가 인상 탭은 일반과세자 기준이며 수수료율·배송비가 그대로라고 가정합니다. 재고회전 탭의 평균 재고는 (기초+기말)÷2로 단순화했습니다. 마켓 비교 탭의 수수료율 기본값(6%·10.8%)은 예시일 뿐 특정 마켓의 실제 요율이 아닙니다. 부가세 납부액 탭은 일반과세자의 매출세액 − 매입세액만 계산합니다 — 신용카드매출전표 등 발행 세액공제, 전자신고 세액공제, 예정고지·가산세, 간이과세자 계산은 넣지 않았습니다. 수입 원가 탭은 일반 수입신고 기준으로 관세의 과세가격을 (상품 가격 + 해외 운송비) × 환율로 단순화했고, 세액은 원 미만을 버립니다(실제 고지 세액과 끝수 처리로 조금 다를 수 있음). 개별소비세·FTA 협정세율·소액물품 면세·목록통관·간이세율은 넣지 않았습니다 — 품목별 세율과 면세 여부는 관세청(125)에서 확인하세요. 관세율 기본값 8%는 예시입니다. 부피무게 탭의 나누는 수와 올림 단위는 운송사마다 다릅니다(여기선 0.1kg 올림) — 국내 택배는 무게 대신 세 변의 합으로 요금을 정하는 곳이 많으니 계약 요금표를 확인하세요. 단가 비교 탭은 가격만 비교하며 배송비·할인은 넣지 않습니다. 4대보험 탭은 일반 근로자(직장가입자) 기준 근사치입니다 — 보험료는 항목마다 10원 미만을 버렸고(4대사회보험 정보연계센터 계산식과 같은 방식) 실제 고지액은 보수월액 정산으로 조금 다를 수 있습니다. 건강보험 보수월액 상·하한, 두루누리 지원, 60세 이상·외국인 등 적용 제외, 소득세·지방소득세는 넣지 않았습니다. 정확한 금액은 4대사회보험 정보연계센터 모의계산으로 확인하세요. 종합소득세 탭은 기본세율만 적용한 추정입니다 — 필요경비·소득공제·세액공제 계산, 분리과세, 기장 여부에 따른 가산세·공제는 넣지 않았습니다. 실제 신고는 홈택스 신고서가 우선합니다. 3.3% 원천징수 탭은 인적용역 사업소득 기준이며 세액의 원 미만은 버립니다(납부 단계의 10원 미만 끝수 처리는 반영하지 않음). 근로소득·기타소득·일용직은 계산 방식이 다릅니다. 퇴직금 탭은 1일 평균임금이 통상임금보다 낮을 때 통상임금으로 바꾸는 규정, 퇴직소득세, 퇴직연금(DB·DC) 차이는 넣지 않았습니다 — 고용노동부 퇴직금 계산기로 한 번 더 확인하세요. 연차 탭은 입사일 기준이며 회계연도 기준으로 주는 회사, 출근율 80% 미만, 단시간 근로자는 다르게 계산됩니다. 대출 상환 탭은 매달 같은 금리를 가정한 단순 계산이며 중도상환수수료·거치기간은 넣지 않았습니다.</div>
 </main>
 <div class="dock" id="dock" aria-hidden="true"><span id="dock_k"></span><b id="dock_v"></b></div>
 <script>
@@ -746,7 +751,7 @@ var Calc={
   importCost:function(p,sh,fx,rate,local,qty){var cif=Math.floor((p+sh)*fx+1e-9);var duty=Math.floor(cif*rate/100+1e-9);var vat=Math.floor((cif+duty)/10+1e-9);var total=cif+duty+vat+local;var n=qty>0?qty:0;return{cif:cif,duty:duty,vat:vat,tax:duty+vat,total:total,unit:n?Math.round(total/n):null,unitEx:n?Math.round((total-vat)/n):null}},
   volWeight:function(a,b,c,w,div){if(div<=0)return null;var vw=Math.ceil(a*b*c/div*10-1e-9)/10;var bill=Math.max(vw,w);return{vw:vw,bill:bill,byVol:vw>w,sum:a+b+c,cbm:Calc.r2(a*b*c/1e6*1000)/1000}},
   INS:{2026:{np:9.5,hi:7.19,lt:0.9448,ltr:13.14},2027:{np:10,hi:7.19,lt:0.9994,ltr:13.90}},NPMIN:410000,NPMAX:6590000,
-  ins:function(pay,year,eRate,extra){var R=Calc.INS[year];if(!R)return null;var base=Math.min(Math.max(Math.floor(pay/1000)*1000,Calc.NPMIN),Calc.NPMAX);var np=Math.floor(base*R.np/200+1e-9);var hi=Math.floor(pay*R.hi/200+1e-9);var lt=Math.floor(hi*R.ltr/100+1e-9);var ei=Math.floor(pay*eRate/100+1e-9);var emp=np+hi+lt+ei;var erEi=Math.floor(pay*0.9/100+1e-9);var ex=Math.floor(pay*extra/100+1e-9);var er=np+hi+lt+erEi+ex;return{base:base,np:np,hi:hi,lt:lt,ei:ei,emp:emp,net:pay-emp,erEi:erEi,ex:ex,er:er,cost:pay+er,ltRatio:R.ltr}},
+  ins:function(pay,year,eRate,extra){var R=Calc.INS[year];if(!R)return null;var base=Math.min(Math.max(Math.floor(pay/1000)*1000,Calc.NPMIN),Calc.NPMAX);var t10=function(x){return Math.floor(x/10+1e-9)*10};var np=t10(base*R.np/200);var hi=t10(pay*R.hi/200);var lt=t10(hi*R.ltr/100);var ei=t10(pay*eRate/100);var emp=np+hi+lt+ei;var erEi=t10(pay*0.9/100);var ex=t10(pay*extra/100);var er=np+hi+lt+erEi+ex;return{base:base,np:np,hi:hi,lt:lt,ei:ei,emp:emp,net:pay-emp,erEi:erEi,ex:ex,er:er,cost:pay+er,ltRatio:R.ltr}},
   ITAX:[[14000000,6,0],[50000000,15,1260000],[88000000,24,5760000],[150000000,35,15440000],[300000000,38,19940000],[500000000,40,25940000],[1000000000,42,35940000],[Infinity,45,65940000]],
   itax:function(inc,ded,cred){var base=Math.max(Math.floor(inc-ded),0);var b=Calc.ITAX.find(function(x){return base<=x[0]});var tax=Math.max(Math.floor(base*b[1]/100-b[2]+1e-9),0);var due=Math.max(tax-cred,0);var local=Math.floor(due/10+1e-9);return{base:base,rate:b[1],tax:tax,due:due,local:local,total:due+local,eff:inc>0?(due+local)/inc*100:0}},
   unitPrice:function(ap,aq,bp,bq,u){if(aq<=0||bq<=0||u<=0)return null;var a=ap/aq*u,b=bp/bq*u;var cheap=a<b?'A':(b<a?'B':'=');var gap=Math.max(a,b)>0?Math.abs(a-b)/Math.max(a,b)*100:0;return{a:a,b:b,cheap:cheap,gap:gap}}
@@ -931,7 +936,7 @@ function run(){
   $('j_out').textContent=won(jr.emp);
   $('j_cap').textContent='세금 빼기 전 실수령 '+won(jr.net)+' · 사업주 부담 '+won(jr.er);
   $('j_rows').innerHTML=row('국민연금 (기준 '+won(jr.base)+')',won(jr.np))+row('건강보험',won(jr.hi))+row('장기요양 (건보료의 '+pct2(jr.ltRatio)+')',won(jr.lt))+row('고용보험',won(jr.ei))+row('사업주 부담 합계',won(jr.er))+row('회사가 쓰는 총 인건비',won(jr.cost));
-  copies.j='국민연금(근로자): =ROUNDDOWN(MIN(MAX(ROUNDDOWN(월보수,-3),410000),6590000)*연금요율/2,0)\n건강보험(근로자): =ROUNDDOWN(월보수*7.19%/2,0)\n장기요양: =ROUNDDOWN(건강보험료*13.14%,0)   ← 2027년은 13.90%\n고용보험(근로자): =ROUNDDOWN(월보수*0.9%,0)';
+  copies.j='국민연금(근로자): =ROUNDDOWN(MIN(MAX(ROUNDDOWN(월보수,-3),410000),6590000)*연금요율/2,-1)\n건강보험(근로자): =ROUNDDOWN(월보수*7.19%/2,-1)\n장기요양: =ROUNDDOWN(건강보험료*13.14%,-1)   ← 2027년은 13.90%\n고용보험(근로자): =ROUNDDOWN(월보수*0.9%,-1)';
   const kr2=Calc.itax(N($('k2_i').value),N($('k2_d').value),N($('k2_c').value));
   $('k2_out').textContent=won(kr2.total);
   $('k2_cap').textContent='과세표준 '+won(kr2.base)+' · 한계세율 '+kr2.rate+'% · 소득 대비 '+pct(kr2.eff);
