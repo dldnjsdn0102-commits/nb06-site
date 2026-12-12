@@ -94,6 +94,58 @@ body.embed h1,body.embed .brand,body.embed .sub,body.embed .tabs,body.embed .pic
 body.embed .band{padding-top:16px}
 @media(min-width:601px){.out{position:sticky;top:16px;align-self:start}}
 @media(max-width:600px){.tabs{display:none}.pick{display:block}.calc.on{grid-template-columns:minmax(0,1fr)}.out{order:-1}.inp,.out{padding:18px;border-radius:18px}.big{font-size:clamp(40px,12vw,56px)}.big.txt{font-size:clamp(28px,8vw,40px)}body{padding-bottom:84px}.mark{width:40px;height:40px;font-size:22px}}
+
+.say{margin:12px 0 14px;padding:12px 14px;border-radius:14px;font-size:16.5px;line-height:1.55}
+.say:empty{display:none}
+/* ── v3 B 'Ledger' (12/12 대표 선택 B: 밝은 바탕 + 남색 결과 카드 + 금색 강조, Stitch 'NB06 셀러 계산기 — 화면' 디자인 시스템 Tactile Fintech Ledger) ── */
+:root{color-scheme:light;--bg:#f4f6fa;--card:#fff;--card2:#f8fafc;--line:#dfe5ee;--ink:#0f172a;--mut:#475569;--rose:#0f172a;--rose2:#020617;--dusk:#cbd5e1;--gold:#d4af37;--gold2:#f0d77a;--navy:#0f172a;--navy2:#1e293b;--good:#15803d;--bad:#b91c1c;
+  --sh:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(15,23,42,.07),0 6px 12px -2px rgba(15,23,42,.08),0 18px 34px -6px rgba(15,23,42,.08)}
+html{background:var(--bg)}
+body{color:var(--ink);background:radial-gradient(900px 420px at 90% -160px,rgba(212,175,55,.10),transparent 70%),linear-gradient(180deg,#fbfcfe 0%,var(--bg) 380px);background-attachment:scroll}
+h1{text-shadow:none}
+.mark{color:var(--gold2);background:linear-gradient(150deg,#334155,var(--navy) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 3px 0 #020617,0 8px 16px -6px rgba(15,23,42,.45)}
+.tabs button{background:linear-gradient(180deg,#fff,#f1f5f9);border-color:var(--line);color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 2px 0 #cbd5e1,0 4px 10px -4px rgba(15,23,42,.18)}
+.tabs button:hover{background:linear-gradient(180deg,#fff,#e9eef5)}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,#1e293b,var(--navy));color:var(--gold2);border-color:var(--navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 3px 0 #020617,0 8px 16px -6px rgba(15,23,42,.45)}
+.tabs button:active,.seg button:active{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(15,23,42,.18)}
+.pick select{border-color:var(--navy);box-shadow:inset 0 2px 4px rgba(15,23,42,.08),0 0 0 3px rgba(212,175,55,.25)}
+.desc{border-left-color:var(--gold);background:linear-gradient(90deg,rgba(212,175,55,.12),#fff 45%);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.inp{background:linear-gradient(180deg,#fff,#fbfcfe);border-color:var(--line)}
+.out{color:#fff;border-color:#0b1222;background:radial-gradient(420px 220px at 100% 0%,rgba(212,175,55,.18),transparent 70%),linear-gradient(180deg,var(--navy2),var(--navy) 70%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(2,6,23,.4),0 10px 20px -6px rgba(2,6,23,.35),0 28px 50px -16px rgba(2,6,23,.45)}
+.out .cap,.out .leg,.out .src,.out .src a,.out .mknote{color:#cbd5e1}
+.out .rows,.out .rows div{border-color:rgba(255,255,255,.12)}
+.out .rows span{color:#e2e8f0}
+.out .rows b{color:#fff}
+.hint{color:var(--mut)}
+input,select{background:linear-gradient(180deg,#eef2f7,#fff);border-color:#d5dce6;color:var(--ink);box-shadow:inset 0 2px 4px rgba(15,23,42,.10),0 1px 0 #fff}
+input:focus,select:focus{border-color:var(--gold);box-shadow:inset 0 2px 4px rgba(15,23,42,.10),0 0 0 3px rgba(212,175,55,.35)}
+.seg{background:#e9eef5;box-shadow:inset 0 2px 4px rgba(15,23,42,.12)}
+.seg button{color:var(--mut)}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,#fff,#f8fafc);border-color:#cbd5e1;color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 2px 0 #cbd5e1,0 4px 8px -3px rgba(15,23,42,.2)}
+.mknote{background:#eef2f7;color:var(--mut);box-shadow:inset 0 2px 4px rgba(15,23,42,.08)}
+.mknote b{color:var(--ink)}.mknote a{color:var(--mut)}
+.out .mknote{background:rgba(255,255,255,.07);box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}.out .mknote b{color:#fff}
+.big{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--gold2);filter:none;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.big.neg{background:none;color:#fca5a5}
+.bar{background:rgba(255,255,255,.12);box-shadow:inset 0 2px 4px rgba(0,0,0,.45)}
+.copy{border-color:#cbd5e1;background:linear-gradient(180deg,#fff,#f1f5f9);color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 3px 0 #94a3b8,0 1px 2px rgba(0,0,0,.25),0 10px 18px -8px rgba(0,0,0,.45)}
+.copy:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff,0 0 0 #94a3b8,0 2px 6px -2px rgba(0,0,0,.4)}
+.copy.main{background:linear-gradient(180deg,#f3dc8a,var(--gold) 60%,#c39b22);border-color:#e9c96a;color:#1a1300;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 0 #8a6a10,0 1px 2px rgba(0,0,0,.3),0 12px 22px -8px rgba(212,175,55,.55)}
+.copy.main:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 #8a6a10,0 4px 10px -4px rgba(212,175,55,.5)}
+.say{background:rgba(255,255,255,.07);color:#f1f5f9;box-shadow:inset 0 2px 5px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.06)}
+.note{background:linear-gradient(180deg,#fff,#f8fafc);border-color:var(--line);color:var(--mut)}
+.note b{color:var(--ink)}
+.dock{background:linear-gradient(180deg,rgba(30,41,59,.97),rgba(15,23,42,.98));border-top:2px solid var(--gold);color:#fff;box-shadow:0 -10px 24px rgba(15,23,42,.3)}
+.dock span{color:#cbd5e1}.dock b{color:var(--gold2)}.dock b.neg{color:#fca5a5}
+.f{min-width:0}
+body.embed .desc{display:none}
+@media(max-width:600px){.out{order:0}
+  .inp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 10px;align-items:end;padding:16px}
+  .inp>*{grid-column:1/-1}.inp>.f.h{grid-column:auto}
+  .inp label,.f label{margin:0 0 6px}.f .hint{font-size:13px;line-height:1.35}
+  .inp>label:first-child{margin-top:0}}
 </style>
 </head>
 <body>
@@ -149,8 +201,9 @@ body.embed .band{padding-top:16px}
 <div class="cap">1개 팔면 남는 돈</div>
 <div class="big" id="m_out">0원</div>
 <div class="cap" id="m_rate">마진율 0%</div>
+<div class="say" id="m_say"></div>
 <div class="bar" id="m_bar"></div>
-<div class="leg"><span style="--c:#8f7aa8">원가</span><span style="--c:#5d4870">배송비</span><span style="--c:#c9b8d6">수수료</span><span style="--c:#6b5a3a">부가세</span><span style="--c:#ff8fa3">이익</span></div>
+<div class="leg"><span style="--c:#64748b">원가</span><span style="--c:#94a3b8">배송비</span><span style="--c:#cbd5e1">수수료</span><span style="--c:#475569">부가세</span><span style="--c:#d4af37">이익</span></div>
 <div class="rows" id="m_rows"></div>
 <button class="copy" data-copy="m">엑셀 수식 복사</button>
 </div>
@@ -653,6 +706,10 @@ body.embed .band{padding-top:16px}
 <div class="note"><b>참고용 계산입니다.</b> 실제 정산·세액은 플랫폼 정산 내역과 신고 결과가 우선합니다. 부가세 10%는 부가가치세법 기준(기준일 2026-12-09). 일반과세자 계산은 매입·배송·수수료 모두 세금계산서 등으로 매입세액 공제를 받는다고 가정합니다. 플랫폼 수수료율은 공식 원문으로 확인한 마켓(현재 토스쇼핑 판매 수수료 8%, 2026-12-10 확인)만 자동으로 채우고, 나머지 마켓은 공개 공식 요율표를 확인하기 전이라 직접 입력 방식입니다. 수수료 탭의 기본값은 예시일 뿐 실제 요율이 아닙니다. 원가율 탭은 수수료·배송비·부가세를 빼지 않은 단순 비율입니다. 반품률 탭은 반품 시 판매 수수료가 돌려받아진다고 가정합니다. 간이과세 탭은 매출 기준만 봅니다 — 업종·지역에 따라 간이과세가 안 되는 경우가 있으니 최종 판정은 국세청(홈택스·126)에서 확인하세요. 카드수수료 탭은 카드사 우대수수료율만 계산합니다 — 온라인 PG·VAN 수수료와 30억 원 초과 가맹점 요율은 포함하지 않습니다. 시급·월급 탭은 주 15시간 이상이면 주휴시간(소정근로시간÷40×8, 최대 8시간)을 더하고 한 달을 365÷7÷12주로 봅니다. 연장·야간·휴일 수당, 4대보험·세금 공제는 넣지 않았습니다. 광고 클릭 탭은 광고 주문이 모두 광고 덕분이라고 보고, 광고비의 부가세 공제는 반영하지 않습니다. 원가 인상 탭은 일반과세자 기준이며 수수료율·배송비가 그대로라고 가정합니다. 재고회전 탭의 평균 재고는 (기초+기말)÷2로 단순화했습니다. 마켓 비교 탭의 수수료율 기본값(6%·10.8%)은 예시일 뿐 특정 마켓의 실제 요율이 아닙니다. 부가세 납부액 탭은 일반과세자의 매출세액 − 매입세액만 계산합니다 — 신용카드매출전표 등 발행 세액공제, 전자신고 세액공제, 예정고지·가산세, 간이과세자 계산은 넣지 않았습니다. 수입 원가 탭은 일반 수입신고 기준으로 관세의 과세가격을 (상품 가격 + 해외 운송비) × 환율로 단순화했고, 세액은 원 미만을 버립니다(실제 고지 세액과 끝수 처리로 조금 다를 수 있음). 개별소비세·FTA 협정세율·소액물품 면세·목록통관·간이세율은 넣지 않았습니다 — 품목별 세율과 면세 여부는 관세청(125)에서 확인하세요. 관세율 기본값 8%는 예시입니다. 부피무게 탭의 나누는 수와 올림 단위는 운송사마다 다릅니다(여기선 0.1kg 올림) — 국내 택배는 무게 대신 세 변의 합으로 요금을 정하는 곳이 많으니 계약 요금표를 확인하세요. 단가 비교 탭은 가격만 비교하며 배송비·할인은 넣지 않습니다. 4대보험 탭은 일반 근로자(직장가입자) 기준 근사치입니다 — 보험료는 원 미만을 버렸고 실제 고지액은 끝수 처리·보수월액 정산으로 조금 다를 수 있습니다. 건강보험 보수월액 상·하한, 두루누리 지원, 60세 이상·외국인 등 적용 제외, 소득세·지방소득세는 넣지 않았습니다. 정확한 금액은 4대사회보험 정보연계센터 모의계산으로 확인하세요. 종합소득세 탭은 기본세율만 적용한 추정입니다 — 필요경비·소득공제·세액공제 계산, 분리과세, 기장 여부에 따른 가산세·공제는 넣지 않았습니다. 실제 신고는 홈택스 신고서가 우선합니다. 3.3% 원천징수 탭은 인적용역 사업소득 기준이며 세액의 원 미만은 버립니다(납부 단계의 10원 미만 끝수 처리는 반영하지 않음). 근로소득·기타소득·일용직은 계산 방식이 다릅니다. 퇴직금 탭은 1일 평균임금이 통상임금보다 낮을 때 통상임금으로 바꾸는 규정, 퇴직소득세, 퇴직연금(DB·DC) 차이는 넣지 않았습니다 — 고용노동부 퇴직금 계산기로 한 번 더 확인하세요. 연차 탭은 입사일 기준이며 회계연도 기준으로 주는 회사, 출근율 80% 미만, 단시간 근로자는 다르게 계산됩니다. 대출 상환 탭은 매달 같은 금리를 가정한 단순 계산이며 중도상환수수료·거치기간은 넣지 않았습니다.</div>
 </main>
 <div class="dock" id="dock" aria-hidden="true"><span id="dock_k"></span><b id="dock_v"></b></div>
+<script>
+/* v3 B: 입력 칸을 라벨+입력 묶음(.f)으로 감싸 폰에서 2열로(숫자 입력만 반 칸, 나머지는 한 줄) */
+(function(){document.querySelectorAll('.inp').forEach(function(box){var kids=[].slice.call(box.children);for(var i=0;i<kids.length;i++){var l=kids[i];if(l.tagName!=='LABEL')continue;var n=kids[i+1];if(!n||n.tagName==='LABEL')continue;var w=document.createElement('div');w.className='f'+(n.tagName==='INPUT'?' h':'');box.insertBefore(w,l);w.appendChild(l);w.appendChild(n);i++}})})();
+</script>
 <script id="calc-core">
 var Calc={
   num:function(s){var n=parseFloat(String(s).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0},
@@ -737,7 +794,9 @@ function run(){
   const r=Calc.margin(p,c,s,f,gen);
   $('m_out').textContent=won(r.profit);$('m_out').classList.toggle('neg',r.profit<0);
   $('m_rate').textContent='마진율 '+pct(r.rate)+(gen?' (부가세 제외 매출 기준)':'');
-  const parts=[[c,'#8f7aa8'],[s,'#5d4870'],[r.fee,'#c9b8d6'],[r.vat,'#6b5a3a'],[Math.max(r.profit,0),'#ff8fa3']];
+  {const say=$('m_say');if(say){if(!(p>0)){say.textContent=''}else if(r.profit<0){const be=Calc.price(c,s,f,0);say.textContent='1개 팔 때마다 '+won(-r.profit)+' 손해예요. '+(be===null?'수수료율을 먼저 낮춰야 합니다.':'판매가를 '+won(be)+' 이상으로 올려야 손해가 없어요.')}
+    else{const r2=Calc.margin(p,c,s,f+1,gen);const d=r.profit-r2.profit;say.textContent='10개 팔면 '+won(r.profit*10)+' 남아요. 수수료가 1%p 오르면 1개당 '+won(d)+'씩 줄어요.'}}}
+  const parts=[[c,'#64748b'],[s,'#94a3b8'],[r.fee,'#cbd5e1'],[r.vat,'#475569'],[Math.max(r.profit,0),'#d4af37']];
   const tot=parts.reduce((a,b)=>a+Math.max(b[0],0),0)||1;
   $('m_bar').innerHTML=parts.map(x=>'<i style="width:'+(Math.max(x[0],0)/tot*100)+'%;background:'+x[1]+'"></i>').join('');
   const tp=Calc.price(c,s,f,t);
