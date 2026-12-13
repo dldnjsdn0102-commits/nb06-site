@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마진 계산할 때 부가세를 빼야 하는 이유 | 셀러 계산기</title>
+<meta name="description" content="29,900원 상품을 부가세 없이 계산하면 1개 13,106원이 남는 것 같지만, 일반과세자는 그중 1,191원을 부가세로 냅니다. 실제 이익은 11,915원.">
+<meta name="theme-color" content="#170d1c">
+<link rel="canonical" href="https://delocalc.com/guide/why-subtract-vat-in-margin/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="셀러 계산기"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="마진 계산할 때 부가세를 빼야 하는 이유 | 셀러 계산기"><meta property="og:description" content="29,900원 상품을 부가세 없이 계산하면 1개 13,106원이 남는 것 같지만, 일반과세자는 그중 1,191원을 부가세로 냅니다. 실제 이익은 11,915원."><meta property="og:url" content="https://delocalc.com/guide/why-subtract-vat-in-margin/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"마진 계산할 때 부가세를 빼야 하는 이유","description":"29,900원 상품을 부가세 없이 계산하면 1개 13,106원이 남는 것 같지만, 일반과세자는 그중 1,191원을 부가세로 냅니다. 실제 이익은 11,915원.","inLanguage":"ko-KR","mainEntityOfPage":"https://delocalc.com/guide/why-subtract-vat-in-margin/","author":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"publisher":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"datePublished":"2026-12-11","dateModified":"2026-12-11"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://delocalc.com/"},{"@type":"ListItem","position":2,"name":"해설","item":"https://delocalc.com/guide/"},{"@type":"ListItem","position":3,"name":"마진 계산할 때 부가세를 빼야 하는 이유","item":"https://delocalc.com/guide/why-subtract-vat-in-margin/"}]}</script>
+<!-- ADSENSE: 7주 차 승인 후 자동광고/광고 단위 코드 삽입 자리 -->
+</head><body>
+<header><div class="wrap top"><a class="logo" href="/"><span class="mark" aria-hidden="true">%</span>셀러 계산기</a>
+<nav><a href="/#all">계산기</a><a href="/guide/">해설</a><a href="/about/">소개</a></nav></div></header>
+<main class="wrap"><article><h1>마진 계산할 때 부가세를 빼야 하는 이유</h1><p class="lead">29,900원 상품을 부가세 없이 계산하면 1개 13,106원이 남는 것 같지만, 일반과세자는 그중 1,191원을 부가세로 냅니다. 실제 이익은 11,915원.</p><span class="badge">작성·확인 2026-12-11</span>
+<p><b>한 줄 답</b>: 일반과세자는 (판매가 − 원가 − 배송비 − 수수료)의 1/11을 부가세로 냅니다. 이걸 빼지 않으면 이익을 실제보다 <b>10% 크게</b> 보게 됩니다(13,106원 = 11,915원 × 1.1).</p>
+<h2>예시</h2>
+<p class="tblh">표가 넓어요 — 옆으로 밀면 나머지 칸이 보여요 →</p>
+<div class="tbl"><table><thead><tr><th>판매가</th><th>부가세 안 뺀 이익</th><th>납부할 부가세</th><th>실제 이익(일반과세자)</th></tr></thead><tbody><tr><td>19,900</td><td>3,706</td><td>337</td><td>3,369</td></tr><tr><td>29,900</td><td>13,106</td><td>1,191</td><td>11,915</td></tr><tr><td>49,900</td><td>31,906</td><td>2,901</td><td>29,005</td></tr></tbody></table></div>
+<p>(원가 12,000 · 배송비 3,000 · 수수료 6% 가정. 원가·배송비·수수료 모두 세금계산서 등으로 매입세액 공제를 받는다고 가정. 숫자는 이 사이트 계산기 계산식으로 계산)</p>
+<pre><code>납부할 부가세(추정): =ROUND((판매가-원가-배송비-수수료)/11,0)
+실제 이익: =(판매가-원가-배송비-수수료)-납부할부가세</code></pre>
+<h2>읽는 법</h2>
+<ul><li>마진율(%)은 매출도 부가세를 빼고(판매가 ÷ 1.1) 보면 두 방식이 같게 나옵니다(예 43.8%). 차이는 '원' 단위 이익입니다.</li><li>29,900원 상품을 월 300개 팔면 한 달 357,300원 차이입니다. 이 돈은 부가세 신고 때 나갑니다.</li></ul>
+<h2>주의</h2>
+<ul><li>매입 증빙이 없는 원가·비용은 공제가 안 돼 실제 부가세가 더 커집니다.</li><li>간이과세자는 업종별 부가가치율로 계산해 방식이 다릅니다.</li></ul></article>
+<div class="note">참고용 설명입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 홈택스 신고 결과가 우선하며, 세무 판단은 세무사 또는 국세청 126에 확인하세요. 기준·출처는 <a href="/sources/">기준·출처</a>.</div>
+<!-- AD_SLOT: 해설 하단 -->
+<h2>바로 계산하기</h2><div class="grid"><a class="card" href="/calc/margin/"><b>마진·판매가 역산</b><span>원가·배송비·수수료로 남는 돈과 목표 마진 판매가를 계산</span></a><a class="card" href="/calc/vat-payable/"><b>부가세 납부액</b><span>매출세액−매입세액, 환급 여부</span></a></div><h2>같이 읽을 해설</h2><div class="grid"><a class="card" href="/guide/break-even-quantity/"><b>손익분기점 판매량 계산 — 고정비 ÷ 개당 이익</b><span>한 달 고정비를 1개 팔 때 남는 돈으로 나누면 손익분기 판매량. 고정비 150만 원·개당 8천 원이면 188개, 하루 7개.</span></a><a class="card" href="/guide/bulk-purchase-discount/"><b>대량구매 단가 계산 — 1천 원 싸게 300개 살까</b><span>원가 12,000원이 11,000원으로 내려가면 1개 이익은 11,915원에서 12,824원(+909원). 300개면 이익 +272,700원, 대신 330만 원이 25일 동안 묶입니다.</span></a></div></main>
+<footer><div class="wrap">
+<div>계산 결과는 참고용입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 신고 결과가 우선합니다.</div>
+<div>기준일 2026-12-10 · 운영 DELO(대표 이원우)</div>
+<a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/sources/">기준·출처</a><a href="/about/#contact">문의</a>
+</div></footer></body></html>

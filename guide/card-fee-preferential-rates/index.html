@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>카드수수료 계산법 2026 — 매출 구간별 우대수수료율 | 셀러 계산기</title>
+<meta name="description" content="연 매출 3억 이하 신용 0.40%·체크 0.15%. 월 카드매출 1천만 원·체크 30%면 수수료 약 32,500원. 구간별 표와 엑셀 수식.">
+<meta name="theme-color" content="#170d1c">
+<link rel="canonical" href="https://delocalc.com/guide/card-fee-preferential-rates/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="셀러 계산기"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="카드수수료 계산법 2026 — 매출 구간별 우대수수료율 | 셀러 계산기"><meta property="og:description" content="연 매출 3억 이하 신용 0.40%·체크 0.15%. 월 카드매출 1천만 원·체크 30%면 수수료 약 32,500원. 구간별 표와 엑셀 수식."><meta property="og:url" content="https://delocalc.com/guide/card-fee-preferential-rates/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"카드수수료 계산법 2026 — 매출 구간별 우대수수료율","description":"연 매출 3억 이하 신용 0.40%·체크 0.15%. 월 카드매출 1천만 원·체크 30%면 수수료 약 32,500원. 구간별 표와 엑셀 수식.","inLanguage":"ko-KR","mainEntityOfPage":"https://delocalc.com/guide/card-fee-preferential-rates/","author":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"publisher":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"datePublished":"2026-12-10","dateModified":"2026-12-10"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://delocalc.com/"},{"@type":"ListItem","position":2,"name":"해설","item":"https://delocalc.com/guide/"},{"@type":"ListItem","position":3,"name":"카드수수료 계산법 2026 — 매출 구간별 우대수수료율","item":"https://delocalc.com/guide/card-fee-preferential-rates/"}]}</script>
+<!-- ADSENSE: 7주 차 승인 후 자동광고/광고 단위 코드 삽입 자리 -->
+</head><body>
+<header><div class="wrap top"><a class="logo" href="/"><span class="mark" aria-hidden="true">%</span>셀러 계산기</a>
+<nav><a href="/#all">계산기</a><a href="/guide/">해설</a><a href="/about/">소개</a></nav></div></header>
+<main class="wrap"><article><h1>카드수수료 계산법 2026 — 매출 구간별 우대수수료율</h1><p class="lead">연 매출 3억 이하 신용 0.40%·체크 0.15%. 월 카드매출 1천만 원·체크 30%면 수수료 약 32,500원. 구간별 표와 엑셀 수식.</p><span class="badge">작성·확인 2026-12-10</span>
+<p><b>한 줄 답</b>: 카드수수료 = 신용카드 매출 × 신용 요율 + 체크카드 매출 × 체크 요율. 연 매출 3억 이하·월 1천만 원·체크 30%면 <b>월 32,500원(연 39만 원)</b>.</p>
+<h2>우대수수료율(2025-02-14 시행)</h2>
+<div class="tbl"><table><thead><tr><th>직전 연 매출</th><th>신용</th><th>체크</th></tr></thead><tbody><tr><td>3억 이하(영세)</td><td>0.40%</td><td>0.15%</td></tr><tr><td>3억~5억</td><td>1.00%</td><td>0.75%</td></tr><tr><td>5억~10억</td><td>1.15%</td><td>0.90%</td></tr><tr><td>10억~30억</td><td>1.45%</td><td>1.15%</td></tr></tbody></table></div>
+<h2>매출별 예시</h2>
+<p class="tblh">표가 넓어요 — 옆으로 밀면 나머지 칸이 보여요 →</p>
+<div class="tbl"><table><thead><tr><th>월 카드매출</th><th>구간</th><th>체크 비중</th><th>신용분</th><th>체크분</th><th>합계</th><th>실제 요율</th></tr></thead><tbody><tr><td>1,000만 원</td><td>3억 이하</td><td>30%</td><td>28,000원</td><td>4,500원</td><td>32,500원</td><td>0.33%</td></tr><tr><td>3,000만 원</td><td>3억~5억</td><td>30%</td><td>210,000원</td><td>67,500원</td><td>277,500원</td><td>0.93%</td></tr><tr><td>5,000만 원</td><td>5억~10억</td><td>20%</td><td>460,000원</td><td>90,000원</td><td>550,000원</td><td>1.10%</td></tr></tbody></table></div>
+<pre><code>신용분: =ROUND(카드매출*(1-체크비중)*신용요율,0)
+체크분: =ROUND(카드매출*체크비중*체크요율,0)</code></pre>
+<h2>주의</h2>
+<ul><li>오프라인 가맹점 우대수수료율입니다. <b>온라인 쇼핑몰의 PG 수수료·오픈마켓 결제수수료는 별개</b>입니다.</li><li>VAN 수수료, 연 매출 30억 원 초과 가맹점은 넣지 않았습니다.</li></ul>
+<h2>출처</h2>
+<p>금융위원회 보도자료(2025-02-13, 2025-02-14 시행), 확인일 2026-12-09.</p></article>
+<div class="note">참고용 설명입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 홈택스 신고 결과가 우선하며, 세무 판단은 세무사 또는 국세청 126에 확인하세요. 기준·출처는 <a href="/sources/">기준·출처</a>.</div>
+<!-- AD_SLOT: 해설 하단 -->
+<h2>바로 계산하기</h2><div class="grid"><a class="card" href="/calc/card-fee/"><b>카드 수수료</b><span>매출 규모별 신용·체크카드 수수료</span></a></div></main>
+<footer><div class="wrap">
+<div>계산 결과는 참고용입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 신고 결과가 우선합니다.</div>
+<div>기준일 2026-12-10 · 운영 DELO(대표 이원우)</div>
+<a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/sources/">기준·출처</a><a href="/about/#contact">문의</a>
+</div></footer></body></html>

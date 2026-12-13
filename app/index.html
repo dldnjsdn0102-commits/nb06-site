@@ -780,7 +780,7 @@ const st={tax:'gen',vmode:'total',fvx:'ex',fsh:'both',trs:'y',ik:'g',wy:'2026',j
 const copies={};
 function seg(id,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);st[key]=b.dataset.v;run()})}
 function setSeg(id,key,v){for(const x of $(id).children)x.setAttribute('aria-pressed',x.dataset.v===v);st[key]=v}
-seg('m_tax','tax');seg('v_mode','vmode');seg('f_vx','fvx');seg('f_sh','fsh');seg('t_rs','trs');seg('i_k','ik');seg('w_y','wy');seg('j_y','jy');seg('w3_m','w3m');seg('w3_r','w3r');seg('ln_t','lnt');
+seg('m_tax','tax');seg('v_mode','vmode');seg('f_vx','fvx');seg('f_sh','fsh');seg('t_rs','trs');seg('i_k','ik');seg('w_y','wy');seg('j_y','jy');seg('w3_m','w3m');seg('w3_r','w3r');seg('ln_t','lnt');/*y27*/if(Date.now()>=Date.UTC(2026,11,31,15)){setSeg('w_y','wy','2027');setSeg('j_y','jy','2027');var wh=$('w_h');if(wh&&wh.value==='10,320')wh.value='10,700';}
 const CHK='공개된 공식 요율표를 아직 확인하지 못해 자동으로 채우지 않습니다.';
 const MKN={
   own:'판매자센터의 <b>내 요율</b>을 직접 넣으세요.',

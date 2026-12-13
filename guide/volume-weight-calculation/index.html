@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>택배 부피무게 계산법 — 6,000과 5,000의 차이 | 셀러 계산기</title>
+<meta name="description" content="40×30×25cm 상자는 6,000으로 나누면 5.0kg, 5,000으로 나누면 6.0kg. 실제 무게보다 크면 부피무게로 요금이 매겨집니다.">
+<meta name="theme-color" content="#170d1c">
+<link rel="canonical" href="https://delocalc.com/guide/volume-weight-calculation/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="셀러 계산기"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="택배 부피무게 계산법 — 6,000과 5,000의 차이 | 셀러 계산기"><meta property="og:description" content="40×30×25cm 상자는 6,000으로 나누면 5.0kg, 5,000으로 나누면 6.0kg. 실제 무게보다 크면 부피무게로 요금이 매겨집니다."><meta property="og:url" content="https://delocalc.com/guide/volume-weight-calculation/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"택배 부피무게 계산법 — 6,000과 5,000의 차이","description":"40×30×25cm 상자는 6,000으로 나누면 5.0kg, 5,000으로 나누면 6.0kg. 실제 무게보다 크면 부피무게로 요금이 매겨집니다.","inLanguage":"ko-KR","mainEntityOfPage":"https://delocalc.com/guide/volume-weight-calculation/","author":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"publisher":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"datePublished":"2026-12-11","dateModified":"2026-12-11"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://delocalc.com/"},{"@type":"ListItem","position":2,"name":"해설","item":"https://delocalc.com/guide/"},{"@type":"ListItem","position":3,"name":"택배 부피무게 계산법 — 6,000과 5,000의 차이","item":"https://delocalc.com/guide/volume-weight-calculation/"}]}</script>
+<!-- ADSENSE: 7주 차 승인 후 자동광고/광고 단위 코드 삽입 자리 -->
+</head><body>
+<header><div class="wrap top"><a class="logo" href="/"><span class="mark" aria-hidden="true">%</span>셀러 계산기</a>
+<nav><a href="/#all">계산기</a><a href="/guide/">해설</a><a href="/about/">소개</a></nav></div></header>
+<main class="wrap"><article><h1>택배 부피무게 계산법 — 6,000과 5,000의 차이</h1><p class="lead">40×30×25cm 상자는 6,000으로 나누면 5.0kg, 5,000으로 나누면 6.0kg. 실제 무게보다 크면 부피무게로 요금이 매겨집니다.</p><span class="badge">작성·확인 2026-12-11</span>
+<p><b>한 줄 답</b>: 부피무게(kg) = 가로 × 세로 × 높이(cm) ÷ 나누는 수(0.1kg 올림). 요금 기준은 부피무게와 실제 무게 중 큰 값입니다. 40×30×25cm 상자는 <b>5.0kg(÷6,000) / 6.0kg(÷5,000)</b>이라 실제 무게 3.5kg보다 무겁게 잡힙니다.</p>
+<h2>상자 크기별 비교</h2>
+<p class="tblh">표가 넓어요 — 옆으로 밀면 나머지 칸이 보여요 →</p>
+<div class="tbl"><table><thead><tr><th>상자(cm)</th><th>실제 무게</th><th>÷6,000</th><th>÷5,000</th><th>요금 기준(÷6,000)</th><th>세 변의 합</th></tr></thead><tbody><tr><td>30×20×15</td><td>2kg</td><td>1.5kg</td><td>1.8kg</td><td>2kg(실제)</td><td>65cm</td></tr><tr><td>40×30×25</td><td>3.5kg</td><td>5.0kg</td><td>6.0kg</td><td>5.0kg(부피)</td><td>95cm</td></tr><tr><td>50×40×30</td><td>6kg</td><td>10.0kg</td><td>12.0kg</td><td>10.0kg(부피)</td><td>120cm</td></tr><tr><td>60×40×40</td><td>8kg</td><td>16.0kg</td><td>19.2kg</td><td>16.0kg(부피)</td><td>140cm</td></tr></tbody></table></div>
+<p>(나누는 수와 올림 단위는 운송사·계약마다 다른 <b>가정값</b>. 숫자는 이 사이트 계산기 계산식으로 계산)</p>
+<pre><code>부피무게: =ROUNDUP(가로*세로*높이/나누는수,1)
+요금 기준 무게: =MAX(부피무게,실제무게)
+세 변의 합: =가로+세로+높이</code></pre>
+<h2>셀러 판단</h2>
+<ul><li>가볍고 부피 큰 상품(이불·쿠션·과자 묶음)은 부피무게가 요금을 정합니다. 상자 한 변을 5cm만 줄여도 부피무게가 10% 넘게 줄 수 있으니 상자 크기부터 맞춰 보세요.</li><li>나누는 수가 작을수록(5,000) 같은 상자가 더 무겁게 잡힙니다.</li></ul>
+<h2>주의</h2>
+<ul><li>국내 택배는 무게 대신 <b>세 변의 합</b>과 무게 구간으로 요금을 정하는 곳이 많습니다. 해외 특송·항공·일부 계약 택배가 부피무게를 씁니다. 실제 요금표·계약서가 우선입니다.</li></ul></article>
+<div class="note">참고용 설명입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 홈택스 신고 결과가 우선하며, 세무 판단은 세무사 또는 국세청 126에 확인하세요. 기준·출처는 <a href="/sources/">기준·출처</a>.</div>
+<!-- AD_SLOT: 해설 하단 -->
+<h2>바로 계산하기</h2><div class="grid"><a class="card" href="/calc/volume-weight/"><b>택배 부피무게</b><span>상자 크기로 부피무게와 요금 기준 무게</span></a><a class="card" href="/calc/import-cost/"><b>관부가세·수입 원가</b><span>해외 소싱 상품의 관세·수입 부가세와 1개 원가</span></a></div><h2>같이 읽을 해설</h2><div class="grid"><a class="card" href="/guide/import-duty-vat-cost/"><b>관부가세 계산법 — 해외 소싱 상품 1개 원가</b><span>상품 $500+운송비 $80, 환율 1,400원, 관세 8%면 관세 64,960원·수입 부가세 87,696원. 100개면 1개 10,247원. 계산 순서와 엑셀 수식.</span></a><a class="card" href="/guide/overseas-purchasing-agent-vat/"><b>해외구매대행 간이과세자 부가세 — 소매업 15% 적용</b><span>국세청 안내상 해외직구대행업은 소매업으로 부가가치율 15%. 연 매출 4천만 원이면 매출세액 60만 원, 매입 공제 시 45만 원.</span></a></div></main>
+<footer><div class="wrap">
+<div>계산 결과는 참고용입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 신고 결과가 우선합니다.</div>
+<div>기준일 2026-12-10 · 운영 DELO(대표 이원우)</div>
+<a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/sources/">기준·출처</a><a href="/about/#contact">문의</a>
+</div></footer></body></html>
