@@ -152,6 +152,9 @@ body.embed .desc{display:none}
 .hint,.f .hint,.mknote,.leg,.src,.note,.dock span{font-size:16px}
 .src{line-height:2.1}
 .src a,.note a,.mknote a{padding-block:12px}
+
+/* r1-stack */
+@media(max-width:480px){.inp>.f.h.r1w,#ins .inp>.f.h{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -610,15 +613,15 @@ body.embed .desc{display:none}
 <label for="j_p">월 보수 (세전)<span class="hint">식대 등 비과세 수당을 뺀 금액</span></label><input id="j_p" inputmode="numeric" value="3,000,000">
 <label>기준 연도</label>
 <div class="seg" id="j_y"><button aria-pressed="true" data-v="2026">2026년</button><button aria-pressed="false" data-v="2027">2027년</button></div>
-<label for="j_e">고용보험(실업급여) 근로자 요율 (%)<span class="hint">현재 0.9% — 2027년 1.0%로 인상 추진 중(법령 개정 전)</span></label><input id="j_e" inputmode="decimal" value="0.9">
-<label for="j_x">사업주만 내는 추가 요율 (%) · 선택<span class="hint">산재보험(업종별) + 고용안정·직업능력개발(규모별 0.25~0.85%) — 근로복지공단 고지 요율</span></label><input id="j_x" inputmode="decimal" value="0">
+<label for="j_e">고용보험(실업급여) 근로자 요율 (%)<span class="hint">현재 0.9% (2027년 인상은 법령 개정 전)</span></label><input id="j_e" inputmode="decimal" value="0.9">
+<label for="j_x">사업주만 내는 추가 요율 (%) · 선택<span class="hint">산재+고용안정 요율, 공단 고지서 값</span></label><input id="j_x" inputmode="decimal" value="0">
 </div>
 <div class="out" aria-live="polite">
 <div class="cap">근로자 월급에서 빠지는 4대보험료</div>
 <div class="big" id="j_out">0원</div>
 <div class="cap" id="j_cap"></div>
 <div class="rows" id="j_rows"></div>
-<div class="src">국민연금 2026년 9.5%·2027년 10.0%, 기준소득월액 41만~659만 원(2026.7~2027.6) · 건강보험 7.19%(2026·2027 동결) · 장기요양 소득 대비 2026년 0.9448%·2027년 0.9994%(건강보험료의 13.14%·13.90%) · 실업급여 1.8%(노사 절반) · 출처 <a href="https://www.mohw.go.kr/menu.es?mid=a10714060000" target="_blank" rel="noopener">보건복지부 연금개혁 Q&amp;A</a>, <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do" target="_blank" rel="noopener">국민연금공단</a>, <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148971715" target="_blank" rel="noopener">정책브리핑(건강보험료율)</a>, <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148974757" target="_blank" rel="noopener">정책브리핑(장기요양)</a>, <a href="https://www.moel.go.kr/info/astmgmt/employ/employList.do" target="_blank" rel="noopener">고용노동부</a> · 확인일 2026-12-10</div>
+<div class="src">국민연금 2026년 9.5%·2027년 10.0%, 기준소득월액 41만~659만 원(2026.7~2027.6) · 건강보험 7.19%(2026·2027 동결) · 장기요양 소득 대비 2026년 0.9448%·2027년 0.9994%(건강보험료의 13.14%·13.90%) · 실업급여 1.8%(노사 절반, 근로자 0.9% — 2027년 1.0%로 인상 추진 중, 법령 개정 전) · 사업주만 내는 추가 요율 = 산재보험(업종별) + 고용안정·직업능력개발(규모별 0.25~0.85%), 근로복지공단 고지 요율 · 출처 <a href="https://www.mohw.go.kr/menu.es?mid=a10714060000" target="_blank" rel="noopener">보건복지부 연금개혁 Q&amp;A</a>, <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do" target="_blank" rel="noopener">국민연금공단</a>, <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148971715" target="_blank" rel="noopener">정책브리핑(건강보험료율)</a>, <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148974757" target="_blank" rel="noopener">정책브리핑(장기요양)</a>, <a href="https://www.moel.go.kr/info/astmgmt/employ/employList.do" target="_blank" rel="noopener">고용노동부</a> · 확인일 2026-12-10</div>
 <button class="copy" data-copy="j">엑셀 수식 복사</button>
 </div>
 </section>
@@ -1038,5 +1041,14 @@ setTimeout(()=>{try{window.scrollTo(0,0)}catch(e){}},0);
 window.addEventListener('load',()=>setTimeout(()=>{try{window.scrollTo(0,0)}catch(e){}},0));
 }
 </script>
+<script>/* r1-stack js */(function(){if(!window.ResizeObserver)return;
+function fix(box){var fs=[].slice.call(box.children);fs.forEach(function(f){f.classList.remove('r1w')});if(window.innerWidth>480)return;
+var run=[];function flush(){for(var i=0;i+1<run.length;i+=2){var a=run[i],b=run[i+1];if(lines(a)>2||lines(b)>2){a.classList.add('r1w');b.classList.add('r1w')}}if(run.length%2&&lines(run[run.length-1])>2)run[run.length-1].classList.add('r1w');run=[]}
+fs.forEach(function(f){if(f.classList&&f.classList.contains('f')&&f.classList.contains('h'))run.push(f);else flush()});flush()}
+function lines(f){var h=f.querySelector('.hint');if(!h)return 0;var lh=parseFloat(getComputedStyle(h).lineHeight)||21;return Math.round(h.getBoundingClientRect().height/lh)}
+var last=new WeakMap();var ro=new ResizeObserver(function(es){es.forEach(function(e){var w=Math.round(e.contentRect.width);if(!w||last.get(e.target)===w)return;last.set(e.target,w);fix(e.target)})});
+document.querySelectorAll('.inp').forEach(function(b){ro.observe(b)});
+function all(){document.querySelectorAll('.inp').forEach(function(b){if(b.getBoundingClientRect().width)fix(b)})}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);window.addEventListener('load',all)})();</script>
 </body>
 </html>
