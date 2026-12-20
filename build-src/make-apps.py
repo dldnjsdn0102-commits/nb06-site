@@ -78,7 +78,7 @@ html=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 </head><body>
 {header}
 {body}
-{footer}</body></html>
+{footer}<script src="/v.js" defer></script></body></html>
 '''
 os.makedirs(os.path.join(S,'apps'),exist_ok=True)
 open(os.path.join(S,'apps/index.html'),'w',encoding='utf-8').write(html)
