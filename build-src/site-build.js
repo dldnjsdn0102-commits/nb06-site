@@ -210,7 +210,7 @@ ${ads ? (CONFIG.adsOn ? `<script async src="https://pagead2.googlesyndication.co
 <div>계산 결과는 참고용입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 신고 결과가 우선합니다.</div>
 <div>기준일 ${CONFIG.basis} · 운영 ${esc(CONFIG.owner)}</div>
 <a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/sources/">기준·출처</a><a href="/about/#contact">문의</a>
-</div></footer></body></html>`;
+</div></footer><script src="/v.js" defer></script></body></html>`;
 }
 // 공개판: 애드센스 승인 전에는 빈 상자를 보이지 않게(허접해 보임) 주석만 남긴다
 const adSlot = label => CONFIG.adPreview

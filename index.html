@@ -46,4 +46,4 @@ if(cur){L=[cur].concat(L.filter(function(x){return x.s!==cur.s})).slice(0,4);try
 var box=document.getElementById('recent'),ul=document.getElementById('recent_list');if(!box||!ul)return;
 var show=L.filter(function(x){return !cur||x.s!==cur.s}).slice(0,3);if(!show.length)return;
 show.forEach(function(x){var li=document.createElement('li'),a=document.createElement('a');a.href='/calc/'+x.s+'/';a.textContent=x.t;li.appendChild(a);ul.appendChild(li)});
-box.hidden=false;document.getElementById('recent_clear').addEventListener('click',function(){try{localStorage.removeItem(K)}catch(e){}box.hidden=true});})();</script></body></html>
+box.hidden=false;document.getElementById('recent_clear').addEventListener('click',function(){try{localStorage.removeItem(K)}catch(e){}box.hidden=true});})();</script><script src="/v.js" defer></script></body></html>

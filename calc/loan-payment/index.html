@@ -64,4 +64,4 @@ bar.classList.toggle('on',!hide);if(!pad){document.body.style.paddingBottom='72p
 bar.addEventListener('click',function(){var o=out();if(!o)return;var r=f.getBoundingClientRect().top+o.getBoundingClientRect().top+window.scrollY-12;window.scrollTo({top:r,behavior:'smooth'})});
 function hook(){try{var d=f.contentDocument;['input','change','click'].forEach(function(t){d.addEventListener(t,function(){setTimeout(upd,30)},true)})}catch(e){}upd()}
 f.addEventListener('load',hook);if(f.contentDocument&&f.contentDocument.readyState==='complete')hook();
-window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);setTimeout(upd,600);})();</script></body></html>
+window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);setTimeout(upd,600);})();</script><script src="/v.js" defer></script></body></html>
