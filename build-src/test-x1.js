@@ -1,7 +1,7 @@
 // test-x1 — 사용: node test-x1.js <사이트 폴더>  ('자세히 풀어 보기' 고유 본문: 분량·중복·예시 숫자=app Calc·390/1280 넘침·pageerror)
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path'),vm=require('vm');
 const root=path.resolve(process.argv[2]);let fail=0,ok=0;const t=(c,m)=>{c?ok++:(fail++,console.log('FAIL',m))};
-const SL=['vat','roas','cost-ratio','break-even','discount','four-insurance','wage','severance-pay','income-tax','withholding-3-3'];
+const SL=['vat','roas','cost-ratio','break-even','discount','four-insurance','wage','severance-pay','income-tax','withholding-3-3','annual-leave','loan-payment','vat-payable'];
 // app Calc 직접 실행
 const app=fs.readFileSync(path.join(root,'app/index.html'),'utf8');const i0=app.indexOf('var Calc={'),j0=app.indexOf('\n};',i0);t(i0>=0&&j0>0,'app Calc 찾기');
 const ctx={};vm.createContext(ctx);vm.runInContext(app.slice(i0,j0+3)+';this.Calc=Calc;',ctx);const C=ctx.Calc;
@@ -15,6 +15,9 @@ const expect={vat:[W(C.vatFromTotal(33000).supply),W(C.vatFromSupply(1234567).va
  'severance-pay':[W(C.sev('2024-03-01','2026-12-31',7500000,3000000,400000).pay),C.sev('2024-03-01','2026-12-31',7500000,3000000,400000).days.toLocaleString('ko-KR')+'일',W(C.sev('2025-11-01','2026-12-01',6300000,0,0).pay),W(C.sev('2016-12-01','2026-12-01',9000000,0,0).pay)],
  'income-tax':[W(C.itax(36000000,8000000,0).total),W(C.itax(80000000,20000000,700000).total),W(C.itax(80000000,20000000,700000).due),W(C.itax(100000000,0,0).total)],
  'withholding-3-3':[W(C.wht(1000000,3,'gross').net),W(C.wht(1000000,3,'net').gross),W(C.wht(330000,3,'gross').net),W(C.wht(1000000,2,'gross').net),W(C.wht(5000000,2,'gross').net)],
+ 'annual-leave':[C.leave('2026-03-02','2026-12-21',85600,5).days+'일',W(C.leave('2026-03-02','2026-12-21',85600,5).pay),C.leave('2022-03-02','2026-12-21',0,0).days+'일',C.leave('2005-01-03','2026-12-21',0,0).days+'일'],
+ 'loan-payment':[W(C.loan(30000000,5,36,'eq').first),W(C.loan(30000000,5,36,'eq').interest),W(C.loan(30000000,5,36,'pr').first),W(C.loan(30000000,5,36,'pr').last),W(C.loan(100000000,4.5,120,'eq').interest),W(C.loan(30000000,8,36,'eq').first),W(C.loan(30000000,5,60,'eq').interest)],
+ 'vat-payable':[W(C.vatDue(66000000,38500000).due),W(C.vatDue(66000000,38500000).out),W(-C.vatDue(22000000,33000000).due)+' 환급',W(C.vatDue(55000000,44000000).due)],
  discount:[W(C.discount(25000,20,0,9000,3000,5.5).after),W(C.discount(25000,20,0,9000,3000,5.5).before),C.discount(25000,20,0,9000,3000,5.5).mult.toFixed(2)+'배',W(C.discount(15900,0,2000,6000,3000,5.5).after)]};
 const txt=h=>h.replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/g,' ');
 const sents={};
