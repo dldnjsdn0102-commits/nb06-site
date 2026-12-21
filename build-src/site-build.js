@@ -209,7 +209,7 @@ ${ads ? (CONFIG.adsOn ? `<script async src="https://pagead2.googlesyndication.co
 <footer><div class="wrap">
 <div>계산 결과는 참고용입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 신고 결과가 우선합니다.</div>
 <div>기준일 ${CONFIG.basis} · 운영 ${esc(CONFIG.owner)}</div>
-<a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/sources/">기준·출처</a><a href="/about/#contact">문의</a>
+<a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/sources/">기준·출처</a><a href="/contact/">문의</a>
 </div></footer><script src="/v.js" defer></script></body></html>`;
 }
 // 공개판: 애드센스 승인 전에는 빈 상자를 보이지 않게(허접해 보임) 주석만 남긴다
@@ -335,7 +335,7 @@ ${calcs ? `<h2>바로 계산하기</h2><div class="grid">${calcs}</div>` : ''}${
   write('sources/index.html', page({ title: '기준·출처', url: '/sources/', desc: '계산기에 쓴 수수료·세율의 공식 출처와 확인일', ld: [crumbs([['홈', '/'], ['기준·출처', '/sources/']])],
     body: `<h1>기준·출처</h1><p class="lead">계산에 쓴 수수료·세율은 아래 공식 자료로 확인한 값만 씁니다. 공식 공개 요율표가 없는 마켓(스마트스토어·쿠팡·11번가·G마켓·오늘의집 등)은 숫자를 자동으로 넣지 않고 판매자 화면의 내 요율을 직접 입력하게 둡니다.</p>
 ${SOURCES.map(s => `<div class="src"><b>${esc(s[0])}</b><span>${esc(s[1])} · 확인일 ${s[3]}</span><a href="${esc(s[2])}" rel="nofollow noopener" target="_blank">${esc(s[2].replace(/^https?:\/\//, '').slice(0, 90))}</a></div>`).join('\n')}
-<div class="note">요율이 바뀌면 확인 후 계산기와 이 표를 갱신합니다. 틀린 값을 발견하시면 <a href="/about/#contact">문의</a>로 알려 주세요.</div>` }));
+<div class="note">요율이 바뀌면 확인 후 계산기와 이 표를 갱신합니다. 틀린 값을 발견하시면 <a href="/contact/">문의</a>로 알려 주세요.</div>` }));
   write('404.html', page({ title: '페이지를 찾을 수 없음', url: '/404.html', desc: '없는 페이지', ads: false,
     body: '<h1>페이지를 찾을 수 없어요</h1><p class="lead">주소가 바뀌었을 수 있습니다.</p><a class="btn" href="/">계산기 목록으로</a>' }));
   const urls = ['/', '/guide/', '/about/', '/privacy/', '/sources/', ...CALCS.map(c => `/calc/${c[0]}/`), ...GUIDES.map(g => `/guide/${g.slug}/`)];
