@@ -721,7 +721,7 @@ body.embed .desc{display:none}
 </script>
 <script id="calc-core">
 var Calc={
-  num:function(s){var n=parseFloat(String(s).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0},
+  num:function(s){var n=parseFloat(String(s).replace(/[^0-9.\-]/g,''));return isFinite(n)&&n>0?n:0},
   margin:function(p,c,s,f,gen){var fee=Math.round(p*f/100);var pre=p-c-s-fee;var vat=gen?Math.round(pre/11):0;var profit=pre-vat;var base=gen?p/1.1:p;return{fee:fee,vat:vat,profit:profit,rate:base>0?profit/base*100:0}},
   price:function(c,s,f,m){var d=1-f/100-m/100;if(d<=0)return null;return Math.ceil((c+s)/d/10)*10},
   fees:function(p,ship,r1,r2,vatEx,onShip,onShip2){if(onShip2===undefined)onShip2=onShip;var k=vatEx?1.1:1;var b1=p+(onShip?ship:0);var b2=p+(onShip2?ship:0);var f1=Math.round(b1*r1/100*k);var f2=Math.round(b2*r2/100*k);var fee=f1+f2;var paid=p+ship;return{f1:f1,f2:f2,fee:fee,settle:paid-fee,eff:paid>0?fee/paid*100:0}},
@@ -735,7 +735,7 @@ var Calc={
   bep:function(fx,u,t,d){if(u<=0)return null;var be=Math.ceil(fx/u);var goal=Math.ceil((fx+t)/u);return{be:be,goal:goal,beDay:d>0?Math.ceil(be/d):null,goalDay:d>0?Math.ceil(goal/d):null}},
   markup:function(c,p,g){var r={costRate:p>0?c/p*100:0,margin:p>0?(p-c)/p*100:0,markup:c>0?(p-c)/c*100:0,mult:null,price:null};if(g<100&&c>0){r.mult=1/(1-g/100);r.price=Math.ceil(c*r.mult/10)*10}return r},
   returns:function(p,c,s,f,rr,x,resell){var ok=Calc.margin(p,c,s,f,true).profit;var loss=Math.round((s+x+(resell?0:c))*10/11);var q=Math.min(Math.max(rr,0),100)/100;var avg=Math.round((1-q)*ok-q*loss);return{ok:ok,loss:loss,avg:avg,drop:ok-avg,beRate:ok>0?ok/(ok+loss)*100:0}},
-  goal:function(t,a,cv,cpc,d){if(a<=0||cv<=0)return null;var orders=Math.ceil(t/a-1e-9);var visits=Math.ceil(orders*100/cv-1e-9);return{orders:orders,visits:visits,ad:visits*cpc,adRate:t>0?visits*cpc/t*100:0,day:d>0?Math.ceil(visits/d-1e-9):null}},
+  goal:function(t,a,cv,cpc,d){if(a<=0||cv<=0)return null;cv=Math.min(cv,100);var orders=Math.ceil(t/a-1e-9);var visits=Math.ceil(orders*100/cv-1e-9);return{orders:orders,visits:visits,ad:visits*cpc,adRate:t>0?visits*cpc/t*100:0,day:d>0?Math.ceil(visits/d-1e-9):null}},
   bundle:function(items,pack,p,s,f){var cost=pack;for(var i=0;i<items.length;i++)cost+=items[i][0]*items[i][1];var m=Calc.margin(p,cost,s,f,true);return{cost:cost,profit:m.profit,rate:m.rate,fee:m.fee,vat:m.vat}},
   simple:function(y,rent){var lim=rent?48000000:104000000;return{limit:lim,ok:y<lim,gap:lim-y}},
   CARD:[[0.40,0.15],[1.00,0.75],[1.15,0.90],[1.45,1.15]],
@@ -754,7 +754,7 @@ var Calc={
   importCost:function(p,sh,fx,rate,local,qty){var cif=Math.floor((p+sh)*fx+1e-9);var duty=Math.floor(cif*rate/100+1e-9);var vat=Math.floor((cif+duty)/10+1e-9);var total=cif+duty+vat+local;var n=qty>0?qty:0;return{cif:cif,duty:duty,vat:vat,tax:duty+vat,total:total,unit:n?Math.round(total/n):null,unitEx:n?Math.round((total-vat)/n):null}},
   volWeight:function(a,b,c,w,div){if(div<=0)return null;var vw=Math.ceil(a*b*c/div*10-1e-9)/10;var bill=Math.max(vw,w);return{vw:vw,bill:bill,byVol:vw>w,sum:a+b+c,cbm:Calc.r2(a*b*c/1e6*1000)/1000}},
   INS:{2026:{np:9.5,hi:7.19,lt:0.9448,ltr:13.14},2027:{np:10,hi:7.19,lt:0.9994,ltr:13.90}},NPMIN:410000,NPMAX:6590000,
-  ins:function(pay,year,eRate,extra){var R=Calc.INS[year];if(!R)return null;var base=Math.min(Math.max(Math.floor(pay/1000)*1000,Calc.NPMIN),Calc.NPMAX);var t10=function(x){return Math.floor(x/10+1e-9)*10};var np=t10(base*R.np/200);var hi=t10(pay*R.hi/200);var lt=t10(hi*R.ltr/100);var ei=t10(pay*eRate/100);var emp=np+hi+lt+ei;var erEi=t10(pay*0.9/100);var ex=t10(pay*extra/100);var er=np+hi+lt+erEi+ex;return{base:base,np:np,hi:hi,lt:lt,ei:ei,emp:emp,net:pay-emp,erEi:erEi,ex:ex,er:er,cost:pay+er,ltRatio:R.ltr}},
+  ins:function(pay,year,eRate,extra){var R=Calc.INS[year];if(!R)return null;var base=pay>0?Math.min(Math.max(Math.floor(pay/1000)*1000,Calc.NPMIN),Calc.NPMAX):0;var t10=function(x){return Math.floor(x/10+1e-9)*10};var np=t10(base*R.np/200);var hi=t10(pay*R.hi/200);var lt=t10(hi*R.ltr/100);var ei=t10(pay*eRate/100);var emp=np+hi+lt+ei;var erEi=t10(pay*0.9/100);var ex=t10(pay*extra/100);var er=np+hi+lt+erEi+ex;return{base:base,np:np,hi:hi,lt:lt,ei:ei,emp:emp,net:pay-emp,erEi:erEi,ex:ex,er:er,cost:pay+er,ltRatio:R.ltr}},
   ITAX:[[14000000,6,0],[50000000,15,1260000],[88000000,24,5760000],[150000000,35,15440000],[300000000,38,19940000],[500000000,40,25940000],[1000000000,42,35940000],[Infinity,45,65940000]],
   itax:function(inc,ded,cred){var base=Math.max(Math.floor(inc-ded),0);var b=Calc.ITAX.find(function(x){return base<=x[0]});var tax=Math.max(Math.floor(base*b[1]/100-b[2]+1e-9),0);var due=Math.max(tax-cred,0);var local=Math.floor(due/10+1e-9);return{base:base,rate:b[1],tax:tax,due:due,local:local,total:due+local,eff:inc>0?(due+local)/inc*100:0}},
   unitPrice:function(ap,aq,bp,bq,u){if(aq<=0||bq<=0||u<=0)return null;var a=ap/aq*u,b=bp/bq*u;var cheap=a<b?'A':(b<a?'B':'=');var gap=Math.max(a,b)>0?Math.abs(a-b)/Math.max(a,b)*100:0;return{a:a,b:b,cheap:cheap,gap:gap}}
@@ -769,12 +769,12 @@ var Calc={
 <script>
 {
 const $=id=>document.getElementById(id);
-const won=n=>(n<0?'-':'')+Math.abs(Math.round(n)).toLocaleString('ko-KR')+'원';
-const pct=n=>(Math.round(n*10)/10).toLocaleString('ko-KR')+'%';
-const pct2=n=>(Math.round(n*100)/100).toLocaleString('ko-KR')+'%';
-const cnt=n=>n.toLocaleString('ko-KR')+'개';
-const ppl=n=>n.toLocaleString('ko-KR')+'명';
-const kg=n=>(Math.round(n*10)/10).toLocaleString('ko-KR')+'kg';
+/* z3-fmt */const won=n=>{const r=Math.round(n);return (r<0?'-':'')+Math.abs(r).toLocaleString('ko-KR')+'원'};
+const pct=n=>(Math.round(n*10)/10+0).toLocaleString('ko-KR')+'%';
+const pct2=n=>(Math.round(n*100)/100+0).toLocaleString('ko-KR')+'%';
+const cnt=n=>(n+0).toLocaleString('ko-KR')+'개';
+const ppl=n=>(n+0).toLocaleString('ko-KR')+'명';
+const kg=n=>(Math.round(n*10)/10+0).toLocaleString('ko-KR')+'kg';
 const row=(k,v)=>'<div><span>'+k+'</span><b>'+v+'</b></div>';
 const st={tax:'gen',vmode:'total',fvx:'ex',fsh:'both',trs:'y',ik:'g',wy:'2026',jy:'2026',w3m:'gross',w3r:'3',lnt:'eq'};
 const copies={};
@@ -1045,7 +1045,7 @@ function dock(){const d=$('dock');if(!d)return;const out=document.querySelector(
 window.addEventListener('scroll',dock,{passive:true});window.addEventListener('resize',dock);
 for(const el of document.querySelectorAll('input')){el.addEventListener('input',run);
   el.addEventListener('focus',()=>{const v0=el.value;try{el.select()}catch(e){}setTimeout(()=>{if(el.value===v0){try{el.select()}catch(e){}}},0)});
-  if(el.getAttribute('inputmode')==='numeric')el.addEventListener('blur',()=>{const v=el.value.trim();if(v&&/^[0-9,\s원]+$/.test(v)){el.value=Calc.num(v).toLocaleString('ko-KR')}})}
+  if(el.getAttribute('inputmode')==='numeric')el.addEventListener('blur',()=>{const v=el.value.trim();if(v&&/^-?[0-9,\s원]+$/.test(v)){el.value=Calc.num(v).toLocaleString('ko-KR')}})}
 for(const el of document.querySelectorAll('select'))if(el.id!=='f_mk'&&el.id!=='pick')el.addEventListener('change',run);
 for(const b of document.querySelectorAll('.copy[data-copy]'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(copies[b.dataset.copy]);b.textContent='복사했습니다'}catch(e){b.textContent=copies[b.dataset.copy]}setTimeout(()=>b.textContent='엑셀 수식 복사',2500)});
 $('f_mknote').innerHTML=MKN.own;
