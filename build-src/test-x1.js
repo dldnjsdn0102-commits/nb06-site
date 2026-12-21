@@ -1,7 +1,7 @@
 // test-x1 — 사용: node test-x1.js <사이트 폴더>  ('자세히 풀어 보기' 고유 본문: 분량·중복·예시 숫자=app Calc·390/1280 넘침·pageerror)
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path'),vm=require('vm');
 const root=path.resolve(process.argv[2]);let fail=0,ok=0;const t=(c,m)=>{c?ok++:(fail++,console.log('FAIL',m))};
-const SL=['vat','roas','cost-ratio','break-even','discount'];
+const SL=['vat','roas','cost-ratio','break-even','discount','four-insurance','wage','severance-pay','income-tax','withholding-3-3'];
 // app Calc 직접 실행
 const app=fs.readFileSync(path.join(root,'app/index.html'),'utf8');const i0=app.indexOf('var Calc={'),j0=app.indexOf('\n};',i0);t(i0>=0&&j0>0,'app Calc 찾기');
 const ctx={};vm.createContext(ctx);vm.runInContext(app.slice(i0,j0+3)+';this.Calc=Calc;',ctx);const C=ctx.Calc;
@@ -10,6 +10,11 @@ const expect={vat:[W(C.vatFromTotal(33000).supply),W(C.vatFromSupply(1234567).va
  roas:[Math.round(C.roas(300000,1200000))+'%',Math.round(C.roas(1000000,3500000))+'%',(Math.round(C.beRoas(35)*10)/10)+'%'],
  'cost-ratio':[W(C.markup(18000,30000,40).price),(Math.round(C.markup(4500,12900,40).markup*10)/10)+'%'],
  'break-even':[C.bep(800000,3200,0,30).be+'개',C.bep(4500000,6500,3000000,26).goal.toLocaleString('ko-KR')+'개',C.bep(4500000,7500,3000000,26).goal.toLocaleString('ko-KR')+'개'],
+ 'four-insurance':[W(C.ins(3000000,2026,0.9,1.05).emp),W(C.ins(3000000,2026,0.9,1.05).cost),W(C.ins(3000000,2027,0.9,1.05).emp),W(C.ins(8000000,2027,0.9,1.05).np)],
+ wage:[W(C.wage(10700,40,2027).month),W(C.wage(10320,40,2026).month),W(C.wage(11000,20,2027).month),W(C.wage(11000,20,2027).minMonth),W(C.wage(11000,14,2027).month),W(C.wage(10700,15,2027).month)],
+ 'severance-pay':[W(C.sev('2024-03-01','2026-12-31',7500000,3000000,400000).pay),C.sev('2024-03-01','2026-12-31',7500000,3000000,400000).days.toLocaleString('ko-KR')+'일',W(C.sev('2025-11-01','2026-12-01',6300000,0,0).pay),W(C.sev('2016-12-01','2026-12-01',9000000,0,0).pay)],
+ 'income-tax':[W(C.itax(36000000,8000000,0).total),W(C.itax(80000000,20000000,700000).total),W(C.itax(80000000,20000000,700000).due),W(C.itax(100000000,0,0).total)],
+ 'withholding-3-3':[W(C.wht(1000000,3,'gross').net),W(C.wht(1000000,3,'net').gross),W(C.wht(330000,3,'gross').net),W(C.wht(1000000,2,'gross').net),W(C.wht(5000000,2,'gross').net)],
  discount:[W(C.discount(25000,20,0,9000,3000,5.5).after),W(C.discount(25000,20,0,9000,3000,5.5).before),C.discount(25000,20,0,9000,3000,5.5).mult.toFixed(2)+'배',W(C.discount(15900,0,2000,6000,3000,5.5).after)]};
 const txt=h=>h.replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/g,' ');
 const sents={};
