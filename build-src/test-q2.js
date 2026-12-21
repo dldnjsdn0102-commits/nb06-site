@@ -15,10 +15,11 @@ ok(r.chipBottom<=h,w+' chips in first screen '+r.chipBottom);
 for(const hr of r.hrefs)ok(fs.existsSync(path.join(root,hr,'index.html')),'chip target '+hr);
 if(shots&&w!==360)await pg.screenshot({path:`${shots}/q2-home-${w}.png`});
 const vis=async()=>pg.evaluate(()=>[...document.querySelectorAll('main .grid a.card')].filter(a=>a.offsetParent).map(a=>a.getAttribute('href')));
-const cases=[['쿠팡',['/calc/market-fee/']],['부가세',null],['주휴',['/calc/wage/']],['4대',['/calc/four-insurance/']],['퇴직 금',['/calc/severance-pay/']],['3.3',['/calc/withholding-3-3/']],['ROAS',['/calc/roas/']]];
+const cases=[['쿠팡',['/calc/market-fee/']],['부가세',null],['주휴',['/calc/wage/']],['4대',['/calc/four-insurance/']],['퇴직 금',['/calc/severance-pay/']],['3.3',['/calc/withholding-3-3/']],['ROAS',['/calc/roas/']],['쿠팡 수수료',['/calc/market-fee/']],['스마트스토어 수수료 계산기',['/calc/market-fee/']],['알바 주휴수당 계산',['/calc/wage/']],['프리랜서 3.3 계산',['/calc/withholding-3-3/']],['택배 부피무게',['/calc/volume-weight/']],['카드 수수료',['/calc/card-fee/']],['부가세 계산기',null],['퇴직금 계산법',['/calc/severance-pay/']]];
 for(const [q,exp] of cases){await pg.fill('#q2_in',q);const v=await vis();if(exp)ok(exp.every(e=>v.includes(e))&&v.length>=1,w+' '+q+' -> '+v.join(','));else ok(v.length>=2&&v.includes('/calc/vat/'),w+' '+q+' '+v.length);
 const st=await pg.evaluate(()=>({ul:document.getElementById('q2_ul').offsetParent===null,cnt:!document.getElementById('q2_cnt').hidden,x:!document.getElementById('q2_x').hidden}));ok(st.ul&&st.cnt&&st.x,w+' '+q+' state');}
-await pg.fill('#q2_in','부가세');if(shots&&w===390)await pg.screenshot({path:`${shots}/q2-search-390.png`});
+await pg.fill('#q2_in','계산기');{const va=await vis();ok(va.length===r.cards,w+' 계산기만 -> '+va.length)}
+ await pg.fill('#q2_in','부가세');if(shots&&w===390)await pg.screenshot({path:`${shots}/q2-search-390.png`});
 await pg.fill('#q2_in','없는말zzz');const nz=await pg.evaluate(()=>({v:[...document.querySelectorAll('main .grid a.card')].filter(a=>a.offsetParent).length,nr:!document.getElementById('q2_nr').hidden,h2:[...document.querySelectorAll('main h2')].filter(e=>e.offsetParent).length}));ok(nz.v===0&&nz.nr&&nz.h2===0,w+' no result '+JSON.stringify(nz));
 if(shots&&w===390)await pg.screenshot({path:`${shots}/q2-none-390.png`});
 await pg.click('#q2_x');const back=await pg.evaluate(()=>({v:[...document.querySelectorAll('main .grid a.card')].filter(a=>a.offsetParent).length,ul:document.getElementById('q2_ul').offsetParent!==null,val:document.getElementById('q2_in').value}));ok(back.v===r.cards&&back.ul&&back.val==='',w+' clear '+JSON.stringify(back));

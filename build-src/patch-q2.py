@@ -41,12 +41,16 @@ HTML = ('<!-- q2-quick --><section class="q2" aria-label="계산기 찾기">'
  '<li><a href="/calc/four-insurance/">4대보험료</a></li>'
  '</ul></section><!-- /q2-quick -->')
 JS = r'''<script>/* q2-search */(function(){var i=document.getElementById('q2_in');if(!i)return;var x=document.getElementById('q2_x'),nr=document.getElementById('q2_nr'),cnt=document.getElementById('q2_cnt'),qt=document.getElementById('q2_qt'),ul=document.getElementById('q2_ul');
-var AL={'/calc/market-fee/':'쿠팡 스마트스토어 네이버 11번가 지마켓 옥션 정산 판매수수료','/calc/margin/':'이익 순이익 남는돈 역산 판매가','/calc/wage/':'알바 아르바이트 주휴 최저임금 월급 시급','/calc/four-insurance/':'국민연금 건강보험 고용보험 산재 장기요양 사대보험','/calc/vat/':'부가가치세 공급가액 세액 vat','/calc/withholding-3-3/':'프리랜서 원천세 3.3 사업소득 외주','/calc/income-tax/':'종소세 종합소득세 5월','/calc/roas/':'광고 수익률 roas','/calc/import-cost/':'관세 해외 직구 수입 소싱 알리 1688','/calc/severance-pay/':'퇴직 퇴직금','/calc/annual-leave/':'연차 휴가','/calc/volume-weight/':'택배 부피 박스 상자','/calc/card-fee/':'카드 수수료 우대','/calc/loan-payment/':'대출 이자 상환 원리금'};
+var AL={'/calc/market-fee/':'쿠팡 스마트스토어 네이버 11번가 지마켓 옥션 정산 판매수수료','/calc/margin/':'이익 순이익 남는돈 역산 판매가','/calc/wage/':'알바 아르바이트 주휴 최저임금 월급 시급','/calc/four-insurance/':'국민연금 건강보험 고용보험 산재 장기요양 사대보험 실수령 인건비 공제','/calc/vat/':'부가가치세 공급가액 세액 vat','/calc/withholding-3-3/':'프리랜서 원천세 3.3 사업소득 외주','/calc/income-tax/':'종소세 종합소득세 5월','/calc/roas/':'광고 수익률 roas','/calc/import-cost/':'관세 해외 직구 수입 소싱 알리 1688','/calc/severance-pay/':'퇴직 퇴직금','/calc/annual-leave/':'연차 휴가','/calc/volume-weight/':'택배 부피 박스 상자','/calc/card-fee/':'카드 수수료 우대','/calc/loan-payment/':'대출 이자 상환 원리금','/calc/unit-price/':'용량 그램 가성비','/calc/break-even/':'bep 고정비'};
 function n(t){return(t||'').toLowerCase().replace(/[\s·\-.,()%]/g,'')}
 var cards=[].slice.call(document.querySelectorAll('main .grid a.card'));
 cards.forEach(function(a){a._k=n(a.textContent+' '+(AL[a.getAttribute('href')]||''))});
-function run(){var q=n(i.value);x.hidden=!i.value;var hit=0;
-cards.forEach(function(a){var ok=!q||a._k.indexOf(q)>=0;a.classList.toggle('q2hide',!ok);if(ok)hit++});
+var STOP={'계산기':1,'계산':1,'계산법':1,'계산하기':1,'구하기':1,'구하는법':1,'방법':1,'공식':1,'얼마':1};
+function toks(v){var out=[];(v||'').toLowerCase().split(/[\s,·/]+/).forEach(function(w){w=n(w);if(!w||STOP[w])return;var w2=w.replace(/(계산기|계산하기|계산법|계산)$/,'');out.push(w2||w)});return out}
+function run(){var raw=n(i.value),T=toks(i.value),q=raw;x.hidden=!i.value;var hit=0;
+var sc=cards.map(function(a){if(!T.length)return raw?(a._k.indexOf(raw)>=0||/^(계산기|계산)$/.test(raw)?99:0):99;var k=0;T.forEach(function(t){if(a._k.indexOf(t)>=0)k++});if(raw&&a._k.indexOf(raw)>=0)k=Math.max(k,T.length);return k});
+var best=Math.max.apply(null,sc.concat([0]));if(!T.length&&!raw)best=99;
+cards.forEach(function(a,j){var ok=!raw||(best>0&&sc[j]===best);a.classList.toggle('q2hide',!ok);if(ok)hit++});
 [].slice.call(document.querySelectorAll('main .grid')).forEach(function(g){var h=g.previousElementSibling;var any=[].some.call(g.querySelectorAll('a.card'),function(a){return!a.classList.contains('q2hide')});g.classList.toggle('q2hide',!any);if(h&&h.tagName==='H2')h.classList.toggle('q2hide',!any)});
 var on=!!q;var mn=i.closest('main');if(mn)mn.classList.toggle('q2on',on);qt.hidden=on;ul.hidden=on;nr.hidden=!(on&&hit===0);cnt.hidden=!(on&&hit>0);if(on&&hit>0)cnt.textContent='찾은 계산기 '+hit+'개 — 아래 목록에 표시';
 }
