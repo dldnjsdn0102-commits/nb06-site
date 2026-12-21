@@ -29,7 +29,7 @@ def links(pp,extra=''):
     return f'<div class="lk"><a href="{pp}">개인정보처리방침 · Privacy</a><a href="mailto:{MAIL}">문의 · Contact</a>{extra}</div>'
 body=f'''<main class="wrap ap"><!-- ap1-apps -->
 <h1>DELO 앱·게임<span class="en">DELO Apps &amp; Games</span></h1>
-<p class="lead">DELO(대표 이원우)가 만드는 모바일·웹 게임입니다. 회원가입 없이 바로 즐길 수 있어요.<br><span lang="en">Casual mobile and web games made by DELO, Korea. No sign-up needed.</span></p>
+<p class="lead">회원가입 없이 바로 즐기는 모바일·웹 게임 모음입니다.<br><span lang="en">Casual mobile and web games made by DELO, Korea. No sign-up needed.</span></p>
 
 <section class="gm" id="pizza"><div class="bd">
 <div class="hd"><div class="ic tx" aria-hidden="true">피자<br>가게</div><h2>피자가게 키우기<small>Pizza Shop Tycoon</small></h2></div>
