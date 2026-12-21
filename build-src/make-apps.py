@@ -57,7 +57,7 @@ body=f'''<main class="wrap ap"><!-- ap1-apps -->
 <div class="lk"><a href="mailto:{MAIL}">문의 · Contact</a></div>
 </div></section>
 
-<div class="op">운영 DELO(대표 이원우) · 문의 <a href="mailto:{MAIL}">{MAIL}</a><br><span lang="en">Operated by DELO, Republic of Korea.</span></div>
+<div class="op">운영 DELO · 문의 <a href="mailto:{MAIL}">{MAIL}</a><br><span lang="en">Operated by DELO, Republic of Korea.</span></div>
 </main>'''
 title='DELO 앱·게임 | DELO Apps & Games'
 desc='DELO가 만든 게임 — 피자가게 키우기, 요과장 포차, 반찬 정렬. 스토어 링크·개인정보처리방침·문의.'

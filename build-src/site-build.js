@@ -20,7 +20,7 @@ const OUT = process.argv[2] || 'dist';
 const E = process.env;
 const CONFIG = {
   name: E.SITE_NAME || '{사이트명}', domain: E.SITE_DOMAIN || 'https://example.invalid', mail: E.SITE_MAIL || '{연락 메일}',
-  owner: 'DELO(대표 이원우)', cpo: '이원우(DELO 대표)', basis: '2026-12-10', opened: E.SITE_OPENED || '{공개일}', host: E.SITE_HOST || '{호스팅 업체}',
+  owner: 'DELO', cpo: 'DELO 고객지원', basis: '2026-12-10', opened: E.SITE_OPENED || '{공개일}', host: E.SITE_HOST || '{호스팅 업체}',
   naver: E.SITE_NAVER || '', adPreview: E.SITE_ADSLOT_PREVIEW === '1', guides: E.SITE_GUIDES || path.join(__dirname, 'guides'),
   app: E.SITE_APP || path.join(__dirname, 'index.html'),
   adsense: E.SITE_ADSENSE || '',  // v0.6.2: 'pub-7532739559523852'(12/11 확정) — 홈 소유확인 메타 + ads.txt. 비어 있으면 둘 다 없음
@@ -329,7 +329,7 @@ ${calcs ? `<h2>바로 계산하기</h2><div class="grid">${calcs}</div>` : ''}${
 <li>운영자는 만 14세 미만 아동을 대상으로 맞춤형 광고를 하지 않습니다.</li></ul>
 <h2>7. 이용자의 권리와 행사 방법</h2><p>이용자는 언제든지 자신의 개인정보 열람·정정·삭제·처리정지를 요구할 수 있습니다. 아래 연락처로 메일을 보내면 지체 없이 조치합니다. 법정대리인이나 위임받은 사람을 통해서도 요구할 수 있습니다.</p>
 <h2>8. 안전성 확보 조치</h2><p>운영자는 개인정보를 저장하는 서버·데이터베이스를 두지 않고, 문의 메일 계정은 2단계 인증으로 보호하며, 접근 권한을 운영자 1명으로 제한합니다.</p>
-<h2>9. 개인정보 보호책임자</h2><p>성명: ${esc(CONFIG.cpo)} · 연락처: ${esc(CONFIG.mail)}<br>개인정보 침해 신고·상담은 개인정보침해신고센터(국번 없이 118, privacy.kisa.or.kr), 개인정보 분쟁조정위원회(1833-6972, www.kopico.go.kr)에도 할 수 있습니다.</p>
+<h2>9. 개인정보 보호 담당 부서</h2><p>부서: ${esc(CONFIG.cpo)} · 연락처: ${esc(CONFIG.mail)}<br>개인정보 침해 신고·상담은 개인정보침해신고센터(국번 없이 118, privacy.kisa.or.kr), 개인정보 분쟁조정위원회(1833-6972, www.kopico.go.kr)에도 할 수 있습니다.</p>
 <h2>10. 변경</h2><p>이 방침이 바뀌면 시행 7일 전부터 이 페이지에 바뀐 내용과 시행일을 공지합니다.</p>
 <!-- TODO: ①법·시행령 원문(국가법령정보센터) 재확인 ②문의 메일 2단계 인증 실제 설정 확인(대표) -->` }));
   write('sources/index.html', page({ title: '기준·출처', url: '/sources/', desc: '계산기에 쓴 수수료·세율의 공식 출처와 확인일', ld: [crumbs([['홈', '/'], ['기준·출처', '/sources/']])],
