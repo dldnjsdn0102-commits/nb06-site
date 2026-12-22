@@ -968,7 +968,7 @@ function run(){
   $('j_out').textContent=won(jr.emp);
   $('j_cap').textContent='세금 빼기 전 실수령 '+won(jr.net)+' · 사업주 부담 '+won(jr.er);
   $('j_rows').innerHTML=row('국민연금 (기준 '+won(jr.base)+')',won(jr.np))+row('건강보험',won(jr.hi))+row('장기요양 (건보료의 '+pct2(jr.ltRatio)+')',won(jr.lt))+row('고용보험',won(jr.ei))+row('사업주 부담 합계',won(jr.er))+row('회사가 쓰는 총 인건비',won(jr.cost));
-  copies.j='국민연금(근로자): =ROUNDDOWN(MIN(MAX(ROUNDDOWN(월보수,-3),410000),6590000)*연금요율/2,-1)\n건강보험(근로자): =ROUNDDOWN(월보수*7.19%/2,-1)\n장기요양: =ROUNDDOWN(건강보험료*13.14%,-1)   ← 2027년은 13.90%\n고용보험(근로자): =ROUNDDOWN(월보수*0.9%,-1)';
+  copies.j='국민연금(근로자): =ROUNDDOWN(MIN(MAX(ROUNDDOWN(월보수,-3),410000),6590000)*'+Calc.INS[st.jy].np+'%/2,-1)\n건강보험(근로자): =ROUNDDOWN(월보수*7.19%/2,-1)\n장기요양: =ROUNDDOWN(건강보험료*'+Calc.INS[st.jy].ltr+'%,-1)   ← '+st.jy+'년 요율\n고용보험(근로자): =ROUNDDOWN(월보수*0.9%,-1)';/*w24*/
   const kr2=Calc.itax(N($('k2_i').value),N($('k2_d').value),N($('k2_c').value));
   $('k2_out').textContent=won(kr2.total);
   $('k2_cap').textContent='과세표준 '+won(kr2.base)+' · 한계세율 '+kr2.rate+'% · 소득 대비 '+pct(kr2.eff);
