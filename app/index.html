@@ -192,6 +192,7 @@ body.embed .desc{display:none}
 <button role="tab" aria-selected="false" data-t="ins">4대보험</button>
 <button role="tab" aria-selected="false" data-t="itax">종합소득세</button>
 <button role="tab" aria-selected="false" data-t="wht">3.3% 원천징수</button>
+<button role="tab" aria-selected="false" data-t="oth">기타소득 8.8%</button>
 <button role="tab" aria-selected="false" data-t="sev">퇴직금</button>
 <button role="tab" aria-selected="false" data-t="leave">연차</button>
 <button role="tab" aria-selected="false" data-t="loan">대출 상환</button>
@@ -665,6 +666,25 @@ body.embed .desc{display:none}
 </div>
 </section>
 
+<section class="calc" id="oth"><!-- o1 -->
+<div class="inp">
+<label>무엇을 알고 있나요<span class="hint">강연료·원고료·심사비처럼 고용 관계 없이 일시적으로 받는 돈(기타소득)</span></label>
+<div class="seg" id="ot_m"><button aria-pressed="true" data-v="gross">세전 지급액</button><button aria-pressed="false" data-v="net">실제로 받을 금액</button></div>
+<label for="ot_a">금액</label><input id="ot_a" inputmode="numeric" value="1,000,000">
+<label>필요경비<span class="hint">강연료·원고료·인세 등은 받은 돈의 60%를 경비로 봅니다. 상금 등 경비가 없는 소득은 '경비 없음'</span></label>
+<div class="seg" id="ot_k"><button aria-pressed="true" data-v="60">60% (8.8%)</button><button aria-pressed="false" data-v="real">실제 경비</button><button aria-pressed="false" data-v="0">없음 (22%)</button></div>
+<label for="ot_e" id="ot_el" style="display:none">실제 필요경비<span class="hint">증빙이 있는 경비. 60% 대상 소득은 이 금액이 60%보다 클 때만 씁니다</span></label><input id="ot_e" inputmode="numeric" value="0" hidden>
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">떼는 세금 (소득세 + 지방소득세)</div>
+<div class="big" id="ot_out">0원</div>
+<div class="cap" id="ot_cap"></div>
+<div class="rows" id="ot_rows"></div>
+<div class="src">기타소득 원천징수: 소득세 = (지급액 − 필요경비) × 20%(소득세법 제129조제1항제6호) + 지방소득세 = 소득세의 10% · 강연료 등 일시적 인적용역·원고료·인세 필요경비 60%(소득세법 제37조, 시행령 제87조, 실제 경비가 더 크면 실제 경비) · 기타소득금액 건별 5만 원 이하 과세최저한(제84조) · 연 300만 원 이하 분리과세 선택(제14조제3항제8호) · 출처 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7701" target="_blank" rel="noopener">국세청 원천징수 안내</a>, <a href="https://www.law.go.kr/LSW/lsRvsDocListP.do?lsId=001565&amp;chrClsCd=010102" target="_blank" rel="noopener">국가법령정보센터 소득세법 개정문(법률 제22151호, 2026-12-22 공포 — 기타소득 세율·과세최저한 변경 없음)</a> · 확인일 2026-12-22</div>
+<button class="copy" data-copy="ot">엑셀 수식 복사</button>
+</div>
+</section>
+
 <section class="calc" id="sev">
 <div class="inp">
 <label for="sv_s">입사일</label><input id="sv_s" type="date" value="2023-01-02">
@@ -764,6 +784,7 @@ var Calc={
   itax:function(inc,ded,cred){var base=Math.max(Math.floor(inc-ded),0);var b=Calc.ITAX.find(function(x){return base<=x[0]});var tax=Math.max(Math.floor(base*b[1]/100-b[2]+1e-9),0);var due=Math.max(tax-cred,0);var local=Math.floor(due/10+1e-9);return{base:base,rate:b[1],tax:tax,due:due,local:local,total:due+local,eff:inc>0?(due+local)/inc*100:0}},
   unitPrice:function(ap,aq,bp,bq,u){if(aq<=0||bq<=0||u<=0)return null;var a=ap/aq*u,b=bp/bq*u;var cheap=a<b?'A':(b<a?'B':'=');var gap=Math.max(a,b)>0?Math.abs(a-b)/Math.max(a,b)*100:0;return{a:a,b:b,cheap:cheap,gap:gap}}
   ,wht:function(a,rate,mode){var f=function(g){var it=Math.floor(g*rate/100+1e-9);var lt=Math.floor(it/10+1e-9);return{gross:g,it:it,lt:lt,tax:it+lt,net:g-it-lt}};if(a<=0)return f(0);if(mode!=='net')return f(a);var g0=Math.round(a/(1-rate*1.1/100));var best=null;for(var d=0;d<=30&&!best;d++){if(f(g0-d).net===a)best=f(g0-d);else if(f(g0+d).net===a)best=f(g0+d)}if(best)return best;var g=g0-30;while(f(g).net<a)g++;return f(g)},
+  oth:function(a,kind,mode,e){var ee=Math.max(+e||0,0);var ex=function(g){return kind==='60'?Math.floor(g*0.6+1e-9):kind==='real'?Math.min(ee,g):0};var f=function(g){var x=ex(g),inc=g-x,free=inc<=50000,it=free?0:Math.floor(inc*0.2+1e-9),lt=Math.floor(it/10+1e-9);return{gross:g,exp:x,inc:inc,free:free,it:it,lt:lt,tax:it+lt,net:g-it-lt}};if(!(a>0))return f(0);if(mode!=='net')return f(a);var z=f(a);if(z.free)return z;var r=kind==='60'?0.088:0.22;var g0=Math.round((kind==='real'?a-r*Math.min(ee,a):a)/(1-r));var g=Math.max(a,g0-80);while(f(g).net<a)g++;return f(g)},
   ymd:function(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));return m?Date.UTC(+m[1],+m[2]-1,+m[3]):null},
   sev:function(s,e,w3,bonus,lv){var a=Calc.ymd(s),b=Calc.ymd(e);if(a===null||b===null||b<=a)return null;var days=Math.round((b-a)/864e5);var d=new Date(b);d.setUTCMonth(d.getUTCMonth()-3);var p3=Math.round((b-d.getTime())/864e5);var avg=(w3+bonus*3/12+lv*3/12)/p3;return{days:days,p3:p3,avg:Math.round(avg*100)/100,pay:Math.floor(avg*30*days/365+1e-6),ok:days>=365,years:days/365}},
   svc:function(s,e){var a=Calc.ymd(s),b=Calc.ymd(e);if(a===null||b===null||b<a)return null;var A=new Date(a),B=new Date(b);var m=(B.getUTCFullYear()-A.getUTCFullYear())*12+(B.getUTCMonth()-A.getUTCMonth());if(B.getUTCDate()<A.getUTCDate())m--;return{months:m,years:Math.floor(m/12)}},
@@ -781,11 +802,11 @@ const cnt=n=>(n+0).toLocaleString('ko-KR')+'개';
 const ppl=n=>(n+0).toLocaleString('ko-KR')+'명';
 const kg=n=>(Math.round(n*10)/10+0).toLocaleString('ko-KR')+'kg';
 const row=(k,v)=>'<div><span>'+k+'</span><b>'+v+'</b></div>';
-const st={tax:'gen',vmode:'total',fvx:'ex',fsh:'both',trs:'y',ik:'g',wy:'2026',jy:'2026',w3m:'gross',w3r:'3',lnt:'eq'};
+const st={tax:'gen',vmode:'total',fvx:'ex',fsh:'both',trs:'y',ik:'g',wy:'2026',jy:'2026',w3m:'gross',w3r:'3',otm:'gross',otk:'60',lnt:'eq'};
 const copies={};
 const SEGS={};/* s1-share */function seg(id,key){SEGS[key]=id;$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);st[key]=b.dataset.v;run()})}
 function setSeg(id,key,v){for(const x of $(id).children)x.setAttribute('aria-pressed',x.dataset.v===v);st[key]=v}
-seg('m_tax','tax');seg('v_mode','vmode');seg('f_vx','fvx');seg('f_sh','fsh');seg('t_rs','trs');seg('i_k','ik');seg('w_y','wy');seg('j_y','jy');seg('w3_m','w3m');seg('w3_r','w3r');seg('ln_t','lnt');/*w22*/if(Date.now()>=Date.UTC(2026,11,31,15)){setSeg('w3_r','w3r','2');}/*y27*/if(Date.now()>=Date.UTC(2026,11,31,15)){setSeg('w_y','wy','2027');setSeg('j_y','jy','2027');var wh=$('w_h');if(wh&&wh.value==='10,320')wh.value='10,700';}
+seg('m_tax','tax');seg('v_mode','vmode');seg('f_vx','fvx');seg('f_sh','fsh');seg('t_rs','trs');seg('i_k','ik');seg('w_y','wy');seg('j_y','jy');seg('w3_m','w3m');seg('w3_r','w3r');seg('ot_m','otm');seg('ot_k','otk');seg('ln_t','lnt');/*w22*/if(Date.now()>=Date.UTC(2026,11,31,15)){setSeg('w3_r','w3r','2');}/*y27*/if(Date.now()>=Date.UTC(2026,11,31,15)){setSeg('w_y','wy','2027');setSeg('j_y','jy','2027');var wh=$('w_h');if(wh&&wh.value==='10,320')wh.value='10,700';}
 const CHK='공개된 공식 요율표를 아직 확인하지 못해 자동으로 채우지 않습니다.';
 const MKN={
   own:'판매자센터의 <b>내 요율</b>을 직접 넣으세요.',
@@ -958,6 +979,13 @@ function run(){
   $('w3_cap').textContent=st.w3m==='net'?'세전 '+won(w3.gross)+'으로 계약하면 '+won(w3.net)+'이 들어갑니다':'받는 사람 통장에 '+won(w3.net)+' 입금';
   $('w3_rows').innerHTML=row('세전 금액',won(w3.gross))+row('소득세 ('+st.w3r+'%)',won(w3.it))+row('지방소득세 (소득세의 10%)',won(w3.lt))+row('실제 지급액',won(w3.net));
   copies.w3='소득세: =ROUNDDOWN(세전금액*'+st.w3r+'%,0)\n지방소득세: =ROUNDDOWN(소득세*10%,0)\n실지급액: =세전금액-소득세-지방소득세\n실지급액→세전(근사): =ROUND(실지급액/(1-'+(+st.w3r*1.1)+'%),0)';
+  /*o1*/{const real=st.otk==='real';$('ot_e').hidden=!real;$('ot_el').style.display=real?'':'none';
+  const ot=Calc.oth(N($('ot_a').value),st.otk,st.otm,N($('ot_e').value));
+  $('ot_out').textContent=won(ot.tax);
+  $('ot_cap').textContent=ot.free&&ot.gross>0?'기타소득금액이 5만 원 이하라 떼는 세금이 없습니다(과세최저한)':st.otm==='net'?'세전 '+won(ot.gross)+'으로 주면 '+won(ot.net)+'이 들어갑니다':'받는 사람 통장에 '+won(ot.net)+' 입금';
+  const er=ot.gross>0?Math.round(ot.tax/ot.gross*1000)/10:0;
+  $('ot_rows').innerHTML=row('세전 지급액',won(ot.gross))+row('필요경비',won(ot.exp))+row('기타소득금액',won(ot.inc))+row('소득세 (20%)',won(ot.it))+row('지방소득세 (소득세의 10%)',won(ot.lt))+row('실제 지급액',won(ot.net))+row('지급액 대비 세금',er.toLocaleString('ko-KR')+'%');
+  copies.ot=(st.otk==='60'?'필요경비: =ROUNDDOWN(지급액*60%,0)\n':st.otk==='real'?'필요경비: =MIN(실제경비,지급액)\n':'필요경비: 0\n')+'기타소득금액: =지급액-필요경비\n소득세: =IF(기타소득금액<=50000,0,ROUNDDOWN(기타소득금액*20%,0))\n지방소득세: =ROUNDDOWN(소득세*10%,0)\n실지급액: =지급액-소득세-지방소득세';}
   const sv=Calc.sev($('sv_s').value,$('sv_e').value,N($('sv_w').value),N($('sv_b').value),N($('sv_l').value));
   if(sv===null){$('sv_out').textContent='계산 불가';$('sv_out').classList.add('neg');$('sv_cap').textContent='퇴직일을 입사일보다 뒤로 넣어 주세요';$('sv_rows').innerHTML=''}
   else{$('sv_out').textContent=won(sv.pay);$('sv_out').classList.toggle('neg',!sv.ok);$('sv_cap').textContent=sv.ok?'재직 '+sv.days.toLocaleString('ko-KR')+'일 · 1일 평균임금 '+won(sv.avg):'재직 1년 미만이라 법정 퇴직금 대상이 아닙니다(아래 금액은 참고)';
@@ -1003,6 +1031,7 @@ const DESC={
   unit:['용량당 단가 비교','용량·개수가 다른 두 상품 중 어느 쪽이 단위당 더 싼지 알려 줍니다.'],
   itax:['종소세 얼마 낼까','1년 소득금액과 소득공제를 넣으면 종합소득세와 지방소득세를 미리 알려 줍니다.'],
   wht:['프리랜서 3.3%','프리랜서·외주에 줄 돈에서 떼는 3.3% 세금과 실제 지급액, 또는 실수령을 맞춘 세전 금액을 알려 줍니다.'],
+  oth:['기타소득 8.8%','강연료·원고료처럼 일시적으로 받는 돈에서 떼는 기타소득세(보통 8.8%)와 실제 지급액, 과세최저한 여부를 알려 줍니다.'],
   sev:['법정 퇴직금 얼마','입사일·퇴직일과 퇴직 전 3개월 임금으로 법정 퇴직금을 알려 줍니다.'],
   leave:['연차 며칠','입사일로 올해 생기는 연차 일수와 못 쓴 연차수당을 알려 줍니다.'],
   loan:['대출 월 상환액','대출금·금리·기간으로 매달 갚는 돈과 총 이자를 알려 줍니다.'],

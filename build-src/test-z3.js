@@ -18,6 +18,7 @@ for(let k=0;k<N;k++){
  const inc=I(0,1200000000);const a1=C.itax(inc,0,0),a2=C.itax(inc+I(1,1000000),0,0);t(a2.tax>=a1.tax,`itax 단조 ${inc}`);t(a1.local===Math.floor(a1.due/10),`itax 지방세 ${inc}`);
  const pay=I(0,15000000);for(const y of [2026,2027]){const z=C.ins(pay,y,0.9,0);t(z&&fin(z),`ins 유한 ${pay},${y}`);const z2=C.ins(pay+I(1000,500000),y,0.9,0);for(const kk of Object.keys(z))if(typeof z[kk]==='number'&&!/rate|Rate/.test(kk))t(z2[kk]>=z[kk],`ins 단조 ${kk} ${pay},${y}`)}
  const aw=I(1,20000000),rt=R()<.5?3:R()<.5?2:8.8;const wn=C.wht(aw,rt,'net');t(wn.net>=aw&&wn.net-aw<=1,`wht 실수령역산 ${aw},${rt}→${wn.net}`);const wg=C.wht(aw,rt,'gross');t(wg.it===Math.floor(aw*rt/100+1e-9)&&wg.lt===Math.floor(wg.it/10),`wht 세전 ${aw}`);
+ /*o1*/{const oa=I(0,30000000),ok=['60','real','0'][I(0,2)],oe=I(0,oa*1.2|0);const og=C.oth(oa,ok,'gross',oe);const ox=ok==='60'?Math.floor(oa*0.6+1e-9):ok==='real'?Math.min(oe,oa):0;t(og.exp===ox&&og.inc===oa-ox,`oth 경비 ${oa},${ok},${oe}`);t(og.inc<=50000?og.tax===0:(og.it===Math.floor(og.inc*0.2+1e-9)&&og.lt===Math.floor(og.it/10)),`oth 세액 ${oa},${ok}`);t(og.net===oa-og.tax&&og.net>=0,`oth 지급액 ${oa}`);if(oa>0){const on=C.oth(oa,ok,'net',oe);t(on.net>=oa&&on.net-oa<=1,`oth 실수령역산 ${oa},${ok},${oe}→${on.net}`);if(on.gross>oa)t(C.oth(on.gross-1,ok,'gross',oe).net<oa,`oth 역산 최소 ${oa},${ok},${oe}`)}}
  const P=I(1000000,500000000),rp=I(0,150)/10,n=I(1,480);const le=C.loan(P,rp,n,'eq'),lp=C.loan(P,rp,n,'pr');t(Math.abs(le.total-le.interest-P)<=1&&le.interest>=0,`loan 원리금 ${P},${rp},${n}`);t(lp.first>=lp.last&&Math.abs(lp.total-lp.interest-P)<=1,`loan 원금균등 ${P},${rp},${n}`);t(le.interest>=lp.interest-1,`loan 이자비교 ${P},${rp},${n}`);
  const sales=I(0,300000000),tier=I(0,3),ck=I(0,100);const cd=C.card(sales,tier,ck);t(cd.fee===cd.credit+cd.check&&cd.year===cd.fee*12,`card 합 ${sales}`);if(sales>100000)t(cd.eff<=cd.rc+0.01&&cd.eff>=cd.rd-0.01,`card 실효율 ${sales},${tier},${ck}`);
  const fx=I(0,50000000),u=I(1,100000),tt=I(0,10000000);const bp=C.bep(fx,u,tt,30);t(bp.be*u>=fx&&(bp.be-1)*u<fx||fx===0&&bp.be===0,`bep 최소 ${fx},${u}`);
@@ -40,7 +41,7 @@ t(C.wage(10000,14,2026).ju===0&&C.wage(10000,15,2026).ju===3,'wage 주휴 15시�
 t(C.leave('2025-01-01','2025-12-31',0,0).days===11,'leave 1년 미만 11일');t(C.leave('2025-01-01','2026-01-01',0,0).days===15,'leave 1년 15일');t(C.leave('2023-01-01','2026-01-01',0,0).days===16,'leave 3년 16일');t(C.leave('2000-01-01','2026-01-01',0,0).days===25,'leave 상한 25일');
 t(C.sev('2025-01-01','2025-12-31',9000000,0,0).ok===false&&C.sev('2025-01-01','2026-01-01',9000000,0,0).ok===true,'sev 1년 경계');
 t(C.loan(12000000,0,12,'eq').first===1000000&&C.loan(12000000,0,12,'eq').interest===0,'loan 0%');
-t(C.wht(1000000,3,'gross').net===967000,'wht 100만 3.3% → 967,000');
+t(C.wht(1000000,3,'gross').net===967000,'wht 100만 3.3% → 967,000');t(C.oth(1000000,'60','gross').tax===88000&&C.oth(125000,'60','gross').tax===0&&C.oth(125001,'60','gross').tax===11000&&C.oth(50000,'0','gross').tax===0&&C.oth(50001,'0','gross').tax===11000,'oth 손계산·과세최저한 경계');
 t(C.card(10000000,0,0).fee===40000,'card 3억 이하 신용 0.40%');
 t(C.price(10000,3000,0,100)===null&&C.price(10000,3000,50,50)===null,'price 분모 0 이하 null');
 t(C.bep(1000,0,0,0)===null&&C.goal(1,0,1,1,1)===null&&C.stock(0,1,1,1,1)===null&&C.turn(1,0,0,1)===null&&C.volWeight(1,1,1,1,0)===null&&C.unitPrice(1,0,1,1,1)===null,'0 나누기 null');

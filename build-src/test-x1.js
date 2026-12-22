@@ -1,7 +1,7 @@
 // test-x1 — 사용: node test-x1.js <사이트 폴더>  ('자세히 풀어 보기' 고유 본문: 분량·중복·예시 숫자=app Calc·390/1280 넘침·pageerror)
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path'),vm=require('vm');
 const root=path.resolve(process.argv[2]);let fail=0,ok=0;const t=(c,m)=>{c?ok++:(fail++,console.log('FAIL',m))};
-const SL=['vat','roas','cost-ratio','break-even','discount','four-insurance','wage','severance-pay','income-tax','withholding-3-3','annual-leave','loan-payment','vat-payable','supply-price','target-price','volume-weight','unit-price','sales-target','inventory-turnover','card-fee'];
+const SL=['vat','roas','cost-ratio','break-even','discount','four-insurance','wage','severance-pay','income-tax','withholding-3-3','annual-leave','loan-payment','vat-payable','supply-price','target-price','volume-weight','unit-price','sales-target','inventory-turnover','card-fee','other-income'];
 // app Calc 직접 실행
 const app=fs.readFileSync(path.join(root,'app/index.html'),'utf8');const i0=app.indexOf('var Calc={'),j0=app.indexOf('\n};',i0);t(i0>=0&&j0>0,'app Calc 찾기');
 const ctx={};vm.createContext(ctx);vm.runInContext(app.slice(i0,j0+3)+';this.Calc=Calc;',ctx);const C=ctx.Calc;
@@ -25,6 +25,7 @@ const expect={vat:[W(C.vatFromTotal(33000).supply),W(C.vatFromSupply(1234567).va
  'sales-target':[C.goal(5000000,32000,1.5,250,30).orders+'건',C.goal(5000000,32000,1.5,250,30).visits.toLocaleString('ko-KR')+'명',W(C.goal(5000000,32000,1.5,250,30).ad),C.goal(5000000,32000,1.5,250,30).day+'명',C.goal(5000000,40000,1.5,250,30).visits.toLocaleString('ko-KR')+'명',W(C.goal(10000000,25000,3,300,30).ad)],
  'inventory-turnover':[W(C.turn(36000000,5000000,7000000,365).avg),(Math.round(C.turn(36000000,5000000,7000000,365).days*10)/10)+'일',(Math.round(C.turn(9000000,4000000,2000000,90).days*10)/10)+'일',(Math.round(C.turn(12000000,5000000,7000000,365).days*10)/10)+'일',(Math.round(C.turn(36000000,9000000,9000000,365).days*10)/10)+'일'],
  'card-fee':[W(C.card(15000000,0,40).credit),W(C.card(15000000,0,40).fee),W(C.card(15000000,0,40).year),W(C.card(33000000,1,30).check),W(C.card(33000000,1,30).fee),W(C.card(20000000,0,30).fee),W(C.card(20000000,3,30).year)],
+ 'other-income':[W(C.oth(1000000,'60','gross').net),W(C.oth(1000000,'60','gross').tax),W(C.oth(1000000,'60','net').gross),W(C.oth(300000,'60','gross').net),W(C.oth(130000,'60','gross').tax),W(C.oth(500000,'0','gross').net),W(C.oth(2000000,'real','gross',1500000).net),W(C.oth(200000,'60','gross').net),W(C.oth(3000000,'60','gross').tax)],
  discount:[W(C.discount(25000,20,0,9000,3000,5.5).after),W(C.discount(25000,20,0,9000,3000,5.5).before),C.discount(25000,20,0,9000,3000,5.5).mult.toFixed(2)+'배',W(C.discount(15900,0,2000,6000,3000,5.5).after)]};
 const txt=h=>h.replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/g,' ');
 const sents={};
