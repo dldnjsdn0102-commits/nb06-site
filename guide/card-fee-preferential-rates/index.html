@@ -11,25 +11,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"카드수수료 계산법 2026 — 매출 구간별 우대수수료율","description":"연 매출 3억 이하 신용 0.40%·체크 0.15%. 월 카드매출 1천만 원·체크 30%면 수수료 약 32,500원. 구간별 표와 엑셀 수식.","inLanguage":"ko-KR","mainEntityOfPage":"https://delocalc.com/guide/card-fee-preferential-rates/","author":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"publisher":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"datePublished":"2026-12-10","dateModified":"2026-12-10"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"카드수수료 계산법 2026 — 매출 구간별 우대수수료율","description":"연 매출 3억 이하 신용 0.40%·체크 0.15%. 월 카드매출 1천만 원·체크 30%면 수수료 약 32,500원. 구간별 표와 엑셀 수식.","inLanguage":"ko-KR","mainEntityOfPage":"https://delocalc.com/guide/card-fee-preferential-rates/","author":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"publisher":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"datePublished":"2026-12-10","dateModified":"2026-12-23"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://delocalc.com/"},{"@type":"ListItem","position":2,"name":"해설","item":"https://delocalc.com/guide/"},{"@type":"ListItem","position":3,"name":"카드수수료 계산법 2026 — 매출 구간별 우대수수료율","item":"https://delocalc.com/guide/card-fee-preferential-rates/"}]}</script>
 <!-- ADSENSE: 7주 차 승인 후 자동광고/광고 단위 코드 삽입 자리 -->
 </head><body>
 <header><div class="wrap top"><a class="logo" href="/" aria-label="셀러 계산기 홈"><span class="lw">셀러</span><span class="lw2">계산기</span></a>
 <nav><a href="/#all">계산기</a><a href="/guide/">해설</a><a href="/about/">소개</a></nav></div></header>
-<main class="wrap"><article><h1>카드수수료 계산법 2026 — 매출 구간별 우대수수료율</h1><p class="lead">연 매출 3억 이하 신용 0.40%·체크 0.15%. 월 카드매출 1천만 원·체크 30%면 수수료 약 32,500원. 구간별 표와 엑셀 수식.</p><span class="badge">작성·확인 2026-12-10</span>
+<main class="wrap"><article><h1>카드수수료 계산법 2026 — 매출 구간별 우대수수료율</h1><p class="lead">연 매출 3억 이하 신용 0.40%·체크 0.15%. 월 카드매출 1천만 원·체크 30%면 수수료 약 32,500원. 구간별 표와 엑셀 수식.</p><span class="badge">작성 2026-12-10 · 보강·확인 2026-12-23</span>
 <p><b>한 줄 답</b>: 카드수수료 = 신용카드 매출 × 신용 요율 + 체크카드 매출 × 체크 요율. 연 매출 3억 이하·월 1천만 원·체크 30%면 <b>월 32,500원(연 39만 원)</b>.</p>
-<h2>우대수수료율(2025-02-14 시행)</h2>
+<h2>우대수수료율(2025-02-14부터, 2026년 하반기 선정에도 같음)</h2>
 <div class="tbl"><table><thead><tr><th>직전 연 매출</th><th>신용</th><th>체크</th></tr></thead><tbody><tr><td>3억 이하(영세)</td><td>0.40%</td><td>0.15%</td></tr><tr><td>3억~5억</td><td>1.00%</td><td>0.75%</td></tr><tr><td>5억~10억</td><td>1.15%</td><td>0.90%</td></tr><tr><td>10억~30억</td><td>1.45%</td><td>1.15%</td></tr></tbody></table></div>
 <h2>매출별 예시</h2>
 <p class="tblh">표가 넓어요 — 옆으로 밀면 나머지 칸이 보여요 →</p>
 <div class="tbl"><table><thead><tr><th>월 카드매출</th><th>구간</th><th>체크 비중</th><th>신용분</th><th>체크분</th><th>합계</th><th>실제 요율</th></tr></thead><tbody><tr><td>1,000만 원</td><td>3억 이하</td><td>30%</td><td>28,000원</td><td>4,500원</td><td>32,500원</td><td>0.33%</td></tr><tr><td>3,000만 원</td><td>3억~5억</td><td>30%</td><td>210,000원</td><td>67,500원</td><td>277,500원</td><td>0.93%</td></tr><tr><td>5,000만 원</td><td>5억~10억</td><td>20%</td><td>460,000원</td><td>90,000원</td><td>550,000원</td><td>1.10%</td></tr></tbody></table></div>
 <pre><code>신용분: =ROUND(카드매출*(1-체크비중)*신용요율,0)
 체크분: =ROUND(카드매출*체크비중*체크요율,0)</code></pre>
+<h2>체크카드 비중이 바뀌면</h2>
+<p>같은 구간이라도 손님이 체크카드를 많이 쓸수록 수수료가 내려갑니다. 월 카드매출은 그대로 두고 체크 비중만 바꿔 보면:</p>
+<div class="tbl"><table><thead><tr><th>체크 비중</th><th>월 1,000만 원 · 3억 이하</th><th>월 3,000만 원 · 3억~5억</th></tr></thead><tbody><tr><td>10%</td><td>36,000 + 1,500 = 37,500원</td><td>270,000 + 22,500 = 292,500원</td></tr><tr><td>30%</td><td>28,000 + 4,500 = 32,500원</td><td>210,000 + 67,500 = 277,500원</td></tr><tr><td>50%</td><td>20,000 + 7,500 = 27,500원</td><td>150,000 + 112,500 = 262,500원</td></tr></tbody></table></div>
+<p>3억 이하 구간은 신용(0.40%)과 체크(0.15%) 차이가 0.25%포인트라 비중이 20%포인트 바뀌어도 월 5천 원 안팎입니다. 3억~5억 구간도 차이가 0.25%포인트로 같아 금액이 커질수록 원 단위 차이만 커집니다. 체크 비중은 카드 단말기나 VAN사 매출 조회 화면에서 신용·체크 구분 매출로 확인합니다.</p>
+<h2>내 가게 구간은 언제·어떻게 정해지나</h2>
+<ul><li><b>반기마다 다시 선정</b>: 금융위원회와 여신금융협회가 국세청 매출 자료로 1년에 두 번(2월·8월) 영세·중소가맹점을 선정합니다. 2026년 하반기에는 신용카드가맹점 323.5만 곳 중 309.4만 곳(95.7%)이 영세·중소로 선정돼 8월 14일부터 우대수수료율이 적용됐습니다.</li><li><b>새로 연 가게는 나중에 돌려받음</b>: 개업 직후에는 매출 자료가 없어 일반 수수료가 붙고, 다음 선정에서 영세·중소가 되면 그동안 더 낸 차액(그 기간 카드매출 × (일반 수수료율 − 우대수수료율))을 돌려받습니다. 2026년 상반기 신규가맹점은 15.9만 곳이 약 614.7억 원(1곳당 약 38.7만 원)을 9월 28일까지 돌려받았습니다.</li><li><b>숫자로 예를 들면</b>: 선정 전까지 카드매출이 4,000만 원이고 그동안 일반 수수료율이 2.0%였다고 가정하면(실제 요율은 카드사 계약마다 다름), 영세 신용 0.40%와의 차이 1.6%포인트 × 4,000만 원 = <b>약 64만 원</b>이 환급 대상입니다.</li><li><b>확인하는 곳</b>: 선정 구간과 환급 내역은 여신금융협회 '가맹점 매출거래정보 통합조회 시스템'과 각 카드사 홈페이지에서 볼 수 있습니다.</li></ul>
+<h2>온라인 판매자는?</h2>
+<p>자사몰 등에서 PG(결제대행사)를 통해 카드 결제를 받는 판매자는 'PG 하위가맹점'으로 영세·중소 선정 대상이 됩니다. 2026년 하반기에는 PG 하위가맹점 217.2만 곳 중 199.9만 곳(92.0%)이 선정됐습니다. 다만 PG사가 떼는 전체 수수료에는 카드사 몫 외에 PG사 자체 몫이 더해져 위 표의 요율보다 높고, 오픈마켓의 판매수수료는 이와 별개입니다. 내 PG 계약서의 수수료를 <a href="/calc/margin/">마진 계산기</a>의 수수료 칸에 함께 넣어 보세요.</p>
 <h2>주의</h2>
-<ul><li>오프라인 가맹점 우대수수료율입니다. <b>온라인 쇼핑몰의 PG 수수료·오픈마켓 결제수수료는 별개</b>입니다.</li><li>VAN 수수료, 연 매출 30억 원 초과 가맹점은 넣지 않았습니다.</li></ul>
+<ul><li>위 표는 카드사가 가맹점에 적용하는 우대수수료율입니다. <b>PG사 자체 수수료·오픈마켓 판매수수료는 따로</b> 더해야 합니다.</li><li>VAN 수수료, 연 매출 30억 원 초과 가맹점은 넣지 않았습니다.</li></ul>
 <h2>출처</h2>
-<p>금융위원회 보도자료(2025-02-13, 2025-02-14 시행), 확인일 2026-12-09.</p></article>
+<p>금융위원회 보도자료(2025-02-13, 2025-02-14 시행), 금융위원회 보도자료 '2026년 하반기 영세·중소가맹점 선정결과 및 2026년 상반기 신규가맹점 카드수수료 환급 안내'(2026-08-11, 8월 14일 적용 — 요율 변동 없음), 확인일 2026-12-09, 보강 2026-12-23. 요율이 다시 정해지면 금융위원회 보도자료로 발표되며 이 표도 갱신합니다. 환급 예시의 일반 수수료율 2.0%는 설명용 가정입니다.</p>
+<p>직접 계산은 <a href="/calc/card-fee/">카드수수료 계산기</a>에서 구간과 체크 비중을 골라 해 보세요. 결과는 참고용이며 실제 금액은 카드사 정산 명세가 우선합니다.</p></article>
 <div class="note">참고용 설명입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 홈택스 신고 결과가 우선하며, 세무 판단은 세무사 또는 국세청 126에 확인하세요. 기준·출처는 <a href="/sources/">기준·출처</a>.</div>
 <!-- AD_SLOT: 해설 하단 -->
 <h2>바로 계산하기</h2><div class="grid"><a class="card" href="/calc/card-fee/"><b>카드 수수료</b><span>매출 규모별 신용·체크카드 수수료</span></a></div><h2>같이 읽을 해설</h2><div class="grid"><a class="card" href="/guide/vat-payable-and-refund/"><b>부가세 납부액 계산과 환급이 나오는 경우</b><span>부가세 포함 매출 3,300만 원, 매입 1,980만 원이면 매출세액 300만 원 − 매입세액 180만 원 = 120만 원 납부. 매입세액이 더 크면 환급.</span></a><a class="card" href="/guide/simplified-vs-general-vat/"><b>간이과세 vs 일반과세, 셀러는 뭐가 유리할까 — 매입 비율로 갈린다</b><span>매출 6천만 원 소매 셀러 예시로 간이과세와 일반과세 부가세를 나란히 계산. 매입이 매출에 가까우면 일반과세가 유리해집니다.</span></a></div></main>

@@ -11,13 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"위탁판매 마진 계산 — 공급가 얼마까지 받아야 하나","description":"판매가·배송비·수수료·목표 마진으로 최대 공급가를 거꾸로 계산합니다. 29,900원·배송비 3천 원·수수료 6%·마진 30%면 16,130원 이하.","inLanguage":"ko-KR","mainEntityOfPage":"https://delocalc.com/guide/consignment-max-supply-price/","author":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"publisher":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"datePublished":"2026-12-10","dateModified":"2026-12-10"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"위탁판매 마진 계산 — 공급가 얼마까지 받아야 하나","description":"판매가·배송비·수수료·목표 마진으로 최대 공급가를 거꾸로 계산합니다. 29,900원·배송비 3천 원·수수료 6%·마진 30%면 16,130원 이하.","inLanguage":"ko-KR","mainEntityOfPage":"https://delocalc.com/guide/consignment-max-supply-price/","author":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"publisher":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"datePublished":"2026-12-10","dateModified":"2026-12-23"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://delocalc.com/"},{"@type":"ListItem","position":2,"name":"해설","item":"https://delocalc.com/guide/"},{"@type":"ListItem","position":3,"name":"위탁판매 마진 계산 — 공급가 얼마까지 받아야 하나","item":"https://delocalc.com/guide/consignment-max-supply-price/"}]}</script>
 <!-- ADSENSE: 7주 차 승인 후 자동광고/광고 단위 코드 삽입 자리 -->
 </head><body>
 <header><div class="wrap top"><a class="logo" href="/" aria-label="셀러 계산기 홈"><span class="lw">셀러</span><span class="lw2">계산기</span></a>
 <nav><a href="/#all">계산기</a><a href="/guide/">해설</a><a href="/about/">소개</a></nav></div></header>
-<main class="wrap"><article><h1>위탁판매 마진 계산 — 공급가 얼마까지 받아야 하나</h1><p class="lead">판매가·배송비·수수료·목표 마진으로 최대 공급가를 거꾸로 계산합니다. 29,900원·배송비 3천 원·수수료 6%·마진 30%면 16,130원 이하.</p><span class="badge">작성·확인 2026-12-10</span>
+<main class="wrap"><article><h1>위탁판매 마진 계산 — 공급가 얼마까지 받아야 하나</h1><p class="lead">판매가·배송비·수수료·목표 마진으로 최대 공급가를 거꾸로 계산합니다. 29,900원·배송비 3천 원·수수료 6%·마진 30%면 16,130원 이하.</p><span class="badge">작성 2026-12-10 · 보강·확인 2026-12-23</span>
 <p><b>한 줄 답</b>: 최대 공급가 = 판매가 − 배송비 − 수수료 − 남길 마진(10원 내림). 29,900원·배송비 3,000원·수수료 6%·마진 30%면 <b>16,130원(부가세 포함)</b> 이하로 받아야 합니다.</p>
 <h2>예시</h2>
 <p class="tblh">표가 넓어요 — 옆으로 밀면 나머지 칸이 보여요 →</p>
@@ -25,10 +25,24 @@
 <p>검산: 공급가 16,130원으로 팔면 일반과세자 기준 1개 이익 8,160원(부가세 제외 매출의 30.0%)입니다.</p>
 <pre><code>최대 공급가: =FLOOR(판매가-배송비-ROUND(판매가*수수료율,0)-판매가*목표마진율,10)
 부가세 별도: =ROUND(최대공급가*10/11,0)</code></pre>
+<h2>공급사 견적 3곳을 같은 기준으로 비교하기</h2>
+<p>견적서는 공급사마다 적는 방식이 달라 그대로 비교하면 틀립니다. 위 예시(판매가 29,900원·수수료 6%·마진 30%, 최대 공급가 16,130원)에 맞춰 '부가세 포함, 배송비 판매자 부담' 기준으로 바꿔 보면:</p>
+<p class="tblh">표가 넓어요 — 옆으로 밀면 나머지 칸이 보여요 →</p>
+<div class="tbl"><table><thead><tr><th>공급사</th><th>견적서 표시</th><th>같은 기준으로 바꾸면</th><th>판단</th></tr></thead><tbody><tr><td>A</td><td>14,500원(부가세 별도), 배송비 별도</td><td>14,500 × 1.1 = 15,950원</td><td>16,130원 이하 → 가능</td></tr><tr><td>B</td><td>16,000원(부가세 포함), 배송비 별도</td><td>16,000원</td><td>가능하지만 여유 130원</td></tr><tr><td>C</td><td>18,500원(부가세 포함), 배송비 포함</td><td>18,500 − 3,000 = 15,500원 상당</td><td>가능 — 실제로는 가장 쌈</td></tr></tbody></table></div>
+<p>C는 견적 숫자만 보면 가장 비싸지만, 배송을 공급사가 맡으므로 내 배송비 3,000원이 빠집니다. 배송비 포함 견적은 '견적 − 내가 안 내게 되는 배송비'로 바꿔 비교하세요.</p>
+<h2>세금계산서를 못 받는 공급사라면</h2>
+<p>위 검산(1개 이익 8,160원)은 공급가에 대해 세금계산서를 받아 매입세액을 공제받는다고 가정한 값입니다. 공급사가 세금계산서를 발급하지 않으면(연 매출 4,800만 원 미만 간이과세 공급사나 개인 등) 공급가 16,130원의 1/11인 약 1,466원을 공제받지 못합니다.</p>
+<pre><code>세금계산서 받음: (29,900 − 16,130 − 3,000 − 1,794) × 10/11 = 8,160원
+못 받음: 29,900 − 16,130 − 3,000 − 1,794 − (29,900 − 3,000 − 1,794) ÷ 11 = 6,694원</code></pre>
+<p>같은 공급가인데 1개 이익이 1,466원 줄어 마진이 30%에서 약 24.6%로 내려갑니다. 증빙 없는 공급사와는 그만큼 낮은 공급가로 협상해야 같은 마진이 남습니다(<a href="/guide/why-subtract-vat-in-margin/">부가세를 빼는 이유</a> 참고).</p>
+<h2>수수료·반품까지 넣으면 상한이 이렇게 내려갑니다</h2>
+<div class="tbl"><table><thead><tr><th>조건(판매가 29,900원·배송비 3,000원·마진 30%)</th><th>최대 공급가</th></tr></thead><tbody><tr><td>수수료 6%(예시)</td><td>16,130원</td></tr><tr><td>수수료 6% + 반품 비용 1개당 180원(반품률 3% × 왕복 배송비 6,000원)</td><td>15,950원</td></tr><tr><td>수수료 '12%(VAT 별도)' → 13.2%로 넣음</td><td>13,980원</td></tr></tbody></table></div>
+<p>같은 상품도 어느 마켓에서 파느냐에 따라 받아도 되는 공급가가 2천 원 넘게 달라집니다. 여러 마켓에 올릴 계획이라면 가장 수수료가 높은 마켓 기준으로 상한을 잡고 협상하는 편이 안전합니다. 마켓별 요율 찾는 곳은 <a href="/guide/where-to-check-market-fees/">오픈마켓 수수료 확인하는 곳</a>에 정리했습니다.</p>
 <h2>자주 틀리는 점</h2>
 <ul><li>공급사 견적이 '부가세 별도'인데 포함가와 비교합니다.</li><li>배송비를 공급사가 내는지 내가 내는지 확인하지 않습니다. 위 표의 배송비는 판매자 부담일 때만 맞습니다.</li></ul>
 <h2>자주 묻는 질문</h2>
-<ul><li><b>결과가 '불가'로 나와요.</b> 수수료 + 마진 + 배송비가 판매가보다 큽니다. 판매가를 올리거나 목표 마진을 낮추세요.</li><li>수수료 6%는 예시값입니다. 내 마켓 판매자 화면의 요율을 넣으세요.</li></ul></article>
+<ul><li><b>결과가 '불가'로 나와요.</b> 수수료 + 마진 + 배송비가 판매가보다 큽니다. 판매가를 올리거나 목표 마진을 낮추세요.</li><li>수수료 6%는 예시값입니다. 내 마켓 판매자 화면의 요율을 넣으세요.</li><li><b>협상할 때는 어떤 숫자를 말하나요?</b> 계산한 최대 공급가는 '넘으면 안 되는 선'입니다. 처음 제안은 그보다 낮게(예: 상한의 90% 안팎) 하고, 최소 주문 수량·불량 교환·배송 기간 같은 조건을 함께 묻는 것이 보통입니다.</li></ul>
+<p>직접 숫자를 넣어 보려면 <a href="/calc/supply-price/">최대 공급가 역산 계산기</a>를, 정한 공급가로 실제 이익을 다시 보려면 <a href="/calc/margin/">마진 계산기</a>를 쓰세요. 예시 숫자는 이 사이트 계산식으로 계산한 참고값입니다.</p></article>
 <div class="note">참고용 설명입니다. 실제 정산·세액은 각 플랫폼 정산 내역과 홈택스 신고 결과가 우선하며, 세무 판단은 세무사 또는 국세청 126에 확인하세요. 기준·출처는 <a href="/sources/">기준·출처</a>.</div>
 <!-- AD_SLOT: 해설 하단 -->
 <h2>바로 계산하기</h2><div class="grid"><a class="card" href="/calc/supply-price/"><b>위탁 최대 공급가</b><span>판매가에서 거꾸로 받아도 되는 최대 공급가</span></a><a class="card" href="/calc/margin/"><b>마진·판매가 역산</b><span>원가·배송비·수수료로 남는 돈과 목표 마진 판매가를 계산</span></a></div><h2>같이 읽을 해설</h2><div class="grid"><a class="card" href="/guide/break-even-quantity/"><b>손익분기점 판매량 계산 — 고정비 ÷ 개당 이익</b><span>한 달 고정비를 1개 팔 때 남는 돈으로 나누면 손익분기 판매량. 고정비 150만 원·개당 8천 원이면 188개, 하루 7개.</span></a><a class="card" href="/guide/bulk-purchase-discount/"><b>대량구매 단가 계산 — 1천 원 싸게 300개 살까</b><span>원가 12,000원이 11,000원으로 내려가면 1개 이익은 11,915원에서 12,824원(+909원). 300개면 이익 +272,700원, 대신 330만 원이 25일 동안 묶입니다.</span></a><a class="card" href="/guide/true-unit-cost/"><b>진짜 원가 계산 — 매입가 말고 더 넣어야 할 것들</b><span>매입가 12,000원에 포장재 400원·입고 택배 1개분 300원·사은품 250원을 더하면 원가 12,950원입니다. 이것만으로 1개 이익이 864원 줄고, 마진 30% 판매가는 23,440원에서 24,930원이 됩니다.</span></a></div></main>
