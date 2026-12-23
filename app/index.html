@@ -828,6 +828,7 @@ function market(){const v=$('f_mk').value;mkui();if(v==='ss'){$('f_mknote').inne
   else{$('f_r1h').textContent="예시값입니다 — 판매자센터 '수수료 정보'에서 내 요율로 바꾸세요";$('f_r2h').textContent='예시값입니다 — 유입 경로·카테고리별 내 요율로 바꾸세요';}
   run()}
 $('f_mk').addEventListener('change',market);$('f_ssg').addEventListener('change',market);$('f_ssi').addEventListener('change',market);
+/*f3*/document.addEventListener('change',function(e){var el=e.target;if(!el||el.tagName!=='INPUT'||el.getAttribute('inputmode')!=='numeric')return;var raw=String(el.value).trim();if(!raw||/-/.test(raw))return;var n=Calc.num(raw);if(!(n>0))return;var f=n.toLocaleString('ko-KR',{maximumFractionDigits:4});if(f!==raw){el.value=f;el.dispatchEvent(new Event('input',{bubbles:true}))}},true);
 function run(){
   const N=Calc.num;
   const p=N($('m_p').value),c=N($('m_c').value),s=N($('m_s').value),f=N($('m_f').value),t=N($('m_t').value),gen=st.tax==='gen';
