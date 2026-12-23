@@ -167,3 +167,19 @@ if f'href="/calc/{SLUG}/"' not in wg:
     wg = wg.replace(o, f'<h2>같이 쓰는 계산기</h2><div class="grid"><a class="card" href="/calc/{SLUG}/"><b>일용직 세금</b><span>하루 일당으로 주면 떼는 세금·고용보험과 실수령</span></a><a class="card" href="/calc/four-insurance/">')
 wr(wgp, wg)
 print('patch-n1 8) ok')
+
+# ---------------- 9) 기준·출처 쪽(/sources/) — 12/10 이후 더한 계산기 출처가 빠져 있던 것 보충(관점 ⑤·①) ----------------
+sp = P('sources', 'index.html'); so = rd(sp)
+LAWR = 'https://www.law.go.kr/LSW/lsRvsDocListP.do?lsId=001565&amp;chrClsCd=010102'
+ADD = (f'<div class="src"><b>프리랜서(인적용역 사업소득) 원천징수 3% + 지방소득세 0.3%, 2027-01-01 지급분부터 2% + 0.2%</b><span>소득세법 제129조제1항제3호 · 법률 제22151호(2026-12-22 공포) · 확인일 2026-12-22</span><a href="{LAWR}" rel="nofollow noopener" target="_blank">www.law.go.kr 소득세법 개정문</a></div>\n'
+       f'<div class="src"><b>기타소득 원천징수 20%(강연료·원고료 등 필요경비 60% → 8.8%), 과세최저한 건별 5만 원</b><span>소득세법 제129조제1항제6호·제84조, 시행령 제87조 · 확인일 2026-12-22</span><a href="{LAWR}" rel="nofollow noopener" target="_blank">www.law.go.kr 소득세법 개정문</a></div>\n'
+       f'<div class="src"><b>일용근로소득 원천징수 (일당 − 15만 원) × 6% × (1 − 55%), 1,000원 미만 안 뗌(지급금액 기준)</b><span>국세청 일용근로소득 원천징수 안내 · 확인일 2026-12-23</span><a href="{NTS}" rel="nofollow noopener" target="_blank">www.nts.go.kr 일용근로소득</a></div>\n')
+if '일용근로소득 원천징수 (일당' not in so:
+    o = '<div class="src"><b>토스쇼핑 판매 수수료'
+    assert so.count(o) == 1, 'sources anchor'
+    so = so.replace(o, ADD + o)
+so = so.replace('<b>고용보험 실업급여 1.8%(노사 절반)</b><span>고용노동부 고용보험기금 개요 · 확인일 2026-12-10</span>',
+                '<b>고용보험 실업급여 1.8%(노사 절반) · 사업주 고용안정·직업능력개발 0.25~0.85%(사업장 규모별)</b><span>고용노동부 고용보험료율 · 확인일 2026-12-23</span>')
+so = so.replace('<span>금융위원회 보도자료 · 확인일 2026-12-09</span>', '<span>금융위원회 보도자료 · 2026-08-11 하반기 영세·중소가맹점 선정 때 요율 변동 없음 · 확인일 2026-12-23</span>')
+wr(sp, so)
+print('patch-n1 9) ok')
