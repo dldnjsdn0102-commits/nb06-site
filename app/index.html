@@ -748,7 +748,7 @@ body.embed .desc{display:none}
 </script>
 <script id="calc-core">
 var Calc={
-  num:function(s){var n=parseFloat(String(s).replace(/[^0-9.\-]/g,''));return isFinite(n)&&n>0?n:0},
+  num:function(s){/*f2*/s=String(s==null?'':s).replace(/[\uFF10-\uFF19\uFF0E\uFF0D]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)});if(/[0-9.][\s,]*[만억천백]|^[\s]*[만억천백]/.test(s)&&!/-/.test(s)){var t=s.replace(/[^0-9.만억천백]/g,''),tot=0,sec=0,cur='',U={'백':100,'천':1000,'만':1e4,'억':1e8};for(var i=0;i<t.length;i++){var ch=t[i];if(U[ch]){var v=cur?parseFloat(cur):(ch==='만'||ch==='억'?0:1);if(!isFinite(v))v=0;if(ch==='백'||ch==='천'){sec+=(cur?v:1)*U[ch]}else{sec+=v;tot+=(sec||1)*U[ch];sec=0}cur=''}else cur+=ch}var r=tot+sec+(cur?(parseFloat(cur)||0):0);return isFinite(r)&&r>0?r:0}var n=parseFloat(s.replace(/[^0-9.\-]/g,''));return isFinite(n)&&n>0?n:0},
   margin:function(p,c,s,f,gen){var fee=Math.round(p*f/100);var pre=p-c-s-fee;var vat=gen?Math.round(pre/11):0;var profit=pre-vat;var base=gen?p/1.1:p;return{fee:fee,vat:vat,profit:profit,rate:base>0?profit/base*100:0}},
   price:function(c,s,f,m){var d=1-f/100-m/100;if(d<=0)return null;return Math.ceil((c+s)/d/10)*10},
   fees:function(p,ship,r1,r2,vatEx,onShip,onShip2){if(onShip2===undefined)onShip2=onShip;var k=vatEx?1.1:1;var b1=p+(onShip?ship:0);var b2=p+(onShip2?ship:0);var f1=Math.round(b1*r1/100*k);var f2=Math.round(b2*r2/100*k);var fee=f1+f2;var paid=p+ship;return{f1:f1,f2:f2,fee:fee,settle:paid-fee,eff:paid>0?fee/paid*100:0}},
