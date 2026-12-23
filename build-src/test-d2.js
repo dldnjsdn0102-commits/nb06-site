@@ -25,3 +25,6 @@ const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.ur
    if(shot)await p.screenshot({path:`${shot}/d2${u.replace(/\//g,'_')}-${w}.png`,fullPage:u==='/calc/'});}
   ok(errs.length===0,w+' pageerror '+errs.join('|'));await p.close()}
  await b.close();srv.close();console.log(`test-d2: 통과 ${pass} / 실패 ${fail}`);process.exit(fail?1:0)})();
+// d3: /app/ noindex, indexifembedded · 계산기 페이지는 noindex 없음 · sitemap에 /app/ 없음
+{const a=rd('app/index.html');ok((a.match(/<meta name="robots" content="noindex, indexifembedded">/g)||[]).length===1,'d3 app robots');
+ for(const x of calcs)ok(!/noindex/.test(rd(`calc/${x}/index.html`)),'d3 noindex '+x);ok(!/delocalc.com\/app\//.test(sm),'d3 sitemap app')}
