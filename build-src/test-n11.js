@@ -25,6 +25,10 @@ for(const w of [390,1280]){
  t((await f.$eval('#m_tsp',e=>parseFloat(getComputedStyle(e).fontSize)))>=16,w+' 결제칸 16px');
  t(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),w+' 마진 넘침');
  if(w===390){await f.selectOption('#m_mk','toss');await f.fill('#m_tsp','1.8');await f.dispatchEvent('#m_tsp','input');await p.waitForTimeout(200);await (await f.$('#m_tsbox')).scrollIntoViewIfNeeded();await p.screenshot({path:path.join(process.cwd(),'n11-390-toss.png')})}
+ // 공유 링크 복원(토스·결제 수수료)
+ await f.selectOption('#m_mk','toss');await f.fill('#m_tsp','1.8');await f.dispatchEvent('#m_tsp','input');await p.waitForTimeout(200);
+ {const link=await f.evaluate(()=>s1link());const p2=await open(b,w,link.replace('https://delocalc.com',''));const f2=fr(p2);
+  t((await f2.textContent('#m_out')).replace(/[^0-9]/g,'')==='10615'&&(await f2.inputValue('#m_mk'))==='toss'&&!(await f2.$eval('#m_tsbox',e=>e.hidden))&&(await f2.inputValue('#m_tsp'))==='1.8',w+' 토스 공유 링크 복원');await p2.close()}
  await p.close();
  // 2) 시급·월급 → 4대보험
  p=await open(b,w,'/calc/wage/');f=fr(p);const wout=(await f.textContent('#w_out')).replace(/[^0-9]/g,'');
