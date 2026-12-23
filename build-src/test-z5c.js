@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const http=require('http'),fs=require('fs
 const root=path.resolve(process.argv[2]);
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml'};
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);let f=path.join(root,p);if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(8831);
-const slugs=fs.readdirSync(path.join(root,'calc'));
+const slugs=fs.readdirSync(path.join(root,'calc')).filter(d=>fs.statSync(path.join(root,'calc',d)).isDirectory()); // d2: /calc/index.html(목록) 제외
 let T=0;(async()=>{const b=await chromium.launch();
 for(const w of [390,1280]){const ctx=await b.newContext({viewport:{width:w,height:w==390?844:900}});await ctx.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
 for(const s of slugs){await pg.goto(`http://localhost:8831/calc/${s}/`,{waitUntil:'load'});await pg.waitForTimeout(400);
