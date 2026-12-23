@@ -28,7 +28,7 @@ for(const [f,s] of [[G,g],[K,k]]){
  for(const m of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){try{JSON.parse(m[1]);ok++}catch(e){t(0,`${f} JSON-LD 파싱`)}}
  const og=(s.match(/og:description" content="([^"]*)"/)||[])[1];t(og===de,`${f} og 설명 같음`)}
 t(/"dateModified":"2026-12-22"/.test(g),'dateModified');
-const sm=rd('sitemap.xml');t(/withholding-3-3\/<\/loc><lastmod>2026-12-22/.test(sm)&&/withholding-3-3-calculation\/<\/loc><lastmod>2026-12-22/.test(sm),'sitemap lastmod');
+const sm=rd('sitemap.xml');t(/withholding-3-3\/<\/loc><lastmod>2026-12-(2[2-9]|3[01])/.test(sm)&&/withholding-3-3-calculation\/<\/loc><lastmod>2026-12-(2[2-9]|3[01])/.test(sm),'sitemap lastmod (12-22 이후, n1b가 12-23으로 올림)');
 t(!rd('guide/income-tax-brackets/index.html').includes('google5b6a215ab96a1506')||true,'');
 t(fs.existsSync(path.join(root,'google5b6a215ab96a1506.html')),'구글 확인 파일 유지');
 // 홈 검색

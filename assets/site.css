@@ -67,3 +67,4 @@ pre{background:#f1f5f9;border-color:var(--line);box-shadow:inset 0 2px 4px rgba(
 .note a,td a,.srcline a,article p a,article li a,main p a,main li a{padding-block:12px}
 
 /* h3-wordmark */.logo{gap:4px;font-size:21px;letter-spacing:-.03em}.logo .lw{color:var(--ink)}.logo .lw2{color:var(--navy,#0f172a);background:linear-gradient(transparent 62%,rgba(212,175,55,.55) 62%);padding:0 2px}
+body{word-break:keep-all;overflow-wrap:break-word}/*n2*/
