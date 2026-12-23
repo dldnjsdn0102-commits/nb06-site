@@ -693,14 +693,14 @@ body.embed .desc{display:none}
 <label for="sv_e">퇴직일<span class="hint">마지막 근무일의 다음 날</span></label><input id="sv_e" type="date" value="2026-01-02">
 <label for="sv_w">퇴직 전 3개월 임금 총액 (세전)<span class="hint">기본급·수당·연장근로수당 등 3개월 치 합계</span></label><input id="sv_w" inputmode="numeric" value="9,000,000">
 <label for="sv_b">1년 상여금 총액 · 선택<span class="hint">3개월분(3/12)만 더합니다</span></label><input id="sv_b" inputmode="numeric" value="0">
-<label for="sv_l">1년 연차수당 · 선택<span class="hint">3개월분(3/12)만 더합니다</span></label><input id="sv_l" inputmode="numeric" value="0">
+<label for="sv_l">1년 연차수당 · 선택<span class="hint">3개월분(3/12)만 더합니다</span></label><input id="sv_l" inputmode="numeric" value="0"><!-- e3 --><label for="sv_t">1일 통상임금 · 선택<span class="hint">평균임금이 이보다 적으면 통상임금으로 계산합니다(근로기준법 제2조제2항). 시급 × 하루 소정근로시간</span></label><input id="sv_t" inputmode="numeric" value="0">
 </div>
 <div class="out" aria-live="polite">
 <div class="cap">예상 퇴직금 (세전)</div>
 <div class="big" id="sv_out">0원</div>
 <div class="cap" id="sv_cap"></div>
 <div class="rows" id="sv_rows"></div>
-<div class="src">퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365 (근로자퇴직급여 보장법 제8조, 계속근로 1년 이상·4주 평균 주 15시간 이상) · 출처 <a href="https://www.moel.go.kr/faq/faqView.do?seqRepeat=89" target="_blank" rel="noopener">고용노동부 자주 묻는 질문</a> · 확인일 2026-12-10</div>
+<div class="src">퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365 (근로자퇴직급여 보장법 제8조, 계속근로 1년 이상·4주 평균 주 15시간 이상) · 평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 봄(근로기준법 제2조제2항) · 출처 <a href="https://www.moel.go.kr/faq/faqView.do?seqRepeat=89" target="_blank" rel="noopener">고용노동부 자주 묻는 질문</a> · 확인일 2026-12-10</div>
 <button class="copy" data-copy="sv">엑셀 수식 복사</button>
 </div>
 </section>
@@ -788,7 +788,7 @@ var Calc={
   ,wht:function(a,rate,mode){var f=function(g){var it=Math.floor(g*rate/100+1e-9);var lt=Math.floor(it/10+1e-9);return{gross:g,it:it,lt:lt,tax:it+lt,net:g-it-lt}};if(a<=0)return f(0);if(mode!=='net')return f(a);var g0=Math.round(a/(1-rate*1.1/100));var best=null;for(var d=0;d<=30&&!best;d++){if(f(g0-d).net===a)best=f(g0-d);else if(f(g0+d).net===a)best=f(g0+d)}if(best)return best;var g=g0-30;while(f(g).net<a)g++;return f(g)},
   oth:function(a,kind,mode,e){var ee=Math.max(+e||0,0);var ex=function(g){return kind==='60'?Math.floor(g*0.6+1e-9):kind==='real'?Math.min(ee,g):0};var f=function(g){var x=ex(g),inc=g-x,free=inc<=50000,it=free?0:Math.floor(inc*0.2+1e-9),lt=Math.floor(it/10+1e-9);return{gross:g,exp:x,inc:inc,free:free,it:it,lt:lt,tax:it+lt,net:g-it-lt}};if(!(a>0))return f(0);if(mode!=='net')return f(a);var z=f(a);if(z.free)return z;var r=kind==='60'?0.088:0.22;var g0=Math.round((kind==='real'?a-r*Math.min(ee,a):a)/(1-r));var g=Math.max(a,g0-80);while(f(g).net<a)g++;return f(g)},
   ymd:function(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));return m?Date.UTC(+m[1],+m[2]-1,+m[3]):null},
-  sev:function(s,e,w3,bonus,lv){var a=Calc.ymd(s),b=Calc.ymd(e);if(a===null||b===null||b<=a)return null;var days=Math.round((b-a)/864e5);var d=new Date(b);d.setUTCMonth(d.getUTCMonth()-3);var p3=Math.round((b-d.getTime())/864e5);var avg=(w3+bonus*3/12+lv*3/12)/p3;return{days:days,p3:p3,avg:Math.round(avg*100)/100,pay:Math.floor(avg*30*days/365+1e-6),ok:days>=365,years:days/365}},
+  sev:function(s,e,w3,bonus,lv,ord){var a=Calc.ymd(s),b=Calc.ymd(e);if(a===null||b===null||b<=a)return null;var days=Math.round((b-a)/864e5);var d=new Date(b);d.setUTCMonth(d.getUTCMonth()-3);var p3=Math.round((b-d.getTime())/864e5);var avg=(w3+bonus*3/12+lv*3/12)/p3;var byOrd=ord>0&&ord>avg;var use=byOrd?ord:avg;return{days:days,p3:p3,avg:Math.round(avg*100)/100,use:Math.round(use*100)/100,byOrd:byOrd,pay:Math.floor(use*30*days/365+1e-6),ok:days>=365,years:days/365}},
   svc:function(s,e){var a=Calc.ymd(s),b=Calc.ymd(e);if(a===null||b===null||b<a)return null;var A=new Date(a),B=new Date(b);var m=(B.getUTCFullYear()-A.getUTCFullYear())*12+(B.getUTCMonth()-A.getUTCMonth());if(B.getUTCDate()<A.getUTCDate())m--;return{months:m,years:Math.floor(m/12)}},
   leave:function(s,e,daily,unused){var v=Calc.svc(s,e);if(!v)return null;var days,kind;if(v.years<1){days=Math.min(v.months,11);kind='month'}else{days=Math.min(15+Math.floor((v.years-1)/2),25);kind='year'}return{days:days,kind:kind,years:v.years,months:v.months,pay:Math.round(daily*unused)}},
   loan:function(P,rp,n,type){if(P<=0||n<=0)return null;var r=rp/1200;if(type==='pr'){var pp=P/n;return{first:Math.round(pp+P*r),last:Math.round(pp+pp*r),interest:Math.round(P*r*(n+1)/2),total:Math.round(P+P*r*(n+1)/2)}}var pay=r>0?P*r/(1-Math.pow(1+r,-n)):P/n;return{first:Math.round(pay),last:Math.round(pay),interest:Math.round(pay*n-P),total:Math.round(pay*n)}}
@@ -988,11 +988,11 @@ function run(){
   const er=ot.gross>0?Math.round(ot.tax/ot.gross*1000)/10:0;
   $('ot_rows').innerHTML=row('세전 지급액',won(ot.gross))+row('필요경비',won(ot.exp))+row('기타소득금액',won(ot.inc))+row('소득세 (20%)',won(ot.it))+row('지방소득세 (소득세의 10%)',won(ot.lt))+row('실제 지급액',won(ot.net))+row('지급액 대비 세금',er.toLocaleString('ko-KR')+'%');
   copies.ot=(st.otk==='60'?'필요경비: =ROUNDDOWN(지급액*60%,0)\n':st.otk==='real'?'필요경비: =MIN(실제경비,지급액)\n':'필요경비: 0\n')+'기타소득금액: =지급액-필요경비\n소득세: =IF(기타소득금액<=50000,0,ROUNDDOWN(기타소득금액*20%,0))\n지방소득세: =ROUNDDOWN(소득세*10%,0)\n실지급액: =지급액-소득세-지방소득세';}
-  const sv=Calc.sev($('sv_s').value,$('sv_e').value,N($('sv_w').value),N($('sv_b').value),N($('sv_l').value));
+  const sv=Calc.sev($('sv_s').value,$('sv_e').value,N($('sv_w').value),N($('sv_b').value),N($('sv_l').value),Math.max(N($('sv_t').value),0));
   if(sv===null){$('sv_out').textContent='계산 불가';$('sv_out').classList.add('neg');$('sv_cap').textContent='퇴직일을 입사일보다 뒤로 넣어 주세요';$('sv_rows').innerHTML=''}
-  else{$('sv_out').textContent=won(sv.pay);$('sv_out').classList.toggle('neg',!sv.ok);$('sv_cap').textContent=sv.ok?'재직 '+sv.days.toLocaleString('ko-KR')+'일 · 1일 평균임금 '+won(sv.avg):'재직 1년 미만이라 법정 퇴직금 대상이 아닙니다(아래 금액은 참고)';
-    $('sv_rows').innerHTML=row('재직일수',sv.days.toLocaleString('ko-KR')+'일')+row('평균임금 산정 기간',sv.p3+'일')+row('1일 평균임금',won(sv.avg))+row('30일분 평균임금',won(sv.avg*30));}
-  copies.sv='재직일수: =퇴직일-입사일\n1일 평균임금: =(3개월임금+상여금*3/12+연차수당*3/12)/(퇴직일-EDATE(퇴직일,-3))\n퇴직금: =ROUNDDOWN(1일평균임금*30*재직일수/365,0)';
+  else{$('sv_out').textContent=won(sv.pay);$('sv_out').classList.toggle('neg',!sv.ok);$('sv_cap').textContent=sv.ok?'재직 '+sv.days.toLocaleString('ko-KR')+'일 · '+(sv.byOrd?'평균임금이 통상임금보다 적어 1일 통상임금 '+won(sv.use)+'으로 계산':'1일 평균임금 '+won(sv.avg)):'재직 1년 미만이라 법정 퇴직금 대상이 아닙니다(아래 금액은 참고)';
+    $('sv_rows').innerHTML=row('재직일수',sv.days.toLocaleString('ko-KR')+'일')+row('평균임금 산정 기간',sv.p3+'일')+row('1일 평균임금',won(sv.avg))+(sv.byOrd?row('적용한 1일 임금 (통상임금)',won(sv.use)):'')+row(sv.byOrd?'30일분 (통상임금 기준)':'30일분 평균임금',won(sv.use*30));}
+  copies.sv='재직일수: =퇴직일-입사일\n1일 평균임금: =(3개월임금+상여금*3/12+연차수당*3/12)/(퇴직일-EDATE(퇴직일,-3))\n적용 1일 임금: =MAX(1일평균임금,1일통상임금)\n퇴직금: =ROUNDDOWN(적용1일임금*30*재직일수/365,0)';
   const lv=Calc.leave($('lv_s').value,$('lv_e').value,N($('lv_d').value),N($('lv_u').value));
   if(lv===null){$('lv_out').textContent='계산 불가';$('lv_out').classList.add('neg');$('lv_cap').textContent='기준일을 입사일 이후로 넣어 주세요';$('lv_rows').innerHTML=''}
   else{$('lv_out').textContent=lv.days+'일';$('lv_out').classList.remove('neg');$('lv_cap').textContent=lv.kind==='month'?'입사 1년 미만 — 1개월 개근마다 1일씩(지금까지 '+lv.months+'개월)':'근속 '+lv.years+'년 기준(1년간 80% 이상 출근 시)';
