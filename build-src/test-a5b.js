@@ -6,7 +6,7 @@ const expect={wht:['3.3% 원천징수 탭','기타소득 8.8% 탭에서'],oth:['
 const forbid={wht:['4대보험 탭','수입 원가'],oth:['시급·월급','카드수수료 탭'],ins:['3.3% 원천징수','관세율'],margin:['퇴직금 탭','연차 탭'],imp:['대출 상환'],wage:['부가세 10%']};
 (async()=>{const b=await chromium.launch();for(const w of [390,1280]){const ctx=await b.newContext({viewport:{width:w,height:900}});await ctx.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
  await pg.goto('http://localhost:8827/app/index.html');await pg.waitForTimeout(200);
- const tabs=await pg.evaluate(()=>[...document.querySelectorAll('.calc')].map(s=>s.id));t(tabs.length===32,'탭 32');
+ const tabs=await pg.evaluate(()=>[...document.querySelectorAll('.calc')].map(s=>s.id));t(tabs.length===33,'탭 33');
  for(const tb of tabs){await pg.evaluate(x=>show(x),tb);const v=await pg.evaluate(()=>({cur:document.getElementById('a5cur').textContent,vis:document.getElementById('a5note').innerText,all:document.querySelector('.a5all').textContent.length,open:document.querySelector('.a5all').open}));
   t(!v.open&&v.all>1800,`${tb} 접기 전체 ${v.all}`);t(v.vis.length<1400,`${tb} 보이는 글 ${v.vis.length}자`);
   for(const s of expect[tb]||[])t(v.cur.includes(s),`${tb} '${s}' 없음`);for(const s of forbid[tb]||[])t(!v.cur.includes(s),`${tb} '${s}' 보임`)}

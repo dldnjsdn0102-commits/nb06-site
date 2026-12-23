@@ -1,0 +1,42 @@
+// test-n27 — 사용: node test-n27.js <사이트 폴더>  (patch-n27: 새 계산기 '연장·야간·휴일수당' /calc/overtime-pay/, app 탭 ovt)
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
+const root=path.resolve(process.argv[2]);let fail=0,ok=0;const t=(c,m)=>{c?ok++:(fail++,console.log('FAIL',m))};
+const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.json':'application/json'};
+const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);let f=path.join(root,p);if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(8847);
+const page=fs.readFileSync(path.join(root,'calc/overtime-pay/index.html'),'utf8');
+t(/<title>연장·야간·휴일수당 계산기/.test(page)&&page.includes('rel="canonical" href="https://delocalc.com/calc/overtime-pay/"')&&page.includes('t=ovt"'),'쪽 머리');
+t(page.includes('easylaw.go.kr')&&page.includes('확인일 2026-12-24')&&/참고용/.test(page)&&page.includes('제56조'),'출처·확인일·참고용');
+t(!/일용|daily-worker/.test(page),'틀 흔적 없음');
+t(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').includes('/calc/overtime-pay/'),'sitemap');
+const home=fs.readFileSync(path.join(root,'index.html'),'utf8');t(home.includes('href="/calc/overtime-pay/"')&&home.includes('계산기 33개'),'홈 카드·개수');
+t(fs.readFileSync(path.join(root,'sources/index.html'),'utf8').includes('연장·야간·휴일근로 가산'),'기준·출처 줄');
+t(fs.readFileSync(path.join(root,'calc/wage/index.html'),'utf8').includes('href="/calc/overtime-pay/"'),'시급 계산기에서 연결');
+const sv=fr=>fr.evaluate(()=>({out:document.getElementById('ov_out').textContent,cap:document.getElementById('ov_cap').textContent,rows:document.getElementById('ov_rows').innerText.replace(/\s+/g,' ')}));
+async function open(b,url,w,errs){const ctx=await b.newContext({viewport:{width:w,height:844}});await ctx.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const pg=await ctx.newPage();pg.on('pageerror',e=>errs.push(e.message));await pg.goto(url,{waitUntil:'load'});const fr=pg.frame({url:/\/app\/index\.html/})||pg.mainFrame();await fr.waitForFunction(()=>typeof s1link==='function');await pg.waitForTimeout(200);return {ctx,pg,fr}}
+const setv=async(fr,id,v)=>{await fr.fill('#'+id,v);await fr.dispatchEvent('#'+id,'input');await fr.waitForTimeout(80)};
+(async()=>{const b=await chromium.launch();const errs=[];
+ let {ctx,pg,fr}=await open(b,'http://localhost:8847/calc/overtime-pay/',390,errs);
+ const c=await fr.evaluate(()=>{const O=Calc.ovt;return {a:O(10320,5,0,0,0,'5','w'),s:O(10320,5,0,0,0,'4','w'),n:O(10320,0,40,0,0,'5','w'),en:O(10320,5,1,0,0,'5','w'),h:O(10320,0,0,8,2,'5','w'),hs:O(10320,0,0,8,2,'4','w'),m:O(10320,20,0,0,0,'5','m'),z:O(0,0,0,0,0,'5','w'),neg:O(-5,-3,-1,-2,-9,'5','w'),big:O(10320,13,0,0,0,'5','w'),bigS:O(10320,13,0,0,0,'4','w'),r7:O(10700,1,1,1,1,'5','w')}});
+ t(c.a.total===77400&&c.a.month===336321&&c.a.monthPrem===112107,'연장 5시간 '+JSON.stringify([c.a.total,c.a.month,c.a.monthPrem]));
+ t(c.s.total===51600&&c.s.month===224214&&c.s.prem===0,'5인 미만 가산 없음');
+ t(c.n.total===206400&&c.n.month===896857,'야간 40시간 50%');
+ t(c.en.total===82560,'연장+야간 겹침 82,560');
+ t(c.h.total===165120&&c.hs.total===103200,'휴일 8+2시간 165,120 / 5인 미만 103,200');
+ t(c.m.month===c.m.total&&c.m.total===309600&&!c.m.over12,'한 달 입력은 환산 안 함');
+ t(c.z.month===0&&c.neg.month===0&&c.neg.total===0,'0·음수');
+ t(c.big.over12&&!c.bigS.over12&&!c.a.over12,'주 12시간 경고(5인 이상만)');
+ t(c.r7.rate.ext===16050&&c.r7.rate.night===5350&&c.r7.rate.holx===21400,'2027 시급표');
+ let s=await sv(fr);t(s.out==='336,321원'&&/가산수당.*112,107원/.test(s.cap)&&/연장 1시간 \(1.5배\) 15,480원/.test(s.rows)&&/한 주 합계 77,400원/.test(s.rows),'기본 화면 '+JSON.stringify(s));
+ await fr.click('#ov_s [data-v="4"]');await pg.waitForTimeout(80);s=await sv(fr);t(s.out==='224,214원'&&/5인 미만/.test(s.cap)&&/연장 1시간 \(1배\) 10,320원/.test(s.rows),'5인 미만 화면 '+JSON.stringify(s));
+ await fr.click('#ov_s [data-v="5"]');await setv(fr,'ov_d','8');await setv(fr,'ov_x','6');await pg.waitForTimeout(80);s=await sv(fr);t(/주 12시간 연장 한도/.test(s.cap),'한도 안내 '+s.cap);
+ await fr.click('#ov_p [data-v="m"]');await pg.waitForTimeout(80);s=await sv(fr);t(!/한 달 환산/.test(s.rows)&&/한 달 합계/.test(s.rows)&&!/주 12시간/.test(s.cap),'한 달 입력 화면 '+JSON.stringify(s));
+ await setv(fr,'ov_h','1만2천');s=await sv(fr);t(/시급 12,000원/.test(s.rows),"'1만2천' 입력 "+s.rows);
+ const link=await fr.evaluate(()=>s1link());const o2=await open(b,link.replace('https://delocalc.com','http://localhost:8847'),390,errs);const s2=await sv(o2.fr);t(s2.out===s.out&&s2.rows===s.rows&&s2.cap===s.cap,'공유 복원 '+JSON.stringify(s2));await o2.ctx.close();
+ const app=fs.readFileSync(path.join(root,'app/index.html'),'utf8');t(app.includes("copies.ov='연장수당: =시급*연장시간*'")&&app.includes("var oh=$('ov_h');if(oh&&oh.value==='10,320')oh.value='10,700'"),'엑셀 수식·2027 기본값 전환');
+ await ctx.close();
+ for(const w of [390,1280]){const o=await open(b,'http://localhost:8847/calc/overtime-pay/',w,errs);const ov=await o.pg.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);t(ov<=0,`넘침 ${w} ${ov}`);
+  const ov2=await o.fr.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);t(ov2<=0,`계산기 넘침 ${w} ${ov2}`);
+  fs.mkdirSync('/tmp/claude-0/n27',{recursive:true});await o.pg.screenshot({path:`/tmp/claude-0/n27/n27-${w}.png`,fullPage:false}).catch(()=>{});await o.fr.evaluate(()=>document.getElementById('ov_rows').scrollIntoView({block:'center'}));await o.pg.waitForTimeout(100);await o.pg.screenshot({path:`/tmp/claude-0/n27/n27-${w}-rows.png`}).catch(()=>{});
+  await o.pg.evaluate(()=>document.querySelector('.x1 table').scrollIntoView({block:'center'}));await o.pg.waitForTimeout(100);await o.pg.screenshot({path:`/tmp/claude-0/n27/n27-${w}-table.png`}).catch(()=>{});await o.ctx.close()}
+ t(errs.length===0,'pageerror '+errs.join(';'));
+ await b.close();srv.close();console.log(`test-n27 ${ok}/${fail}`);process.exit(fail?1:0)})();

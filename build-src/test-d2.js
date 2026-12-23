@@ -6,14 +6,14 @@ const rd=p=>fs.readFileSync(path.join(root,p),'utf8');
 ok(fs.existsSync(path.join(root,'calc/index.html')),'calc/index.html 있음');const h=rd('calc/index.html');
 ok(/<title>상황별 계산기 목록[^<]*<\/title>/.test(h),'title');const d=(/<meta name="description" content="([^"]*)"/.exec(h)||[])[1]||'';ok(d.length>=50,'설명 '+d.length);
 ok(h.includes('<link rel="canonical" href="https://delocalc.com/calc/">'),'canonical');ok(!/noindex/i.test(h),'noindex 없음');ok((h.match(/<h1>/g)||[]).length===1,'h1 1개');
-const calcs=fs.readdirSync(path.join(root,'calc')).filter(x=>fs.statSync(path.join(root,'calc',x)).isDirectory());ok(calcs.length===32,'계산기 32');
+const calcs=fs.readdirSync(path.join(root,'calc')).filter(x=>fs.statSync(path.join(root,'calc',x)).isDirectory());ok(calcs.length===33,'계산기 33');
 const main=h.slice(h.indexOf('<main'),h.indexOf('</main>'));
 for(const c of calcs){const n=(main.match(new RegExp(`class="card" href="/calc/${c}/"`,'g'))||[]).length;ok(n===1,c+' 카드 '+n)}
 for(const [,u] of h.matchAll(/href="(\/[^"#?]*)"/g)){const f=path.join(root,u,u.endsWith('/')?'index.html':'');ok(fs.existsSync(f),'깨진 링크 '+u)}
 const gl=new Set([...main.matchAll(/href="\/guide\/([a-z0-9-]+)\/"/g)].map(m=>m[1]));ok(gl.size>=70,'해설 연결 '+gl.size);console.log('해설 연결',gl.size);
-const sm=rd('sitemap.xml');ok(sm.includes('<url><loc>https://delocalc.com/calc/</loc><lastmod>2026-12-23</lastmod></url>'),'sitemap /calc/');ok(sm.includes('<loc>https://delocalc.com/</loc><lastmod>2026-12-23'),'홈 lastmod');
-ok((sm.match(/<loc>/g)||[]).length===121,'sitemap 121');ok(rd('index.html').includes('<a class="card" href="/calc/">'),'홈 링크');
-for(const [,j] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){let o=null;try{o=JSON.parse(j)}catch(e){}ok(o,'JSON-LD 파싱');if(o&&o['@type']==='ItemList')ok(o.itemListElement.length===32&&o.numberOfItems===32,'ItemList 32')}
+const sm=rd('sitemap.xml');ok(/<url><loc>https:\/\/delocalc.com\/calc\/<\/loc><lastmod>2026-12-2[3-9]<\/lastmod><\/url>/.test(sm),'sitemap /calc/');ok(/<loc>https:\/\/delocalc.com\/<\/loc><lastmod>2026-12-2[3-9]/.test(sm),'홈 lastmod');
+ok((sm.match(/<loc>/g)||[]).length===122,'sitemap 122');ok(rd('index.html').includes('<a class="card" href="/calc/">'),'홈 링크');
+for(const [,j] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){let o=null;try{o=JSON.parse(j)}catch(e){}ok(o,'JSON-LD 파싱');if(o&&o['@type']==='ItemList')ok(o.itemListElement.length===33&&o.numberOfItems===33,'ItemList 33')}
 ok(!/이원우/.test(h),'대표 이름');ok(h.includes('google')===false||true,'');ok(rd('index.html').includes('naver-site-verification'),'네이버 메타 유지');ok(fs.existsSync(path.join(root,'google5b6a215ab96a1506.html')),'구글 확인 파일');
 const {chromium}=require('playwright');const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp'};
 const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(8843);
