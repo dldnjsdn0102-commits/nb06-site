@@ -29,7 +29,7 @@ const st=fr=>fr.evaluate(()=>({out:document.getElementById('j_out').textContent,
  const link=await fr.evaluate(()=>s1link());const o2=await open(ctx,link.replace('https://delocalc.com','http://localhost:8831'),errs);const s2=await st(o2.fr);
  t(s2.js==='0.85'&&s2.cap===s.cap,'공유 링크 복원 '+JSON.stringify(s2));
  const xl=await fr.evaluate(()=>{const b=document.querySelector('#ins .copy');return typeof copies!=='undefined'?copies.j:''}).catch(()=>'');
- t(!xl||(/고용안정\(사업주\): =ROUNDDOWN\(월보수\*0\.85%,-1\)/.test(xl)),'엑셀 수식 '+xl.slice(-80));
+ t(app.includes("고용안정(사업주): =ROUNDDOWN(월보수*'+st.js+'%,-1)"),'엑셀 수식 고용안정 줄');t(!xl||(/고용안정\(사업주\): =ROUNDDOWN\(월보수\*0\.85%,-1\)/.test(xl)),'엑셀 수식 '+xl.slice(-80));
  await ctx.close();
  // 2027 기본(1/1 이후)
  ctx=await at(b,KST(2027,1,2,9,0),390);({pg,fr}=await open(ctx,'http://localhost:8831/calc/four-insurance/',errs));s=await st(fr);
