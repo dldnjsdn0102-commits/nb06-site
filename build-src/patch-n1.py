@@ -151,3 +151,10 @@ gp = P('guide', 'which-calculator', 'index.html'); g = rd(gp)
 g = once(g, f'href="/calc/{SLUG}/"', '<a href="/calc/other-income/">기타소득 8.8%</a></td>', f'<a href="/calc/other-income/">기타소득 8.8%</a>, <a href="/calc/{SLUG}/">일용직 세금</a></td>', 'which link')
 wr(gp, g)
 print('patch-n1 ok')
+
+# ---------------- 7) 3.3% 해설의 '일용직' 문장에서 연결(관점 ⑥) ----------------
+gp2 = P('guide', 'withholding-3-3-calculation', 'index.html'); g2 = rd(gp2)
+g2 = once(g2, f'href="/calc/{SLUG}/"', '(<a href="/calc/other-income/">강연료 등 8.8%</a>)·일용직은 방식이 다릅니다.',
+          f'(<a href="/calc/other-income/">강연료 등 8.8%</a>)·<a href="/calc/{SLUG}/">일용직</a>은 방식이 다릅니다.', '3.3 guide link')
+wr(gp2, g2)
+print('patch-n1 7) ok')
