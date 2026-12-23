@@ -479,7 +479,7 @@ body{word-break:keep-all;overflow-wrap:break-word}/*n2*/.m4x{margin-top:14px;dis
 
 <section class="calc" id="ovt"><!-- n27 -->
 <div class="inp">
-<label for="ov_h">시급 (통상시급)<span class="hint">기본 시급. 월급제면 월 통상임금 ÷ 209시간(주 40시간 기준)</span></label><input id="ov_h" inputmode="numeric" value="10,320">
+<label>무엇으로 넣을까요</label><div class="seg" id="ov_u"><button aria-pressed="true" data-v="h">시급</button><button aria-pressed="false" data-v="m">월급(통상임금)</button></div><!--n32--><label for="ov_h" id="ov_hl">시급 (통상시급)<span class="hint" id="ov_hh">기본 시급. 월급제면 위에서 '월급'을 고르세요</span></label><input id="ov_h" inputmode="numeric" value="10,320">
 <label>사업장 규모<span class="hint">상시 근로자 수(사장 본인 제외)</span></label>
 <div class="seg" id="ov_s"><button aria-pressed="true" data-v="5">5인 이상</button><button aria-pressed="false" data-v="4">5인 미만</button></div>
 <label>시간을 어떻게 넣나요</label>
@@ -869,12 +869,12 @@ const cnt=n=>(n+0).toLocaleString('ko-KR')+'개';
 const ppl=n=>(n+0).toLocaleString('ko-KR')+'명';
 const kg=n=>(Math.round(n*10)/10+0).toLocaleString('ko-KR')+'kg';
 const row=(k,v)=>'<div><span>'+k+'</span><b>'+v+'</b></div>';
-const st={tax:'gen',vmode:'total',fvx:'ex',fsh:'both',trs:'y',ik:'g',wy:'2026',jy:'2026',js:'0.25',w3m:'gross',w3r:'3',otm:'gross',otk:'60',dwm:'gross',dwp:'once',dwe:'1',ovs:'5',ovp:'w',lnt:'eq',lvb:'hire'};
+const st={tax:'gen',vmode:'total',fvx:'ex',fsh:'both',trs:'y',ik:'g',wy:'2026',jy:'2026',js:'0.25',w3m:'gross',w3r:'3',otm:'gross',otk:'60',dwm:'gross',dwp:'once',dwe:'1',ovs:'5',ovp:'w',ovu:'h',lnt:'eq',lvb:'hire'};
 const copies={};window.n13copies=copies;
 /* n17 */function vList(t){const items=[];let bad=0;String(t||'').split(/\r?\n/).forEach(l=>{if(!l.trim())return;const c=l.split('\t').map(x=>x.trim()).filter(Boolean);const cell=c.length?c[c.length-1]:'';if(!/[0-9０-９]/.test(cell)){bad++;return}const n=Calc.num(cell);if(!isFinite(n)){bad++;return}items.push(Math.round(n))});return{items:items,bad:bad}}
 const SEGS={};/* s1-share */function seg(id,key){SEGS[key]=id;$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);st[key]=b.dataset.v;run()})}
 function setSeg(id,key,v){for(const x of $(id).children)x.setAttribute('aria-pressed',x.dataset.v===v);st[key]=v}
-seg('m_tax','tax');seg('v_mode','vmode');seg('f_vx','fvx');seg('f_sh','fsh');seg('t_rs','trs');seg('i_k','ik');seg('w_y','wy');seg('j_y','jy');seg('j_s','js');seg('w3_m','w3m');seg('w3_r','w3r');seg('ot_m','otm');seg('ot_k','otk');seg('dw_m','dwm');seg('dw_p','dwp');seg('dw_e','dwe');seg('ov_s','ovs');seg('ov_p','ovp');seg('ln_t','lnt');seg('lv_b','lvb');/*w22*/if(Date.now()>=Date.UTC(2026,11,31,15)){setSeg('w3_r','w3r','2');}/*y27*/if(Date.now()>=Date.UTC(2026,11,31,15)){setSeg('w_y','wy','2027');setSeg('j_y','jy','2027');var wh=$('w_h');if(wh&&wh.value==='10,320')wh.value='10,700';var oh=$('ov_h');if(oh&&oh.value==='10,320')oh.value='10,700';}
+seg('m_tax','tax');seg('v_mode','vmode');seg('f_vx','fvx');seg('f_sh','fsh');seg('t_rs','trs');seg('i_k','ik');seg('w_y','wy');seg('j_y','jy');seg('j_s','js');seg('w3_m','w3m');seg('w3_r','w3r');seg('ot_m','otm');seg('ot_k','otk');seg('dw_m','dwm');seg('dw_p','dwp');seg('dw_e','dwe');seg('ov_s','ovs');seg('ov_p','ovp');seg('ov_u','ovu');seg('ln_t','lnt');seg('lv_b','lvb');/*w22*/if(Date.now()>=Date.UTC(2026,11,31,15)){setSeg('w3_r','w3r','2');}/*y27*/if(Date.now()>=Date.UTC(2026,11,31,15)){setSeg('w_y','wy','2027');setSeg('j_y','jy','2027');var wh=$('w_h');if(wh&&wh.value==='10,320')wh.value='10,700';var oh=$('ov_h');if(oh&&oh.value==='10,320')oh.value='10,700';}
 const CHK='공개된 공식 요율표를 아직 확인하지 못해 자동으로 채우지 않습니다.';
 const MKN={
   own:'판매자센터의 <b>내 요율</b>을 직접 넣으세요.',
@@ -1063,12 +1063,13 @@ function run(){
   const er=ot.gross>0?Math.round(ot.tax/ot.gross*1000)/10:0;
   $('ot_rows').innerHTML=row('세전 지급액',won(ot.gross))+row('필요경비',won(ot.exp))+row('기타소득금액',won(ot.inc))+row('소득세 (20%)',won(ot.it))+row('지방소득세 (소득세의 10%)',won(ot.lt))+row('실제 지급액',won(ot.net))+row('지급액 대비 세금',er.toLocaleString('ko-KR')+'%');
   copies.ot=(st.otk==='60'?'필요경비: =ROUNDDOWN(지급액*60%,0)\n':st.otk==='real'?'필요경비: =MIN(실제경비,지급액)\n':'필요경비: 0\n')+'기타소득금액: =지급액-필요경비\n소득세: =IF(기타소득금액<=50000,0,ROUNDDOWN(기타소득금액*20%,0))\n지방소득세: =ROUNDDOWN(소득세*10%,0)\n실지급액: =지급액-소득세-지방소득세';}
-  /*n27*/{const ov=Calc.ovt(N($('ov_h').value),N($('ov_e').value),N($('ov_n').value),N($('ov_d').value),N($('ov_x').value),st.ovs,st.ovp);
+  /*n27*/{/*n32*/const ovm=st.ovu==='m',ovw=N($('ov_h').value);try{$('ov_hl').firstChild.nodeValue=ovm?'월 통상임금':'시급 (통상시급)';$('ov_hh').textContent=ovm?'기본급 + 매달 정해서 주는 고정 수당(연장·야간수당처럼 일한 만큼 달라지는 돈은 빼고). 209시간(주 40시간·주휴 포함)으로 나눕니다 — 어떤 수당이 들어가는지는 회사마다 달라 참고용':'기본 시급. 월급제면 위에서 \'월급\'을 고르세요'}catch(e){}
+  const ov=Calc.ovt(ovm?ovw/209:ovw,N($('ov_e').value),N($('ov_n').value),N($('ov_d').value),N($('ov_x').value),st.ovs,st.ovp);
   $('ov_ttl').textContent=ov.small?'한 달 수당 (세전 · 가산 없음)':'한 달 가산 포함 수당 (세전)';/*n30*/
   $('ov_out').textContent=won(ov.month);
   $('ov_cap').textContent=(ov.small?'5인 미만 사업장 — 가산(50%·100%) 없이 일한 시간만큼 시급으로 계산했습니다':'이 중 가산수당(50%·100% 더 주는 몫) '+won(ov.monthPrem))+(ov.over12?' · 연장+휴일 '+(ov.ext+ov.hol+ov.holx)+'시간 — 주 12시간 연장 한도를 넘는지 확인하세요':'');
-  $('ov_rows').innerHTML=row('시급',won(ov.h))+row('연장 1시간 ('+(ov.small?'1배':'1.5배')+')',won(ov.rate.ext))+row('연장수당 ('+ov.ext+'시간)',won(ov.ep))+row('야간 가산 ('+ov.night+'시간 × '+(ov.small?'0%':'50%')+')',won(ov.np))+row('휴일수당 8시간까지 ('+ov.hol+'시간)',won(ov.dp))+row('휴일 8시간 초과 ('+ov.holx+'시간 × '+(ov.small?'1배':'2배')+')',won(ov.xp))+row(ov.per==='m'?'한 달 합계':'한 주 합계',won(ov.total))+(ov.per==='m'?'':row('한 달 환산 (×4.345주)',won(ov.month)));
-  copies.ov='연장수당: =시급*연장시간*'+(ov.small?'1':'1.5')+'\n야간 가산: =시급*야간시간*'+(ov.small?'0':'0.5')+'\n휴일수당(8시간까지): =시급*휴일시간*'+(ov.small?'1':'1.5')+'\n휴일 8시간 초과: =시급*초과시간*'+(ov.small?'1':'2')+'\n'+(ov.per==='m'?'한 달 합계: =연장수당+야간가산+휴일수당+휴일초과':'한 주 합계: =연장수당+야간가산+휴일수당+휴일초과\n한 달 환산: =ROUNDDOWN(한주합계*365/7/12,0)');}
+  $('ov_rows').innerHTML=(ovm?row('월 통상임금',won(ovw))+row('통상시급 (÷209시간)',won(ov.h)):row('시급',won(ov.h)))+row('연장 1시간 ('+(ov.small?'1배':'1.5배')+')',won(ov.rate.ext))+row('연장수당 ('+ov.ext+'시간)',won(ov.ep))+row('야간 가산 ('+ov.night+'시간 × '+(ov.small?'0%':'50%')+')',won(ov.np))+row('휴일수당 8시간까지 ('+ov.hol+'시간)',won(ov.dp))+row('휴일 8시간 초과 ('+ov.holx+'시간 × '+(ov.small?'1배':'2배')+')',won(ov.xp))+row(ov.per==='m'?'한 달 합계':'한 주 합계',won(ov.total))+(ov.per==='m'?'':row('한 달 환산 (×4.345주)',won(ov.month)));
+  copies.ov=(ovm?'시급: =월통상임금/209\n':'')+'연장수당: =시급*연장시간*'+(ov.small?'1':'1.5')+'\n야간 가산: =시급*야간시간*'+(ov.small?'0':'0.5')+'\n휴일수당(8시간까지): =시급*휴일시간*'+(ov.small?'1':'1.5')+'\n휴일 8시간 초과: =시급*초과시간*'+(ov.small?'1':'2')+'\n'+(ov.per==='m'?'한 달 합계: =연장수당+야간가산+휴일수당+휴일초과':'한 주 합계: =연장수당+야간가산+휴일수당+휴일초과\n한 달 환산: =ROUNDDOWN(한주합계*365/7/12,0)');}
   /*n1*/{const dw=Calc.dwt(N($('dw_a').value),N($('dw_d').value),st.dwm,N($('dw_n').value),st.dwe,st.dwp);
   $('dw_out').textContent=won(dw.net);
   $('dw_cap').textContent=dw.small?'떼는 소득세가 1,000원 미만('+won(dw.raw)+')이라 세금을 떼지 않습니다(소액부징수)'+(st.dwp==='daily'&&dw.days>1?' — 모아서 한 번에 주면 달라질 수 있어요':''):st.dwm==='net'?'일당 '+won(dw.day)+'으로 정하면 하루 '+won(Math.floor(dw.net/dw.days))+'씩 손에 쥡니다':dw.days>1?dw.days+'일 치 '+won(dw.gross)+'에서 '+won(dw.ded)+'을 뗍니다':'일당 '+won(dw.gross)+'에서 '+won(dw.ded)+'을 뗍니다';

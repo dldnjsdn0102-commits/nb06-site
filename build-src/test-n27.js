@@ -32,7 +32,7 @@ const setv=async(fr,id,v)=>{await fr.fill('#'+id,v);await fr.dispatchEvent('#'+i
  await fr.click('#ov_p [data-v="m"]');await pg.waitForTimeout(80);s=await sv(fr);t(!/한 달 환산/.test(s.rows)&&/한 달 합계/.test(s.rows)&&!/주 12시간/.test(s.cap),'한 달 입력 화면 '+JSON.stringify(s));
  await setv(fr,'ov_h','1만2천');s=await sv(fr);t(/시급 12,000원/.test(s.rows),"'1만2천' 입력 "+s.rows);
  const link=await fr.evaluate(()=>s1link());const o2=await open(b,link.replace('https://delocalc.com','http://localhost:8847'),390,errs);const s2=await sv(o2.fr);t(s2.out===s.out&&s2.rows===s.rows&&s2.cap===s.cap,'공유 복원 '+JSON.stringify(s2));await o2.ctx.close();
- const app=fs.readFileSync(path.join(root,'app/index.html'),'utf8');t(app.includes("copies.ov='연장수당: =시급*연장시간*'")&&app.includes("var oh=$('ov_h');if(oh&&oh.value==='10,320')oh.value='10,700'"),'엑셀 수식·2027 기본값 전환');
+ const app=fs.readFileSync(path.join(root,'app/index.html'),'utf8');t(/copies\.ov=(\(ovm\?'시급: =월통상임금\/209\\n':''\)\+)?'연장수당: =시급\*연장시간\*'/.test(app)&&app.includes("var oh=$('ov_h');if(oh&&oh.value==='10,320')oh.value='10,700'"),'엑셀 수식·2027 기본값 전환');
  await ctx.close();
  for(const w of [390,1280]){const o=await open(b,'http://localhost:8847/calc/overtime-pay/',w,errs);const ov=await o.pg.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);t(ov<=0,`넘침 ${w} ${ov}`);
   const ov2=await o.fr.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);t(ov2<=0,`계산기 넘침 ${w} ${ov2}`);
