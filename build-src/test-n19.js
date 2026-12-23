@@ -28,5 +28,16 @@ const BAD=['','0','-5000','99999999999999','abc','0.5','1,234,567.89','  ','1e5'
    el.value=old;el.dispatchEvent(new Event('input',{bubbles:true}));const back=!!(w&&!w.hidden&&w.offsetParent!==null);return {vis,txt,fs,ov,back}},[id,v]);
   ok(r.vis===want,`안내 ${t} ${id}='${v}' 보임=${r.vis} (${r.txt})`);ok(r.fs>=15,`안내 글자 ${r.fs}`);ok(!r.ov,`안내 넘침 ${id}`);ok(!r.back,`안내 되돌림 ${id}`);
  }
+
+ // n20: 결과 표 값 칸이 상자 밖으로 나가지 않음(긴 안내 '불가(…)' 포함), 숫자는 한 줄
+ for(const W of [390,1280]){await pg.setViewportSize({width:W,height:900});
+  for(const [t,id,v] of [['margin','m_f','150'],['margin','m_f','10.8'],['supply','s_m','99'],['ret','t_r','50']]){
+   await pg.goto(B+'/app/index.html?t='+t);await pg.waitForTimeout(150);
+   const r=await pg.evaluate(([t,id,v])=>{const el=document.getElementById(id);el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));const bad=[],num=[];
+    for(const d of document.getElementById(t).querySelectorAll('.rows div')){const b=d.querySelector('b');if(!b||d.offsetParent===null)continue;const db=d.getBoundingClientRect(),bb=b.getBoundingClientRect();if(bb.right>db.right+1)bad.push(b.textContent);
+     if(/^[-0-9,.]+(원|%|개|일|건|명)$/.test(b.textContent.trim())&&b.getClientRects().length&&bb.height>parseFloat(getComputedStyle(b).lineHeight||'30')*1.6)num.push(b.textContent)}
+    return {bad,num}},[t,id,v]);
+   ok(r.bad.length===0,`n20 ${W} ${t} ${id}=${v} 값 칸 넘침 ${r.bad.join(' | ')}`);ok(r.num.length===0,`n20 ${W} ${t} 숫자 줄바꿈 ${r.num.join(' | ')}`);
+  }}
  ok(errs.length===0,'pageerror '+errs.slice(0,3).join(' ; '));
  console.log('test-n19',pass+'/'+fail);await br.close();process.exit(fail?1:0)})();

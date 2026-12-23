@@ -70,7 +70,7 @@ select{text-align:left;font-size:18px}
 .cap{color:var(--mut);font-size:16px}
 .rows{margin:20px 0 0;border-top:1px solid var(--line)}
 .rows div{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:17px}
-.rows b{font:700 19px "Inter Tight",sans-serif;white-space:nowrap}
+.rows b{font:700 19px "Inter Tight",sans-serif;white-space:normal;word-break:keep-all;text-align:right}
 .bar{position:relative;display:flex;height:20px;border-radius:10px;overflow:hidden;margin:18px 0 8px;background:var(--line);box-shadow:0 2px 4px rgba(0,0,0,.5) inset}
 .bar::after{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none}
 .bar i{display:block;height:100%;transition:width .3s var(--ease)}
@@ -656,7 +656,7 @@ body{word-break:keep-all;overflow-wrap:break-word}/*n2*/.m4x{margin-top:14px;dis
 <div class="big" id="k2_out">0원</div>
 <div class="cap" id="k2_cap"></div>
 <div class="rows" id="k2_rows"></div>
-<div class="src">기본세율 6~45%(8구간): 1,400만 원 이하 6% / 5,000만 15%(누진공제 126만) / 8,800만 24%(576만) / 1.5억 35%(1,544만) / 3억 38%(1,994만) / 5억 40%(2,594만) / 10억 42%(3,594만) / 10억 초과 45%(6,594만) · 출처 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2246&amp;cntntsId=7675" target="_blank" rel="noopener">국세청 중간예납 안내(2026년 기본세율표)</a>, <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7667&amp;mi=2227" target="_blank" rel="noopener">국세청 종합소득세 세율</a> · 확인일 2026-12-10</div>
+<div class="src">기본세율 6~45%(8구간): 1,400만 원 이하 6% / 5,000만 15%(누진공제 126만) / 8,800만 24%(576만) / 1.5억 35%(1,544만) / 3억 38%(1,994만) / 5억 40%(2,594만) / 10억 42%(3,594만) / 10억 초과 45%(6,594만) · 출처 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2246&amp;cntntsId=7675" target="_blank" rel="noopener">국세청 중간예납 안내(2026년 기본세율표)</a>, <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7667&amp;mi=2227" target="_blank" rel="noopener">국세청 종합소득세 세율</a> · 확인일 2026-12-23</div>
 <button class="copy" data-copy="k2">엑셀 수식 복사</button>
 </div>
 </section>
