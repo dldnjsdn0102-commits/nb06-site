@@ -403,6 +403,7 @@ body{word-break:keep-all;overflow-wrap:break-word}/*n2*/</style>
 <section class="calc" id="simple">
 <div class="inp">
 <label for="i_y">직전 연도 연 매출<span class="hint">1년 동안 받은 돈 합계(부가세 포함)</span></label><input id="i_y" inputmode="numeric" value="90,000,000">
+<label for="i_m">작년에 장사한 개월 수<span class="hint">작년 중간에 시작했다면 시작한 달부터 12월까지(시작한 달도 한 달로 셉니다)</span></label><select id="i_m"><option value="12">12개월 (1년 내내)</option><option value="11">11개월</option><option value="10">10개월</option><option value="9">9개월</option><option value="8">8개월</option><option value="7">7개월</option><option value="6">6개월</option><option value="5">5개월</option><option value="4">4개월</option><option value="3">3개월</option><option value="2">2개월</option><option value="1">1개월</option></select>
 <label>업종<span class="hint">부동산임대업·과세유흥장소는 기준이 다릅니다</span></label>
 <div class="seg" id="i_k"><button aria-pressed="true" data-v="g">일반 업종</button><button aria-pressed="false" data-v="r">부동산임대·과세유흥</button></div>
 </div>
@@ -411,7 +412,7 @@ body{word-break:keep-all;overflow-wrap:break-word}/*n2*/</style>
 <div class="big txt" id="i_out">-</div>
 <div class="cap" id="i_cap"></div>
 <div class="rows" id="i_rows"></div>
-<div class="src">기준: 연 매출 1억 400만 원 미만(부동산임대업·과세유흥장소 4,800만 원 미만), 2024-07-01 시행 · 출처 <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148930428" target="_blank" rel="noopener">정책브리핑(국세청 발표 2024-06-18)</a> · 확인일 2026-12-09</div>
+<div class="src">기준: 연 매출 1억 400만 원 미만(부동산임대업·과세유흥장소 4,800만 원 미만), 2024-07-01 시행 · 작년에 새로 시작했다면 그 기간 매출을 12개월로 환산해 판단(1개월 미만은 1개월, 부가가치세법 제61조제2항) · 출처 <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148930428" target="_blank" rel="noopener">정책브리핑(국세청 발표 2024-06-18)</a> · 확인일 2026-12-09</div>
 <button class="copy" data-copy="i">엑셀 수식 복사</button>
 </div>
 </section>
@@ -922,11 +923,11 @@ function run(){
   $('e_cap').textContent='세트 원가 '+won(er.cost)+' · 마진율 '+pct(er.rate);
   $('e_rows').innerHTML=row('수수료',won(er.fee))+row('납부할 부가세(추정)',won(er.vat));
   copies.e='세트 원가: =A원가*A개수+B원가*B개수+C원가*C개수+포장비\n세트 이익: =ROUND((판매가-세트원가-배송비-ROUND(판매가*수수료율,0))*10/11,0)';
-  const ir=Calc.simple(N($('i_y').value),st.ik==='r');
+  const im=Math.min(12,Math.max(1,parseInt(($('i_m')||{}).value,10)||12)),iy=N($('i_y').value),iya=im<12?Math.round(iy/im*12):iy;/*n9*/const ir=Calc.simple(iya,st.ik==='r');
   $('i_out').textContent=ir.ok?'간이과세 기준 안':'일반과세 대상';$('i_out').classList.toggle('neg',!ir.ok);
   $('i_cap').textContent=ir.ok?'기준까지 '+won(ir.gap)+' 남음':'기준보다 '+won(-ir.gap)+' 많음';
-  $('i_rows').innerHTML=row('기준 금액(미만)',won(ir.limit))+row('월평균 매출',won(N($('i_y').value)/12));
-  copies.i='간이과세 기준 안인가: =IF(연매출<'+ir.limit+',"기준 안","일반과세")';
+  $('i_rows').innerHTML=(im<12?row('12개월 환산 매출',won(iya)):'')+row('기준 금액(미만)',won(ir.limit))+row('월평균 매출',won(iy/im));
+  copies.i='간이과세 기준 안인가: =IF(연매출/장사한개월수*12<'+ir.limit+',"기준 안","일반과세")';
   const cr=Calc.card(N($('c_s').value),+$('c_t').value,N($('c_k').value));
   $('c_out').textContent=won(cr.fee);
   $('c_cap').textContent='실제 수수료율 '+pct2(cr.eff)+' · 1년이면 '+won(cr.year);
