@@ -195,6 +195,7 @@ body.embed .desc{display:none}
 <button role="tab" aria-selected="false" data-t="itax">종합소득세</button>
 <button role="tab" aria-selected="false" data-t="wht">3.3% 원천징수</button>
 <button role="tab" aria-selected="false" data-t="oth">기타소득 8.8%</button>
+<button role="tab" aria-selected="false" data-t="dwt">일용직 세금</button>
 <button role="tab" aria-selected="false" data-t="sev">퇴직금</button>
 <button role="tab" aria-selected="false" data-t="leave">연차</button>
 <button role="tab" aria-selected="false" data-t="loan">대출 상환</button>
@@ -687,6 +688,28 @@ body.embed .desc{display:none}
 </div>
 </section>
 
+<section class="calc" id="dwt"><!-- n1 -->
+<div class="inp">
+<label>무엇을 알고 있나요<span class="hint">같은 곳에서 3개월 미만(건설 현장은 1년 미만) 일하고 일당으로 받는 일용직 기준</span></label>
+<div class="seg" id="dw_m"><button aria-pressed="true" data-v="gross">일당(세전)</button><button aria-pressed="false" data-v="net">손에 쥘 일당</button></div>
+<label for="dw_a">하루 금액</label><input id="dw_a" inputmode="numeric" value="200,000">
+<label for="dw_d">일한 날수<span class="hint">이번에 한꺼번에 주는 날수. 하루씩 주면 1</span></label><input id="dw_d" inputmode="numeric" value="5">
+<label>주는 방법<span class="hint">떼는 세금이 1,000원 미만이면 안 떼는데, 며칠 치를 한 번에 주면 합계로 봅니다</span></label>
+<div class="seg" id="dw_p"><button aria-pressed="true" data-v="once">모아서 한 번에</button><button aria-pressed="false" data-v="daily">그날그날</button></div>
+<label>고용보험<span class="hint">일용직도 고용보험 근로자 몫 0.9%를 뗍니다</span></label>
+<div class="seg" id="dw_e"><button aria-pressed="true" data-v="1">0.9% 뗌</button><button aria-pressed="false" data-v="0">빼고 보기</button></div>
+<label for="dw_n">하루 비과세 수당<span class="hint">식대 등 비과세로 주는 돈이 있으면(없으면 0)</span></label><input id="dw_n" inputmode="numeric" value="0">
+</div>
+<div class="out" aria-live="polite">
+<div class="cap">손에 쥐는 금액 (실수령)</div>
+<div class="big" id="dw_out">0원</div>
+<div class="cap" id="dw_cap"></div>
+<div class="rows" id="dw_rows"></div>
+<div class="src">일용근로소득 원천징수: 소득세 = (일당 − 비과세 − 15만 원) × 6% × (1 − 근로소득세액공제 55%), 지방소득세 = 소득세의 10% · 원천징수로 과세 끝(연말정산 없음) · 떼는 소득세가 1,000원 미만이면 안 뗌(소액부징수, 지급하는 금액 기준 — 며칠 치를 한 번에 주면 합계로 판단) · 세액 10원 미만 버림 · 고용보험 근로자 실업급여 0.9% · 출처 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2232&amp;cntntsId=7863" target="_blank" rel="noopener">국세청 일용근로소득 원천징수 안내</a> · 확인일 2026-12-23</div>
+<button class="copy" data-copy="dw">엑셀 수식 복사</button>
+</div>
+</section>
+
 <section class="calc" id="sev">
 <div class="inp">
 <label for="sv_s">입사일</label><input id="sv_s" type="date" value="2023-01-02">
@@ -739,7 +762,7 @@ body.embed .desc{display:none}
 </div>
 </section>
 
-<div class="note" id="a5note"><b>참고용 계산입니다.</b> 실제 정산·세액은 플랫폼 정산 내역과 신고 결과가 우선합니다.<span id="a5cur"></span><details class="a5all"><summary>모든 계산기의 계산 가정 보기</summary><p><span data-t="margin fee supply vat disc bep tp raise cmp vdue set roas adc goal ret">부가세 10%는 부가가치세법 기준(기준일 2026-12-09).</span> <span data-t="margin supply vat bep tp raise cmp vdue set">일반과세자 계산은 매입·배송·수수료 모두 세금계산서 등으로 매입세액 공제를 받는다고 가정합니다.</span> <span data-t="margin fee cmp tp ret">플랫폼 수수료율은 공식 원문으로 확인한 마켓(현재 토스쇼핑 판매 수수료 8%, 2026-12-10 확인)만 자동으로 채우고, 나머지 마켓은 공개 공식 요율표를 확인하기 전이라 직접 입력 방식입니다.</span> <span data-t="fee">수수료 탭의 기본값은 예시일 뿐 실제 요율이 아닙니다.</span> <span data-t="mk">원가율 탭은 수수료·배송비·부가세를 빼지 않은 단순 비율입니다.</span> <span data-t="ret">반품률 탭은 반품 시 판매 수수료가 돌려받아진다고 가정합니다.</span> <span data-t="simple">간이과세 탭은 매출 기준만 봅니다 — 업종·지역에 따라 간이과세가 안 되는 경우가 있으니 최종 판정은 국세청(홈택스·126)에서 확인하세요.</span> <span data-t="card">카드수수료 탭은 카드사 우대수수료율만 계산합니다 — 온라인 PG·VAN 수수료와 30억 원 초과 가맹점 요율은 포함하지 않습니다.</span> <span data-t="wage">시급·월급 탭은 주 15시간 이상이면 주휴시간(소정근로시간÷40×8, 최대 8시간)을 더하고 한 달을 365÷7÷12주로 봅니다.</span> <span data-t="wage">연장·야간·휴일 수당, 4대보험·세금 공제는 넣지 않았습니다.</span> <span data-t="adc">광고 클릭 탭은 광고 주문이 모두 광고 덕분이라고 보고, 광고비의 부가세 공제는 반영하지 않습니다.</span> <span data-t="raise">원가 인상 탭은 일반과세자 기준이며 수수료율·배송비가 그대로라고 가정합니다.</span> <span data-t="turn">재고회전 탭의 평균 재고는 (기초+기말)÷2로 단순화했습니다.</span> <span data-t="cmp">마켓 비교 탭의 수수료율 기본값(6%·10.8%)은 예시일 뿐 특정 마켓의 실제 요율이 아닙니다.</span> <span data-t="vdue">부가세 납부액 탭은 일반과세자의 매출세액 − 매입세액만 계산합니다 — 신용카드매출전표 등 발행 세액공제, 전자신고 세액공제, 예정고지·가산세, 간이과세자 계산은 넣지 않았습니다.</span> <span data-t="imp">수입 원가 탭은 일반 수입신고 기준으로 관세의 과세가격을 (상품 가격 + 해외 운송비) × 환율로 단순화했고, 세액은 원 미만을 버립니다(실제 고지 세액과 끝수 처리로 조금 다를 수 있음).</span> <span data-t="imp">개별소비세·FTA 협정세율·소액물품 면세·목록통관·간이세율은 넣지 않았습니다 — 품목별 세율과 면세 여부는 관세청(125)에서 확인하세요.</span> <span data-t="imp">관세율 기본값 8%는 예시입니다.</span> <span data-t="vol">부피무게 탭의 나누는 수와 올림 단위는 운송사마다 다릅니다(여기선 0.1kg 올림) — 국내 택배는 무게 대신 세 변의 합으로 요금을 정하는 곳이 많으니 계약 요금표를 확인하세요.</span> <span data-t="unit">단가 비교 탭은 가격만 비교하며 배송비·할인은 넣지 않습니다.</span> <span data-t="ins">4대보험 탭은 일반 근로자(직장가입자) 기준 근사치입니다 — 보험료는 항목마다 10원 미만을 버렸고(4대사회보험 정보연계센터 계산식과 같은 방식) 실제 고지액은 보수월액 정산으로 조금 다를 수 있습니다.</span> <span data-t="ins">건강보험 보수월액 상·하한, 두루누리 지원, 60세 이상·외국인 등 적용 제외, 소득세·지방소득세는 넣지 않았습니다.</span> <span data-t="ins">정확한 금액은 4대사회보험 정보연계센터 모의계산으로 확인하세요.</span> <span data-t="itax">종합소득세 탭은 기본세율만 적용한 추정입니다 — 필요경비·소득공제·세액공제 계산, 분리과세, 기장 여부에 따른 가산세·공제는 넣지 않았습니다.</span> <span data-t="itax">실제 신고는 홈택스 신고서가 우선합니다.</span> <span data-t="wht">3.3% 원천징수 탭은 인적용역 사업소득 기준이며 세액의 원 미만은 버립니다(납부 단계의 10원 미만 끝수 처리는 반영하지 않음).</span> <span data-t="wht">근로소득·일용직은 계산 방식이 다르고, 강연료·원고료 같은 기타소득은 기타소득 8.8% 탭에서 계산합니다.</span> <span data-t="oth">기타소득 8.8% 탭은 강연료·원고료·심사비처럼 고용 관계 없이 일시적으로 받는 돈의 원천징수(소득세 20% + 지방소득세 10%)만 계산하며 세액의 원 미만은 버립니다 — 연 기타소득금액 300만 원을 넘을 때의 종합과세, 5월 종합소득세 신고 때의 정산(환급·추가 납부)은 넣지 않았습니다.</span> <span data-t="sev">퇴직금 탭은 1일 평균임금이 통상임금보다 낮을 때 통상임금으로 바꾸는 규정, 퇴직소득세, 퇴직연금(DB·DC) 차이는 넣지 않았습니다 — 고용노동부 퇴직금 계산기로 한 번 더 확인하세요.</span> <span data-t="leave">연차 탭은 입사일 기준이며 회계연도 기준으로 주는 회사, 출근율 80% 미만, 단시간 근로자는 다르게 계산됩니다.</span> <span data-t="loan">대출 상환 탭은 매달 같은 금리를 가정한 단순 계산이며 중도상환수수료·거치기간은 넣지 않았습니다.</span></p></details></div>
+<div class="note" id="a5note"><b>참고용 계산입니다.</b> 실제 정산·세액은 플랫폼 정산 내역과 신고 결과가 우선합니다.<span id="a5cur"></span><details class="a5all"><summary>모든 계산기의 계산 가정 보기</summary><p><span data-t="margin fee supply vat disc bep tp raise cmp vdue set roas adc goal ret">부가세 10%는 부가가치세법 기준(기준일 2026-12-09).</span> <span data-t="margin supply vat bep tp raise cmp vdue set">일반과세자 계산은 매입·배송·수수료 모두 세금계산서 등으로 매입세액 공제를 받는다고 가정합니다.</span> <span data-t="margin fee cmp tp ret">플랫폼 수수료율은 공식 원문으로 확인한 마켓(현재 토스쇼핑 판매 수수료 8%, 2026-12-10 확인)만 자동으로 채우고, 나머지 마켓은 공개 공식 요율표를 확인하기 전이라 직접 입력 방식입니다.</span> <span data-t="fee">수수료 탭의 기본값은 예시일 뿐 실제 요율이 아닙니다.</span> <span data-t="mk">원가율 탭은 수수료·배송비·부가세를 빼지 않은 단순 비율입니다.</span> <span data-t="ret">반품률 탭은 반품 시 판매 수수료가 돌려받아진다고 가정합니다.</span> <span data-t="simple">간이과세 탭은 매출 기준만 봅니다 — 업종·지역에 따라 간이과세가 안 되는 경우가 있으니 최종 판정은 국세청(홈택스·126)에서 확인하세요.</span> <span data-t="card">카드수수료 탭은 카드사 우대수수료율만 계산합니다 — 온라인 PG·VAN 수수료와 30억 원 초과 가맹점 요율은 포함하지 않습니다.</span> <span data-t="wage">시급·월급 탭은 주 15시간 이상이면 주휴시간(소정근로시간÷40×8, 최대 8시간)을 더하고 한 달을 365÷7÷12주로 봅니다.</span> <span data-t="wage">연장·야간·휴일 수당, 4대보험·세금 공제는 넣지 않았습니다.</span> <span data-t="adc">광고 클릭 탭은 광고 주문이 모두 광고 덕분이라고 보고, 광고비의 부가세 공제는 반영하지 않습니다.</span> <span data-t="raise">원가 인상 탭은 일반과세자 기준이며 수수료율·배송비가 그대로라고 가정합니다.</span> <span data-t="turn">재고회전 탭의 평균 재고는 (기초+기말)÷2로 단순화했습니다.</span> <span data-t="cmp">마켓 비교 탭의 수수료율 기본값(6%·10.8%)은 예시일 뿐 특정 마켓의 실제 요율이 아닙니다.</span> <span data-t="vdue">부가세 납부액 탭은 일반과세자의 매출세액 − 매입세액만 계산합니다 — 신용카드매출전표 등 발행 세액공제, 전자신고 세액공제, 예정고지·가산세, 간이과세자 계산은 넣지 않았습니다.</span> <span data-t="imp">수입 원가 탭은 일반 수입신고 기준으로 관세의 과세가격을 (상품 가격 + 해외 운송비) × 환율로 단순화했고, 세액은 원 미만을 버립니다(실제 고지 세액과 끝수 처리로 조금 다를 수 있음).</span> <span data-t="imp">개별소비세·FTA 협정세율·소액물품 면세·목록통관·간이세율은 넣지 않았습니다 — 품목별 세율과 면세 여부는 관세청(125)에서 확인하세요.</span> <span data-t="imp">관세율 기본값 8%는 예시입니다.</span> <span data-t="vol">부피무게 탭의 나누는 수와 올림 단위는 운송사마다 다릅니다(여기선 0.1kg 올림) — 국내 택배는 무게 대신 세 변의 합으로 요금을 정하는 곳이 많으니 계약 요금표를 확인하세요.</span> <span data-t="unit">단가 비교 탭은 가격만 비교하며 배송비·할인은 넣지 않습니다.</span> <span data-t="ins">4대보험 탭은 일반 근로자(직장가입자) 기준 근사치입니다 — 보험료는 항목마다 10원 미만을 버렸고(4대사회보험 정보연계센터 계산식과 같은 방식) 실제 고지액은 보수월액 정산으로 조금 다를 수 있습니다.</span> <span data-t="ins">건강보험 보수월액 상·하한, 두루누리 지원, 60세 이상·외국인 등 적용 제외, 소득세·지방소득세는 넣지 않았습니다.</span> <span data-t="ins">정확한 금액은 4대사회보험 정보연계센터 모의계산으로 확인하세요.</span> <span data-t="itax">종합소득세 탭은 기본세율만 적용한 추정입니다 — 필요경비·소득공제·세액공제 계산, 분리과세, 기장 여부에 따른 가산세·공제는 넣지 않았습니다.</span> <span data-t="itax">실제 신고는 홈택스 신고서가 우선합니다.</span> <span data-t="wht">3.3% 원천징수 탭은 인적용역 사업소득 기준이며 세액의 원 미만은 버립니다(납부 단계의 10원 미만 끝수 처리는 반영하지 않음).</span> <span data-t="wht">근로소득은 계산 방식이 다르고, 일용직은 일용직 세금 탭, 강연료·원고료 같은 기타소득은 기타소득 8.8% 탭에서 계산합니다.</span> <span data-t="oth">기타소득 8.8% 탭은 강연료·원고료·심사비처럼 고용 관계 없이 일시적으로 받는 돈의 원천징수(소득세 20% + 지방소득세 10%)만 계산하며 세액의 원 미만은 버립니다 — 연 기타소득금액 300만 원을 넘을 때의 종합과세, 5월 종합소득세 신고 때의 정산(환급·추가 납부)은 넣지 않았습니다.</span> <span data-t="dwt">일용직 세금 탭은 일용근로자(같은 고용주에게 3개월 미만, 건설 현장 1년 미만) 원천징수와 고용보험 근로자 몫 0.9%만 계산합니다 — 한 달 이상 계속 일하고 월 8일 이상 일하는 등 조건에 해당할 때 붙는 국민연금·건강보험, 고용보험의 월 단위 정산, 3개월 이상 일해 일반 근로자로 바뀌는 경우(간이세액표)는 넣지 않았습니다.</span> <span data-t="sev">퇴직금 탭은 1일 평균임금이 통상임금보다 낮을 때 통상임금으로 바꾸는 규정, 퇴직소득세, 퇴직연금(DB·DC) 차이는 넣지 않았습니다 — 고용노동부 퇴직금 계산기로 한 번 더 확인하세요.</span> <span data-t="leave">연차 탭은 입사일 기준이며 회계연도 기준으로 주는 회사, 출근율 80% 미만, 단시간 근로자는 다르게 계산됩니다.</span> <span data-t="loan">대출 상환 탭은 매달 같은 금리를 가정한 단순 계산이며 중도상환수수료·거치기간은 넣지 않았습니다.</span></p></details></div>
 </main>
 <div class="dock" id="dock" aria-hidden="true"><span id="dock_k"></span><b id="dock_v"></b></div>
 <script>
@@ -786,6 +809,7 @@ var Calc={
   itax:function(inc,ded,cred){var base=Math.max(Math.floor(inc-ded),0);var b=Calc.ITAX.find(function(x){return base<=x[0]});var tax=Math.max(Math.floor(base*b[1]/100-b[2]+1e-9),0);var due=Math.max(tax-cred,0);var local=Math.floor(due/10+1e-9);return{base:base,rate:b[1],tax:tax,due:due,local:local,total:due+local,eff:inc>0?(due+local)/inc*100:0}},
   unitPrice:function(ap,aq,bp,bq,u){if(aq<=0||bq<=0||u<=0)return null;var a=ap/aq*u,b=bp/bq*u;var cheap=a<b?'A':(b<a?'B':'=');var gap=Math.max(a,b)>0?Math.abs(a-b)/Math.max(a,b)*100:0;return{a:a,b:b,cheap:cheap,gap:gap}}
   ,wht:function(a,rate,mode){var f=function(g){var it=Math.floor(g*rate/100+1e-9);var lt=Math.floor(it/10+1e-9);return{gross:g,it:it,lt:lt,tax:it+lt,net:g-it-lt}};if(a<=0)return f(0);if(mode!=='net')return f(a);var g0=Math.round(a/(1-rate*1.1/100));var best=null;for(var d=0;d<=30&&!best;d++){if(f(g0-d).net===a)best=f(g0-d);else if(f(g0+d).net===a)best=f(g0+d)}if(best)return best;var g=g0-30;while(f(g).net<a)g++;return f(g)},
+  dwt:function(a,days,mode,nt,emp,pay){var d=Math.min(Math.max(Math.floor(+days||0),1),366),n=Math.max(+nt||0,0),eo=emp!=='0',once=pay!=='daily';var F=function(x){return Math.floor(x/10+1e-9)*10};var f=function(g){var tx=Math.max(g-n,0),base=Math.max(tx-150000,0),di=Math.floor(base*27/1000+1e-9),it,lt,raw;if(once){raw=di*d;it=F(raw);if(it<1000)it=0;lt=F(it/10)}else{var id=F(di);if(id<1000)id=0;raw=di*d;it=id*d;lt=F(id/10)*d}var ei=eo?F(tx*d*9/1000):0;var gr=g*d;return{day:g,days:d,gross:gr,nt:Math.min(n,g)*d,taxable:tx*d,di:di,raw:raw,small:raw>0&&it===0,it:it,lt:lt,ei:ei,tax:it+lt,ded:it+lt+ei,net:gr-it-lt-ei}};if(!(a>0))return f(0);if(mode!=='net')return f(a);var T=a*d,g=a,z=f(g),k=0;while(z.net<T&&k<100000){var df=T-z.net;g+=df>40+d?Math.floor((df-40)/d):1;z=f(g);k++}return z},
   oth:function(a,kind,mode,e){var ee=Math.max(+e||0,0);var ex=function(g){return kind==='60'?Math.floor(g*0.6+1e-9):kind==='real'?Math.min(ee,g):0};var f=function(g){var x=ex(g),inc=g-x,free=inc<=50000,it=free?0:Math.floor(inc*0.2+1e-9),lt=Math.floor(it/10+1e-9);return{gross:g,exp:x,inc:inc,free:free,it:it,lt:lt,tax:it+lt,net:g-it-lt}};if(!(a>0))return f(0);if(mode!=='net')return f(a);var z=f(a);if(z.free)return z;var r=kind==='60'?0.088:0.22;var g0=Math.round((kind==='real'?a-r*Math.min(ee,a):a)/(1-r));var g=Math.max(a,g0-80);while(f(g).net<a)g++;return f(g)},
   ymd:function(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));return m?Date.UTC(+m[1],+m[2]-1,+m[3]):null},
   sev:function(s,e,w3,bonus,lv,ord){var a=Calc.ymd(s),b=Calc.ymd(e);if(a===null||b===null||b<=a)return null;var days=Math.round((b-a)/864e5);var d=new Date(b);d.setUTCMonth(d.getUTCMonth()-3);var p3=Math.round((b-d.getTime())/864e5);var avg=(w3+bonus*3/12+lv*3/12)/p3;var byOrd=ord>0&&ord>avg;var use=byOrd?ord:avg;return{days:days,p3:p3,avg:Math.round(avg*100)/100,use:Math.round(use*100)/100,byOrd:byOrd,pay:Math.floor(use*30*days/365+1e-6),ok:days>=365,years:days/365}},
@@ -804,11 +828,11 @@ const cnt=n=>(n+0).toLocaleString('ko-KR')+'개';
 const ppl=n=>(n+0).toLocaleString('ko-KR')+'명';
 const kg=n=>(Math.round(n*10)/10+0).toLocaleString('ko-KR')+'kg';
 const row=(k,v)=>'<div><span>'+k+'</span><b>'+v+'</b></div>';
-const st={tax:'gen',vmode:'total',fvx:'ex',fsh:'both',trs:'y',ik:'g',wy:'2026',jy:'2026',js:'0.25',w3m:'gross',w3r:'3',otm:'gross',otk:'60',lnt:'eq'};
+const st={tax:'gen',vmode:'total',fvx:'ex',fsh:'both',trs:'y',ik:'g',wy:'2026',jy:'2026',js:'0.25',w3m:'gross',w3r:'3',otm:'gross',otk:'60',dwm:'gross',dwp:'once',dwe:'1',lnt:'eq'};
 const copies={};
 const SEGS={};/* s1-share */function seg(id,key){SEGS[key]=id;$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);st[key]=b.dataset.v;run()})}
 function setSeg(id,key,v){for(const x of $(id).children)x.setAttribute('aria-pressed',x.dataset.v===v);st[key]=v}
-seg('m_tax','tax');seg('v_mode','vmode');seg('f_vx','fvx');seg('f_sh','fsh');seg('t_rs','trs');seg('i_k','ik');seg('w_y','wy');seg('j_y','jy');seg('j_s','js');seg('w3_m','w3m');seg('w3_r','w3r');seg('ot_m','otm');seg('ot_k','otk');seg('ln_t','lnt');/*w22*/if(Date.now()>=Date.UTC(2026,11,31,15)){setSeg('w3_r','w3r','2');}/*y27*/if(Date.now()>=Date.UTC(2026,11,31,15)){setSeg('w_y','wy','2027');setSeg('j_y','jy','2027');var wh=$('w_h');if(wh&&wh.value==='10,320')wh.value='10,700';}
+seg('m_tax','tax');seg('v_mode','vmode');seg('f_vx','fvx');seg('f_sh','fsh');seg('t_rs','trs');seg('i_k','ik');seg('w_y','wy');seg('j_y','jy');seg('j_s','js');seg('w3_m','w3m');seg('w3_r','w3r');seg('ot_m','otm');seg('ot_k','otk');seg('dw_m','dwm');seg('dw_p','dwp');seg('dw_e','dwe');seg('ln_t','lnt');/*w22*/if(Date.now()>=Date.UTC(2026,11,31,15)){setSeg('w3_r','w3r','2');}/*y27*/if(Date.now()>=Date.UTC(2026,11,31,15)){setSeg('w_y','wy','2027');setSeg('j_y','jy','2027');var wh=$('w_h');if(wh&&wh.value==='10,320')wh.value='10,700';}
 const CHK='공개된 공식 요율표를 아직 확인하지 못해 자동으로 채우지 않습니다.';
 const MKN={
   own:'판매자센터의 <b>내 요율</b>을 직접 넣으세요.',
@@ -989,6 +1013,11 @@ function run(){
   const er=ot.gross>0?Math.round(ot.tax/ot.gross*1000)/10:0;
   $('ot_rows').innerHTML=row('세전 지급액',won(ot.gross))+row('필요경비',won(ot.exp))+row('기타소득금액',won(ot.inc))+row('소득세 (20%)',won(ot.it))+row('지방소득세 (소득세의 10%)',won(ot.lt))+row('실제 지급액',won(ot.net))+row('지급액 대비 세금',er.toLocaleString('ko-KR')+'%');
   copies.ot=(st.otk==='60'?'필요경비: =ROUNDDOWN(지급액*60%,0)\n':st.otk==='real'?'필요경비: =MIN(실제경비,지급액)\n':'필요경비: 0\n')+'기타소득금액: =지급액-필요경비\n소득세: =IF(기타소득금액<=50000,0,ROUNDDOWN(기타소득금액*20%,0))\n지방소득세: =ROUNDDOWN(소득세*10%,0)\n실지급액: =지급액-소득세-지방소득세';}
+  /*n1*/{const dw=Calc.dwt(N($('dw_a').value),N($('dw_d').value),st.dwm,N($('dw_n').value),st.dwe,st.dwp);
+  $('dw_out').textContent=won(dw.net);
+  $('dw_cap').textContent=dw.small?'떼는 소득세가 1,000원 미만('+won(dw.raw)+')이라 세금을 떼지 않습니다(소액부징수)'+(st.dwp==='daily'&&dw.days>1?' — 모아서 한 번에 주면 달라질 수 있어요':''):st.dwm==='net'?'일당 '+won(dw.day)+'으로 정하면 하루 '+won(Math.floor(dw.net/dw.days))+'씩 손에 쥡니다':dw.days>1?dw.days+'일 치 '+won(dw.gross)+'에서 '+won(dw.ded)+'을 뗍니다':'일당 '+won(dw.gross)+'에서 '+won(dw.ded)+'을 뗍니다';
+  $('dw_rows').innerHTML=row('일당',won(dw.day))+row('지급 총액 ('+dw.days+'일)',won(dw.gross))+(dw.nt>0?row('비과세 수당',won(dw.nt)):'')+row('하루 소득세 (계산)',won(dw.di))+row('소득세',won(dw.it))+row('지방소득세 (소득세의 10%)',won(dw.lt))+row('고용보험 (근로자 0.9%)',won(dw.ei))+row('떼는 돈 합계',won(dw.ded))+row('실수령',won(dw.net));
+  copies.dw='하루 세금: =ROUNDDOWN(MAX(일당-비과세-150000,0)*6%*45%,0)\n'+(st.dwp==='daily'?'소득세: =IF(ROUNDDOWN(하루세금,-1)<1000,0,ROUNDDOWN(하루세금,-1))*일수\n지방소득세: =ROUNDDOWN(IF(ROUNDDOWN(하루세금,-1)<1000,0,ROUNDDOWN(하루세금,-1))*10%,-1)*일수\n':'소득세: =IF(ROUNDDOWN(하루세금*일수,-1)<1000,0,ROUNDDOWN(하루세금*일수,-1))\n지방소득세: =ROUNDDOWN(소득세*10%,-1)\n')+(st.dwe==='0'?'고용보험: 0\n':'고용보험: =ROUNDDOWN((일당-비과세)*일수*0.9%,-1)\n')+'실수령: =일당*일수-소득세-지방소득세-고용보험';}
   const sv=Calc.sev($('sv_s').value,$('sv_e').value,N($('sv_w').value),N($('sv_b').value),N($('sv_l').value),Math.max(N($('sv_t').value),0));
   if(sv===null){$('sv_out').textContent='계산 불가';$('sv_out').classList.add('neg');$('sv_cap').textContent='퇴직일을 입사일보다 뒤로 넣어 주세요';$('sv_rows').innerHTML=''}
   else{$('sv_out').textContent=won(sv.pay);$('sv_out').classList.toggle('neg',!sv.ok);$('sv_cap').textContent=sv.ok?'재직 '+sv.days.toLocaleString('ko-KR')+'일 · '+(sv.byOrd?'평균임금이 통상임금보다 적어 1일 통상임금 '+won(sv.use)+'으로 계산':'1일 평균임금 '+won(sv.avg)):'재직 1년 미만이라 법정 퇴직금 대상이 아닙니다(아래 금액은 참고)';
@@ -1035,6 +1064,7 @@ const DESC={
   itax:['종소세 얼마 낼까','1년 소득금액과 소득공제를 넣으면 종합소득세와 지방소득세를 미리 알려 줍니다.'],
   wht:['프리랜서 3.3%','프리랜서·외주에 줄 돈에서 떼는 3.3% 세금과 실제 지급액, 또는 실수령을 맞춘 세전 금액을 알려 줍니다.'],
   oth:['기타소득 8.8%','강연료·원고료처럼 일시적으로 받는 돈에서 떼는 기타소득세(보통 8.8%)와 실제 지급액, 과세최저한 여부를 알려 줍니다.'],
+  dwt:['일용직 세금','일당에서 떼는 소득세·지방소득세·고용보험과 실수령액을 알려 줍니다. 며칠 치를 모아 줄 때와 그날그날 줄 때의 차이, 실수령을 맞춘 일당도 계산합니다.'],
   sev:['법정 퇴직금 얼마','입사일·퇴직일과 퇴직 전 3개월 임금으로 법정 퇴직금을 알려 줍니다.'],
   leave:['연차 며칠','입사일로 올해 생기는 연차 일수와 못 쓴 연차수당을 알려 줍니다.'],
   loan:['대출 월 상환액','대출금·금리·기간으로 매달 갚는 돈과 총 이자를 알려 줍니다.'],

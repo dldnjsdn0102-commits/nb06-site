@@ -19,7 +19,7 @@ const VALS=['','0','-5000','999999999999','0.5','abc','100'];
   }
   for(const id of ids){for(const id2 of ids){await pg.fill('#'+id2,'100').catch(()=>{});}await pg.fill('#'+id,'0').catch(()=>{});await pg.dispatchEvent('#'+id,'input').catch(()=>{});
    const txt=await pg.evaluate(()=>[...document.querySelectorAll('.out')].filter(o=>o.offsetParent).map(o=>o.innerText).join(' | '));const bw=/NaN|Infinity|undefined|null|\[object|-0(?![0-9.,])/.exec(txt);t(!bw,`${tb} ${id}만 0 → ${bw&&bw[0]}: ${txt.slice(0,140)}`)}
-  if(['vat','ins','itax','card','wht','oth'].includes(tb)){for(const id of ids){await pg.fill('#'+id,'-5000').catch(()=>{});await pg.dispatchEvent('#'+id,'input').catch(()=>{});await pg.dispatchEvent('#'+id,'blur').catch(()=>{})}
+  if(['vat','ins','itax','card','wht','oth','dwt'].includes(tb)){for(const id of ids){await pg.fill('#'+id,'-5000').catch(()=>{});await pg.dispatchEvent('#'+id,'input').catch(()=>{});await pg.dispatchEvent('#'+id,'blur').catch(()=>{})}
    const tx=await pg.evaluate(()=>[...document.querySelectorAll('.out')].filter(o=>o.offsetParent).map(o=>o.innerText).join(' '));t(!/-[0-9][0-9,]*원/.test(tx),`${tb} 음수 입력인데 음수 금액: ${tx.slice(0,120)}`)}
   t(errs.length===0,`${tb} pageerror ${errs.join(';')}`)}
  fs.writeFileSync('/home/claude/z3/ui-report.json',JSON.stringify(report,null,1));
