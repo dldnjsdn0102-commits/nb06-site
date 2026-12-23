@@ -17,4 +17,14 @@ for f in ['app/index.html', 'calc/simplified-vat/index.html']:
     if '<!--n26-->' in h: continue
     assert h.count(OLD) == 1, f
     open(p, 'w', encoding='utf-8').write(h.replace(OLD, NEW)); changed += 1
+# /sources/ 두 줄: 국세청 '부가가치세란?'(cntntsId=7693) 원문으로 12-24 재확인 — 일반 10%, 간이 업종별 부가가치율(2021-07-01 이후 표) 그대로
+p = os.path.join(root, 'sources', 'index.html'); h = open(p, encoding='utf-8').read()
+R = [('<span>부가가치세법 · 확인일 2026-12-09</span><a href="https://www.law.go.kr" rel="nofollow noopener" target="_blank">www.law.go.kr</a>',
+      '<span>부가가치세법 제30조 · 국세청 부가가치세 안내 · 확인일 2026-12-24</span><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7693" rel="nofollow noopener" target="_blank">www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7693</a>'),
+     ('<span>국세청 부가가치세 세율 안내 · 확인일 2026-12-10</span><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2275&amp;cntntsId=7696" rel="nofollow noopener" target="_blank">www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2275&amp;cntntsId=7696</a>',
+      '<span>국세청 부가가치세 안내(2021-07-01 이후 업종별 부가가치율 표) · 확인일 2026-12-24</span><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7693" rel="nofollow noopener" target="_blank">www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7693</a>')]
+n = 0
+for a, b in R:
+    if a in h: h = h.replace(a, b); n += 1
+if n: open(p, 'w', encoding='utf-8').write(h); changed += 1
 print('바뀐 파일', changed)
