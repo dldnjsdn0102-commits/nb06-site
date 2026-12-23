@@ -158,3 +158,12 @@ g2 = once(g2, f'href="/calc/{SLUG}/"', '(<a href="/calc/other-income/">강연료
           f'(<a href="/calc/other-income/">강연료 등 8.8%</a>)·<a href="/calc/{SLUG}/">일용직</a>은 방식이 다릅니다.', '3.3 guide link')
 wr(gp2, g2)
 print('patch-n1 7) ok')
+
+# ---------------- 8) 시급·월급 계산기 '같이 쓰는 계산기'에 연결(관점 ⑥) ----------------
+wgp = P('calc', 'wage', 'index.html'); wg = rd(wgp)
+if f'href="/calc/{SLUG}/"' not in wg:
+    o = '<h2>같이 쓰는 계산기</h2><div class="grid"><a class="card" href="/calc/four-insurance/">'
+    assert wg.count(o) == 1, 'wage grid'
+    wg = wg.replace(o, f'<h2>같이 쓰는 계산기</h2><div class="grid"><a class="card" href="/calc/{SLUG}/"><b>일용직 세금</b><span>하루 일당으로 주면 떼는 세금·고용보험과 실수령</span></a><a class="card" href="/calc/four-insurance/">')
+wr(wgp, wg)
+print('patch-n1 8) ok')
