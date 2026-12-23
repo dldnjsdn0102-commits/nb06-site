@@ -23,8 +23,8 @@ ok(!/수수료율 불러오기/.test(t),'empty select skipped');
 // all calcs: copy works, enter on each input no error
 for(const slug of fs.readdirSync(path.join(root,'calc')).filter(x=>!x.includes('.'))){
  await p.goto('http://localhost:8848/calc/'+slug+'/');await p.waitForTimeout(1500);f=p.frames().find(x=>x.url().includes('/app/'));
- const n=await f.evaluate(()=>[...document.querySelectorAll('.calc.on input')].filter(e=>e.offsetParent&&e.type!=='checkbox'&&e.type!=='radio').length);
- const ids=await f.evaluate(()=>[...document.querySelectorAll('.calc.on input')].filter(e=>e.offsetParent&&e.type!=='checkbox'&&e.type!=='radio').map(e=>e.id));
+ const n=await f.evaluate(()=>[...document.querySelectorAll('.calc.on input')].filter(e=>e.offsetParent&&!e.closest('details:not([open])')&&e.type!=='checkbox'&&e.type!=='radio').length);
+ const ids=await f.evaluate(()=>[...document.querySelectorAll('.calc.on input')].filter(e=>e.offsetParent&&!e.closest('details:not([open])')&&e.type!=='checkbox'&&e.type!=='radio').map(e=>e.id));
  if(ids.length&&ids[0]){await f.evaluate(()=>{window.__n28k=[];document.addEventListener('keydown',e=>__n28k.push(e.target.id),true);document.addEventListener('focusout',e=>__n28k.push('out:'+e.target.id+'>'+(e.relatedTarget?e.relatedTarget.id:'-')),true)});await f.focus('#'+ids[0]);for(let i=0;i<ids.length-1;i++){await p.keyboard.press('Enter');await p.waitForTimeout(60);}
   const a=await f.evaluate(()=>document.activeElement.id);if(a!==ids[ids.length-1])console.log('  dbg',slug,await f.evaluate(()=>document.hasFocus()),await p.evaluate(()=>document.activeElement.tagName),await f.evaluate(()=>(window.__n28k||[]).join(' ')));ok(a===ids[ids.length-1],slug+' chain '+a+' vs '+ids[ids.length-1]);}
  const txt=await f.evaluate(()=>{const o=document.querySelector('.calc.on .out');return resultText(o)});
