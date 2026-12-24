@@ -12,7 +12,7 @@ for(const w of [390,360,1280]){
  ok(await pg.$eval('#f_ss',e=>e.hidden),w+' 처음엔 숨김');
  await pg.selectOption('#f_mk','ss');await pg.waitForTimeout(200);
  const g=async()=>pg.evaluate(()=>({h:document.getElementById('f_ss').hidden,r1:f_r1.value,r2:f_r2.value,out:f_out.textContent,vx:document.querySelector('#f_vx [aria-pressed=true]').dataset.v,note:f_mknote.textContent}));
- let s=await g();ok(!s.h&&s.r1==='1.77'&&s.r2==='2.73'&&s.vx==='ex',w+' 영세·일반 '+JSON.stringify(s));ok(s.out==='21,861원',w+' 정산 both '+s.out);ok(/2026-12-19/.test(s.note)&&/스마트스토어센터/.test(s.note),w+' 출처·확인일');
+ let s=await g();ok(!s.h&&s.r1==='1.77'&&s.r2==='2.73'&&s.vx==='ex',w+' 영세·일반 '+JSON.stringify(s));ok(s.out==='21,861원',w+' 정산 both '+s.out);ok(/2026-12-24/.test(s.note)&&/스마트스토어센터/.test(s.note),w+' 출처·확인일');
  await pg.click('#f_sh button[data-v=pay]');s=await g();ok(s.out==='21,951원',w+' 정산 pay '+s.out);
  await pg.click('#f_sh button[data-v=both]');await pg.selectOption('#f_ssg','g');await pg.selectOption('#f_ssi','bsm');s=await g();ok(s.r1==='3.3'&&s.r2==='1.82'&&s.out==='21,705원',w+' 일반·브랜드링크 '+JSON.stringify(s));
  const m=await pg.evaluate(()=>{const W=document.documentElement.clientWidth;const r=[];for(const id of ['f_ssg','f_ssi']){const e=document.getElementById(id);const c=e.getBoundingClientRect();r.push({h:c.height,fs:parseFloat(getComputedStyle(e).fontSize),right:c.right<=W+0.5})}

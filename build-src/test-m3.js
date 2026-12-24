@@ -21,7 +21,7 @@ const G={y:1.77,m1:2.33,m2:2.48,m3:2.73,g:3.3},I={ss:2.73,ssm:0.91,bs:3.64,bsm:1
    const out2=await p2.textContent('#m_out');await p2.close();ok(out===out2,`${w} ${g}/${i} result ${out} vs manual ${out2}`);
    if(w!==390)break;
   }
-  const note=await pg.textContent('#m_ssn');ok(/확인일 2026-12-19/.test(note)&&/참고용/.test(note)&&/× 1.1/.test(note),w+' note');
+  const note=await pg.textContent('#m_ssn');ok(/확인일 2026-12-24/.test(note)&&/참고용/.test(note)&&/× 1.1/.test(note),w+' note');
   ok(await pg.$eval('#m_ssn a',a=>a.href.startsWith('https://sell.smartstore.naver.com')),w+' source link');
   // 직접 입력하면 '직접 입력'으로 돌아감
   await pg.fill('#m_f','7.5');ok((await pg.inputValue('#m_mk'))==='',w+' manual resets select');ok(await pg.$eval('#m_ssbox',e=>e.hidden),w+' box hidden after manual');

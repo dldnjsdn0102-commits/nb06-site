@@ -62,6 +62,6 @@ var fr=f.getBoundingClientRect(),r=big.getBoundingClientRect(),top=fr.top+r.top,
 var hide=(bot>0&&top<vh-70)||fr.bottom<vh*0.5;
 bar.classList.toggle('on',!hide);if(!pad){document.body.style.paddingBottom='72px';pad=true}}
 bar.addEventListener('click',function(){var o=out();if(!o)return;var r=f.getBoundingClientRect().top+o.getBoundingClientRect().top+window.scrollY-12;window.scrollTo({top:r,behavior:'smooth'})});
-function hook(){try{var d=f.contentDocument;['input','change','click'].forEach(function(t){d.addEventListener(t,function(){setTimeout(upd,30)},true)})}catch(e){}upd()}
+function keep(el){try{if(!el||!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName))return;upd();if(!bar.classList.contains('on'))return;var bot=f.getBoundingClientRect().top+el.getBoundingClientRect().bottom,dt=bar.getBoundingClientRect().top;if(bot>dt-8)window.scrollBy(0,bot-dt+16)}catch(e){}}/* n36 */function hook(){try{var d=f.contentDocument;d.addEventListener('focusin',function(e){setTimeout(function(){keep(e.target)},80)},true);['input','change','click'].forEach(function(t){d.addEventListener(t,function(){setTimeout(upd,30)},true)})}catch(e){}upd()}
 f.addEventListener('load',hook);if(f.contentDocument&&f.contentDocument.readyState==='complete')hook();
 window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);setTimeout(upd,600);})();</script><script src="/v.js" defer></script></body></html>
