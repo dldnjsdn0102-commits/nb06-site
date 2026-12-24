@@ -1,23 +1,23 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>쿠팡 마진율 계산 — 카테고리 수수료 넣고 판매가 거꾸로 구하기 | 셀러 계산기</title>
+<title>쿠팡 마진율 계산·엑셀 수식 — 카테고리 수수료 넣고 판매가 거꾸로 구하기 | 셀러 계산기</title>
 <meta name="description" content="25,000원 상품(원가 10,000원·배송비 3,000원)은 수수료 10%(가정)면 1개 8,636원, 마진율 38%입니다. 마진 30%를 지키려면 판매가가 21,670원 이상이어야 합니다.">
 <meta name="theme-color" content="#170d1c">
 <link rel="canonical" href="https://delocalc.com/guide/coupang-margin-rate/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article"><meta property="og:site_name" content="셀러 계산기"><meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="쿠팡 마진율 계산 — 카테고리 수수료 넣고 판매가 거꾸로 구하기 | 셀러 계산기"><meta property="og:description" content="25,000원 상품(원가 10,000원·배송비 3,000원)은 수수료 10%(가정)면 1개 8,636원, 마진율 38%입니다. 마진 30%를 지키려면 판매가가 21,670원 이상이어야 합니다."><meta property="og:url" content="https://delocalc.com/guide/coupang-margin-rate/">
+<meta property="og:title" content="쿠팡 마진율 계산·엑셀 수식 — 카테고리 수수료 넣고 판매가 거꾸로 구하기 | 셀러 계산기"><meta property="og:description" content="25,000원 상품(원가 10,000원·배송비 3,000원)은 수수료 10%(가정)면 1개 8,636원, 마진율 38%입니다. 마진 30%를 지키려면 판매가가 21,670원 이상이어야 합니다."><meta property="og:url" content="https://delocalc.com/guide/coupang-margin-rate/">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"쿠팡 마진율 계산 — 카테고리 수수료 넣고 판매가 거꾸로 구하기","description":"25,000원 상품(원가 10,000원·배송비 3,000원)은 수수료 10%(가정)면 1개 8,636원, 마진율 38%입니다. 마진 30%를 지키려면 판매가가 21,670원 이상이어야 합니다.","inLanguage":"ko-KR","mainEntityOfPage":"https://delocalc.com/guide/coupang-margin-rate/","author":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"publisher":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"datePublished":"2026-12-11","dateModified":"2026-12-11"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://delocalc.com/"},{"@type":"ListItem","position":2,"name":"해설","item":"https://delocalc.com/guide/"},{"@type":"ListItem","position":3,"name":"쿠팡 마진율 계산 — 카테고리 수수료 넣고 판매가 거꾸로 구하기","item":"https://delocalc.com/guide/coupang-margin-rate/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"쿠팡 마진율 계산·엑셀 수식 — 카테고리 수수료 넣고 판매가 거꾸로 구하기","description":"25,000원 상품(원가 10,000원·배송비 3,000원)은 수수료 10%(가정)면 1개 8,636원, 마진율 38%입니다. 마진 30%를 지키려면 판매가가 21,670원 이상이어야 합니다.","inLanguage":"ko-KR","mainEntityOfPage":"https://delocalc.com/guide/coupang-margin-rate/","author":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"publisher":{"@type":"Organization","name":"DELO","url":"https://delocalc.com/","email":"deloshopdelo@gmail.com"},"datePublished":"2026-12-11","dateModified":"2026-12-23"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://delocalc.com/"},{"@type":"ListItem","position":2,"name":"해설","item":"https://delocalc.com/guide/"},{"@type":"ListItem","position":3,"name":"쿠팡 마진율 계산·엑셀 수식 — 카테고리 수수료 넣고 판매가 거꾸로 구하기","item":"https://delocalc.com/guide/coupang-margin-rate/"}]}</script>
 <!-- ADSENSE: 7주 차 승인 후 자동광고/광고 단위 코드 삽입 자리 -->
 </head><body>
 <header><div class="wrap top"><a class="logo" href="/" aria-label="셀러 계산기 홈"><span class="lw">셀러</span><span class="lw2">계산기</span></a>
 <nav><a href="/#all">계산기</a><a href="/guide/">해설</a><a href="/about/">소개</a></nav></div></header>
-<main class="wrap"><article><h1>쿠팡 마진율 계산 — 카테고리 수수료 넣고 판매가 거꾸로 구하기</h1><p class="lead">25,000원 상품(원가 10,000원·배송비 3,000원)은 수수료 10%(가정)면 1개 8,636원, 마진율 38%입니다. 마진 30%를 지키려면 판매가가 21,670원 이상이어야 합니다.</p><span class="badge">작성·확인 2026-12-11</span>
+<main class="wrap"><article><h1>쿠팡 마진율 계산·엑셀 수식 — 카테고리 수수료 넣고 판매가 거꾸로 구하기</h1><p class="lead">25,000원 상품(원가 10,000원·배송비 3,000원)은 수수료 10%(가정)면 1개 8,636원, 마진율 38%입니다. 마진 30%를 지키려면 판매가가 21,670원 이상이어야 합니다.</p><span class="badge">작성 2026-12-11 · 보강·확인 2026-12-23</span>
 <p><b>한 줄 답</b>: 목표 마진 판매가 = (원가 + 배송비) ÷ (1 − 수수료율 − 목표 마진율)이고, 10원 단위로 올립니다. 수수료 10%(가정)·마진 30%면 <b>21,670원</b>입니다.</p>
 <p><a href="/calc/margin/">마진 계산기</a>의 '목표 마진율'에 원하는 값을 넣으면 판매가가 바로 나옵니다.</p>
 <h2>계산 예시</h2>
