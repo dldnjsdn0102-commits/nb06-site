@@ -788,15 +788,17 @@ body{word-break:keep-all;overflow-wrap:break-word}/*n2*/.m4x{margin-top:14px;dis
 <div class="inp">
 <label for="ln_p">대출금</label><input id="ln_p" inputmode="numeric" value="10,000,000">
 <label for="ln_r">연 이자율 (%)<span class="hint">대출 계약서·앱에 나온 금리</span></label><input id="ln_r" inputmode="decimal" value="5">
-<label for="ln_n">갚는 기간 (개월)</label><input id="ln_n" inputmode="numeric" value="36">
+<label for="ln_n">갚는 기간 (개월)<span class="hint">거치 기간을 포함한 전체 기간</span></label><input id="ln_n" inputmode="numeric" value="36">
+<label for="ln_g" id="ln_gl">거치 기간 (개월)<span class="hint">처음에 이자만 내는 기간 — 없으면 0 (정책자금에 흔함)</span></label><input id="ln_g" inputmode="numeric" value="0"><!--n39-->
 <label>갚는 방식</label>
-<div class="seg" id="ln_t"><button aria-pressed="true" data-v="eq">원리금균등(매달 같은 돈)</button><button aria-pressed="false" data-v="pr">원금균등(원금 같게)</button></div>
+<div class="seg" id="ln_t"><button aria-pressed="true" data-v="eq">원리금균등(매달 같은 돈)</button><button aria-pressed="false" data-v="pr">원금균등(원금 같게)</button><button aria-pressed="false" data-v="bl">만기일시(마지막에 원금)</button></div>
 </div>
 <div class="out" aria-live="polite">
 <div class="cap" id="ln_k">매달 갚는 돈</div>
 <div class="big" id="ln_out">0원</div>
 <div class="cap" id="ln_cap"></div>
 <div class="rows" id="ln_rows"></div>
+<details class="n39" id="ln_schd"><summary>회차별 상환표 보기</summary><div class="n39w" id="ln_sch"></div></details>
 <button class="copy" data-copy="ln">엑셀 수식 복사</button>
 </div>
 </section>
@@ -856,7 +858,9 @@ var Calc={
   svc:function(s,e){var a=Calc.ymd(s),b=Calc.ymd(e);if(a===null||b===null||b<a)return null;var A=new Date(a),B=new Date(b);var m=(B.getUTCFullYear()-A.getUTCFullYear())*12+(B.getUTCMonth()-A.getUTCMonth());if(B.getUTCDate()<A.getUTCDate())m--;return{months:m,years:Math.floor(m/12)}},
   leave:function(s,e,daily,unused){var v=Calc.svc(s,e);if(!v)return null;var days,kind;if(v.years<1){days=Math.min(v.months,11);kind='month'}else{days=Math.min(15+Math.floor((v.years-1)/2),25);kind='year'}return{days:days,kind:kind,years:v.years,months:v.months,pay:Math.round(daily*unused)}},
   /* n15 */leaveFy:function(s,e){var a=Calc.ymd(s),b=Calc.ymd(e);if(a===null||b===null||b<a)return null;var A=new Date(a),B=new Date(b),Y0=A.getUTCFullYear(),Y=B.getUTCFullYear(),part=!(A.getUTCMonth()===0&&A.getUTCDate()===1);var d0=Math.round((Date.UTC(Y0,11,31)-a)/864e5)+1,pro=Math.round(15*d0/365*100)/100,v=Calc.svc(s,e),mo=Math.min(v.months,11);var at=function(y){if(y<=Y0)return null;var f=y-Y0-(part?1:0);if(f<1)return pro;return Math.min(15+Math.floor((f-1)/2),25)};var r={part:part,pro:pro,d0:d0,mo:mo,y0:Y0,y:Y,next:[]};if(Y===Y0){r.big=mo;r.kind='fy0'}else{r.big=at(Y);r.kind=(part&&Y===Y0+1)?'pro':'fy'}var y1=Math.max(Y+1,Y0+1);for(var y=y1;y<y1+4;y++)r.next.push([y,at(y)]);return r},
-  loan:function(P,rp,n,type){if(P<=0||n<=0)return null;var r=rp/1200;if(type==='pr'){var pp=P/n;return{first:Math.round(pp+P*r),last:Math.round(pp+pp*r),interest:Math.round(P*r*(n+1)/2),total:Math.round(P+P*r*(n+1)/2)}}var pay=r>0?P*r/(1-Math.pow(1+r,-n)):P/n;return{first:Math.round(pay),last:Math.round(pay),interest:Math.round(pay*n-P),total:Math.round(pay*n)}}
+  loan:function(P,rp,n,type,g){if(P<=0||n<=0)return null;g=Math.max(0,Math.floor(g||0));var r0=rp/1200;if(type==='bl'){var mi=P*r0;return{first:Math.round(mi),last:Math.round(P+mi),interest:Math.round(mi*n),total:Math.round(P+mi*n),grace:0,g:0}}if(g>0){if(g>=n)return null;var m=n-g,gi=P*r0*g,base=Calc.loan(P,rp,m,type);return{first:base.first,last:base.last,interest:Math.round(gi+(base.total-P)),total:Math.round(P+gi+(base.total-P)),grace:Math.round(P*r0),g:g}}var _o=Calc._loan0(P,rp,n,type);_o.grace=0;_o.g=0;return _o},
+  loanSchedule:function(P,rp,n,type,g){var L=Calc.loan(P,rp,n,type,g);if(!L)return null;g=L.g;var r=rp/1200,bal=P,rows=[],m=n-g,eqPay=r>0?P*r/(1-Math.pow(1+r,-m)):P/m;for(var k=1;k<=n;k++){var it=bal*r,pr=0;if(type==='bl'){pr=k===n?bal:0}else if(k<=g){pr=0}else if(type==='pr'){pr=k===n?bal:P/m}else{pr=k===n?bal:eqPay-it}if(pr>bal)pr=bal;bal=bal-pr;if(Math.abs(bal)<1e-6)bal=0;rows.push([k,pr+it,pr,it,bal])}return rows},
+  _loan0:function(P,rp,n,type){if(P<=0||n<=0)return null;var r=rp/1200;if(type==='pr'){var pp=P/n;return{first:Math.round(pp+P*r),last:Math.round(pp+pp*r),interest:Math.round(P*r*(n+1)/2),total:Math.round(P+P*r*(n+1)/2)}}var pay=r>0?P*r/(1-Math.pow(1+r,-n)):P/n;return{first:Math.round(pay),last:Math.round(pay),interest:Math.round(pay*n-P),total:Math.round(pay*n)}}
 };
 </script>
 <script>
@@ -1086,11 +1090,11 @@ function run(){
     $('lv_rows').innerHTML=row('근속',lv.years+'년 '+(lv.months%12)+'개월')+row('다음 가산까지',lv.kind==='month'?'1년 되면 15일':(lv.days>=25?'최대 25일':'근속 '+(lv.years%2===1?lv.years+2:lv.years+1)+'년'))+row('못 쓴 연차수당',won(lv.pay));}
   /* n15 */if(lv!==null&&st.lvb==='fy'){const fy=Calc.leaveFy($('lv_s').value,$('lv_e').value);const dd=x=>String(x)+'일';$('lv_out').textContent=dd(fy.big);$('lv_cap').textContent=fy.kind==='fy0'?'입사한 해 — 1개월 개근마다 1일(지금까지 '+fy.mo+'일), '+(fy.y0+1)+'년 1월 1일에 비례 연차 '+dd(fy.pro):fy.kind==='pro'?fy.y+'년 1월 1일 비례 연차 — 15일 × 입사한 해 재직 '+fy.d0+'일 ÷ 365':fy.y+'년 1월 1일에 생긴 연차(지난 1년 80% 이상 출근 시)';$('lv_cap').textContent+=(fy.kind==='pro'&&fy.pro%1?' (1일 미만은 회사 규정대로 1일로 올리거나 시간·수당으로)':'')+' · 퇴직할 때 입사일 기준보다 적으면 차이를 수당으로 정산';let h='';if(fy.kind!=='fy')h+=row('1년 미만 월차(최대 11일)',fy.mo+'일');h+=fy.next.map(x=>row(x[0]+'년 1월 1일',dd(x[1]))).join('');h+=row('입사일 기준이라면',dd(lv.days))+row('못 쓴 연차수당',won(lv.pay));$('lv_rows').innerHTML=h;copies.lv='입사한 해 재직일수: =DATE(YEAR(입사일),12,31)-입사일+1\n다음 해 1월 1일 비례 연차: =15*재직일수/365\n그 뒤 1월 1일(중도 입사): =MIN(15+INT((YEAR(기준일)-YEAR(입사일)-2)/2),25)\n1월 1일 입사: =MIN(15+INT((YEAR(기준일)-YEAR(입사일)-1)/2),25)\n연차수당: =1일통상임금*미사용일수'}
   else copies.lv='1년 미만: =MIN(DATEDIF(입사일,기준일,"m"),11)\n1년 이상: =MIN(15+INT((DATEDIF(입사일,기준일,"y")-1)/2),25)\n연차수당: =1일통상임금*미사용일수';
-  const ln=Calc.loan(N($('ln_p').value),N($('ln_r').value),N($('ln_n').value),st.lnt);
-  if(ln===null){$('ln_out').textContent='계산 불가';$('ln_out').classList.add('neg');$('ln_cap').textContent='대출금과 기간을 0보다 크게 넣어 주세요';$('ln_rows').innerHTML=''}
-  else{$('ln_k').textContent=st.lnt==='pr'?'첫 달 갚는 돈':'매달 갚는 돈';$('ln_out').textContent=won(ln.first);$('ln_out').classList.remove('neg');$('ln_cap').textContent=st.lnt==='pr'?'마지막 달 '+won(ln.last)+'까지 매달 줄어듭니다':'원금과 이자를 합쳐 매달 같은 돈';
-    $('ln_rows').innerHTML=row('총 이자',won(ln.interest))+row('총 갚는 돈',won(ln.total))+row('한 달 이자 부담(평균)',won(ln.interest/N($('ln_n').value)));}
-  copies.ln=st.lnt==='pr'?'월 원금: =대출금/개월\n첫 달: =월원금+대출금*연이율/12\n총 이자: =대출금*연이율/12*(개월+1)/2':'월 상환액: =PMT(연이율/12,개월,-대출금)\n총 이자: =월상환액*개월-대출금';
+  /*n39*/const lnG=st.lnt==='bl'?0:N($('ln_g').value);$('ln_g').style.display=$('ln_gl').style.display=st.lnt==='bl'?'none':'';const ln=Calc.loan(N($('ln_p').value),N($('ln_r').value),N($('ln_n').value),st.lnt,lnG);
+  if(ln===null){$('ln_out').textContent='계산 불가';$('ln_out').classList.add('neg');$('ln_cap').textContent=(lnG>0&&lnG>=N($('ln_n').value))?'거치 기간은 전체 기간보다 짧아야 해요':'대출금과 기간을 0보다 크게 넣어 주세요';$('ln_rows').innerHTML='';$('ln_sch').innerHTML=''}
+  else{const gp=ln.g>0?ln.g+'개월 거치 뒤 ':'';$('ln_k').textContent=st.lnt==='bl'?'매달 내는 이자':st.lnt==='pr'?gp+'첫 달 갚는 돈':gp+'매달 갚는 돈';$('ln_out').textContent=won(ln.first);$('ln_out').classList.remove('neg');$('ln_cap').textContent=(ln.g>0?'처음 '+ln.g+'개월은 이자만 매달 '+won(ln.grace)+' · ':'')+(st.lnt==='bl'?'마지막 달에 원금까지 '+won(ln.last):st.lnt==='pr'?'마지막 달 '+won(ln.last)+'까지 매달 줄어듭니다':'원금과 이자를 합쳐 매달 같은 돈');
+    $('ln_rows').innerHTML=row('총 이자',won(ln.interest))+row('총 갚는 돈',won(ln.total))+row('한 달 이자 부담(평균)',won(ln.interest/N($('ln_n').value)));if(window.n39sch)n39sch();}
+  copies.ln=st.lnt==='bl'?'월 이자: =대출금*연이율/12\n마지막 달: =대출금+월이자\n총 이자: =월이자*개월':(lnG>0?'거치 기간 월 이자: =대출금*연이율/12\n거치 뒤 상환 개월: =개월-거치개월\n':'')+(st.lnt==='pr'?'월 원금: =대출금/'+(lnG>0?'(개월-거치개월)':'개월')+'\n첫 달: =월원금+대출금*연이율/12\n총 이자: ='+(lnG>0?'거치이자합+':'')+'대출금*연이율/12*('+(lnG>0?'개월-거치개월':'개월')+'+1)/2':'월 상환액: =PMT(연이율/12,'+(lnG>0?'개월-거치개월':'개월')+',-대출금)\n총 이자: ='+(lnG>0?'거치이자합+':'')+'월상환액*'+(lnG>0?'(개월-거치개월)':'개월')+'-대출금');/*n39cp*/void (st.lnt==='pr')?'월 원금: =대출금/개월\n첫 달: =월원금+대출금*연이율/12\n총 이자: =대출금*연이율/12*(개월+1)/2':'월 상환액: =PMT(연이율/12,개월,-대출금)\n총 이자: =월상환액*개월-대출금';
   dock();
 }
 /* v0.8 편의 개선: 한 줄 설명·폰 계산기 고르기·결과 복사·결과 막대·입력 편의·주소로 바로 열기 */
@@ -1258,5 +1262,6 @@ function n28inputs(sec){if(!sec)return '';const P=[];
     const sec=el.closest('.calc');if(!sec)return;const L=fields(sec).filter(x=>x.tagName==='INPUT');const i=L.indexOf(el);if(i<0)return;
     e.preventDefault();if(i<L.length-1){const n=L[i+1];n.focus();try{n.select()}catch(_){}}
     else{el.blur();const o=sec.querySelector('.out');if(o)try{o.scrollIntoView({block:'start',behavior:'smooth'})}catch(_){}}})})();
-</script></body>
+</script><style>/* n39 */.n39{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;padding:0 14px}.n39>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:15px;font-weight:600}.n39w{max-height:420px;overflow:auto;margin:0 -14px;padding:0 14px 12px;-webkit-overflow-scrolling:touch}.n39 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.n39 th,.n39 td{padding:6px 4px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}.n39 th{position:sticky;top:0;background:#141c2e;color:#f8fafc;font-weight:600}.n39 p.n39h{display:none;margin:0 0 6px}@media(max-width:440px){.n39 p.n39h{display:block}.n39 table{font-size:13px}.n39 th,.n39 td{padding:6px 3px}}.n39 td:first-child,.n39 th:first-child{text-align:center}.n39 tfoot td{font-weight:700}.n39 p{font-size:14px;opacity:.82;margin:8px 0 0;white-space:normal}</style><script>/* n39 */(function(){try{var d=document.getElementById("ln_schd");if(!d)return;function w(x){return Math.round(x).toLocaleString("ko-KR")}window.n39sch=function(){if(!d.open)return;var N=Calc.num,s=document.querySelector("#ln_t [aria-pressed=true]"),t=s?s.dataset.v:"eq",g=t==="bl"?0:N(document.getElementById("ln_g").value);var R=Calc.loanSchedule(N(document.getElementById("ln_p").value),N(document.getElementById("ln_r").value),N(document.getElementById("ln_n").value),t,g),el=document.getElementById("ln_sch");if(!R){el.innerHTML="";return}var sp=0,si=0,b="";for(var i=0;i<R.length;i++){var x=R[i];sp+=x[2];si+=x[3];b+="<tr><td>"+x[0]+"</td><td>"+w(x[1])+"</td><td>"+w(x[2])+"</td><td>"+w(x[3])+"</td><td>"+w(x[4])+"</td></tr>"}el.innerHTML="<p class=\"n39h\">표를 옆으로 밀면 남은 원금까지 보여요</p><table><thead><tr><th>회차</th><th>갚는 돈</th><th>원금</th><th>이자</th><th>남은 원금</th></tr></thead><tbody>"+b+"</tbody><tfoot><tr><td>합계</td><td>"+w(sp+si)+"</td><td>"+w(sp)+"</td><td>"+w(si)+"</td><td></td></tr></tfoot></table><p>칸마다 원 단위로 반올림해 보여 줘서 줄을 더하면 합계와 몇 원 다를 수 있습니다. 은행은 일 단위 이자·회차별 끝수 처리가 달라 실제 상환 스케줄과 조금 다를 수 있습니다(참고용).</p>"};d.addEventListener("toggle",window.n39sch);document.addEventListener("input",function(){setTimeout(window.n39sch,0)});document.addEventListener("click",function(){setTimeout(window.n39sch,0)})}catch(e){}})();</script>
+</body>
 </html>
