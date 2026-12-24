@@ -6,7 +6,7 @@ const G=['overseas-purchasing-agent-vat','where-to-check-market-fees','margin-ex
 const rd=p=>fs.readFileSync(path.join(root,p),'utf8');const txt=s=>s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/g,'x');
 const sm=rd('sitemap.xml');
 for(const g of G){const h=rd(`guide/${g}/index.html`);const a=h.indexOf('<h1>'),b=h.indexOf('<h2>바로 계산하기</h2>');const n=txt(h.slice(a,b>0?b:h.length)).replace(/\s/g,'').length;ok(n>=1500,g+' 본문 '+n+'자');console.log(g,n);
- ok(h.includes('"dateModified":"2026-12-23"'),g+' dateModified');ok(new RegExp(`guide/${g}/</loc><lastmod>2026-12-23`).test(sm),g+' sitemap');
+ ok(h.includes('"dateModified":"2026-12-23"'),g+' dateModified');{const m=sm.match(new RegExp(`guide/${g}/</loc><lastmod>([0-9-]+)<`));ok(m&&m[1]>='2026-12-23',g+' sitemap');} // n38: 이후 본문 변경일로 올라갈 수 있음
  for(const [,u] of h.matchAll(/href="(\/(?:calc|guide)\/[^"#?]*)"/g))ok(fs.existsSync(path.join(root,u,'index.html')),g+' 깨진 링크 '+u);
  ok(!/이원우/.test(h),g+' 대표 이름');const hs=[...h.matchAll(/<h2>([^<]*)<\/h2>/g)].map(m=>m[1]);ok(new Set(hs).size===hs.length,g+' 같은 소제목 두 번');}
 const ov=rd('guide/overseas-purchasing-agent-vat/index.html');ok(ov.includes('4,800만 원 미만이라 납부 면제')&&ov.includes('<b>0원</b>'),'면제 줄');

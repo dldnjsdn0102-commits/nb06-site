@@ -29,7 +29,7 @@ const B=process.argv[2]||'http://localhost:8765';
   ok(before===after,'same result '+before+' | '+after);
   if(seg){const p=await fr2.evaluate(([id,v])=>[...document.getElementById(id).children].find(x=>x.dataset.v===v).getAttribute('aria-pressed'),seg);ok(p==='true','seg restored')}
   const ov=await pg2.evaluate(()=>document.documentElement.scrollWidth>innerWidth);ok(!ov,'overflow');
-  if(w===390&&path==='/calc/margin/'){await fr2.locator('#'+sec+' button.copy').first().scrollIntoViewIfNeeded();await pg2.screenshot({path:'s1-390.png'})}
+  if(w===390&&path==='/calc/margin/'){await fr2.locator('#'+sec+' button.copy').first().scrollIntoViewIfNeeded();await pg2.screenshot({path:(process.env.SHOT||'/tmp')+'/s1-390.png'})}
   // 잘못된 v → 오류 없이 기본
   const pg3=await ctx.newPage();pg3.on('pageerror',e=>errs.push(String(e)));await pg3.goto(B+path+'?v=%%%bad');await pg3.waitForTimeout(500);
   ok(errs.length===0,'pageerror '+errs.join('|'));await ctx.close();
