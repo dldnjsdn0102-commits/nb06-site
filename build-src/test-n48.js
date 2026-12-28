@@ -38,6 +38,7 @@ function ref(due,k){const [y,m,d]=due.split('-').map(Number);const s=new Date(Da
  await setv(fr,'lp_d','2027-06-30');await setv(fr,'lp_f','2027-07-31');
  const cp=await fr.evaluate(()=>{const v=document.getElementById('lp_rows').innerText;return v});t(/7-31|07-31/.test(cp)||cp.includes('2027-07-31'),'화면 마지막 날 7/31: '+cp.replace(/\s+/g,' '));
  const html=fs.readFileSync(path.join(root,'app/index.html'),'utf8');t(html.includes('감면 1개월 마감: =IF(DAY(EDATE(기한+1,1))<DAY(기한+1),EDATE(기한+1,1),EDATE(기한+1,1)-1)')&&!html.includes('신고일<=EDATE(기한,1)'),'엑셀 식');
+ t(html.includes('종합소득세 5월 31일(성실신고확인대상자 6월 30일)'),'n50 칸 안내 6/30');
  t(fs.readFileSync(path.join(root,'calc/late-filing-penalty/index.html'),'utf8').includes('7월 1일부터 세어 한 달이 7월 31일에 끝납니다'),'본문 한 줄');
  await ctx.close();
  for(const w of [390,1280]){const o=await open(b,'http://localhost:8858/calc/late-filing-penalty/',w,errs);await o.pg.screenshot({path:'/tmp/claude-0/-home-claude/5e310a3a-e49c-596f-b96e-765456a8d5f0/scratchpad/n48-'+w+'.png',fullPage:false});await o.ctx.close()}
