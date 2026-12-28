@@ -1085,7 +1085,7 @@ function run(){
   $('w3_out').textContent=won(w3.tax);
   $('w3_cap').textContent=st.w3m==='net'?'세전 '+won(w3.gross)+'으로 계약하면 '+won(w3.net)+'이 들어갑니다':'받는 사람 통장에 '+won(w3.net)+' 입금';
   $('w3_rows').innerHTML=row('세전 금액',won(w3.gross))+row('소득세 ('+st.w3r+'%)',won(w3.it))+row('지방소득세 (소득세의 10%)',won(w3.lt))+row('실제 지급액',won(w3.net));
-  copies.w3='소득세: =ROUNDDOWN(세전금액*'+st.w3r+'%,0)\n지방소득세: =ROUNDDOWN(소득세*10%,0)\n실지급액: =세전금액-소득세-지방소득세\n실지급액→세전(근사): =ROUND(실지급액/(1-'+(+st.w3r*1.1)+'%),0)';
+  copies.w3='소득세: =ROUNDDOWN(세전금액*'+st.w3r+'%,0)\n지방소득세: =ROUNDDOWN(소득세*10%,0)\n실지급액: =세전금액-소득세-지방소득세\n실지급액→세전(근사): =ROUND(실지급액/(1-'+(Math.round(st.w3r*11)/10)+'%),0)';
   /*o1*/{const real=st.otk==='real';$('ot_e').hidden=!real;$('ot_el').style.display=real?'':'none';
   const ot=Calc.oth(N($('ot_a').value),st.otk,st.otm,N($('ot_e').value));
   $('ot_out').textContent=won(ot.tax);
@@ -1116,7 +1116,7 @@ function run(){
   if(sv===null){$('sv_out').textContent='계산 불가';$('sv_out').classList.add('neg');$('sv_cap').textContent='퇴직일을 입사일보다 뒤로 넣어 주세요';$('sv_rows').innerHTML=''}
   else{$('sv_out').textContent=won(sv.pay);$('sv_out').classList.toggle('neg',!sv.ok);$('sv_cap').textContent=sv.ok?'재직 '+sv.days.toLocaleString('ko-KR')+'일 · '+(sv.byOrd?'평균임금이 통상임금보다 적어 1일 통상임금 '+won(sv.use)+'으로 계산':'1일 평균임금 '+won(sv.avg)):'재직 1년 미만이라 법정 퇴직금 대상이 아닙니다(아래 금액은 참고)';
     $('sv_rows').innerHTML=row('재직일수',sv.days.toLocaleString('ko-KR')+'일')+row('평균임금 산정 기간',sv.p3+'일')+row('1일 평균임금',won(sv.avg))+(sv.byOrd?row('적용한 1일 임금 (통상임금)',won(sv.use)):'')+row(sv.byOrd?'30일분 (통상임금 기준)':'30일분 평균임금',won(sv.use*30));}
-  copies.sv='재직일수: =퇴직일-입사일\n1일 평균임금: =(3개월임금+상여금*3/12+연차수당*3/12)/(퇴직일-EDATE(퇴직일,-3))\n적용 1일 임금: =MAX(1일평균임금,1일통상임금)\n퇴직금: =ROUNDDOWN(적용1일임금*30*재직일수/365,0)';
+  copies.sv='재직일수: =퇴직일-입사일\n산정 시작일: =IF(DAY(EDATE(퇴직일,-3))<DAY(퇴직일),EDATE(퇴직일,-3)+1,EDATE(퇴직일,-3))   ← 3개월 전 같은 날이 없으면 다음 달 1일\n1일 평균임금: =(3개월임금+상여금*3/12+연차수당*3/12)/(퇴직일-산정시작일)\n적용 1일 임금: =MAX(1일평균임금,1일통상임금)\n퇴직금: =ROUNDDOWN(적용1일임금*30*재직일수/365,0)';
   const lv=Calc.leave($('lv_s').value,$('lv_e').value,N($('lv_d').value),N($('lv_u').value));
   if(lv===null){$('lv_out').textContent='계산 불가';$('lv_out').classList.add('neg');$('lv_cap').textContent='기준일을 입사일 이후로 넣어 주세요';$('lv_rows').innerHTML=''}
   else{$('lv_out').textContent=lv.days+'일';$('lv_out').classList.remove('neg');$('lv_cap').textContent=lv.kind==='month'?'입사 1년 미만 — 1개월 개근마다 1일씩(지금까지 '+lv.months+'개월)':'근속 '+lv.years+'년 기준(1년간 80% 이상 출근 시)';
