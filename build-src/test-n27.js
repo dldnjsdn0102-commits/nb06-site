@@ -8,7 +8,7 @@ t(/<title>연장·야간·휴일수당 계산기/.test(page)&&page.includes('rel
 t(page.includes('easylaw.go.kr')&&page.includes('확인일 2026-12-24')&&/참고용/.test(page)&&page.includes('제56조'),'출처·확인일·참고용');
 t(!/일용|daily-worker/.test(page),'틀 흔적 없음');
 t(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').includes('/calc/overtime-pay/'),'sitemap');
-const home=fs.readFileSync(path.join(root,'index.html'),'utf8');t(home.includes('href="/calc/overtime-pay/"')&&home.includes('계산기 33개'),'홈 카드·개수');
+const home=fs.readFileSync(path.join(root,'index.html'),'utf8');t(home.includes('href="/calc/overtime-pay/"')&&home.includes('계산기 34개'),'홈 카드·개수');
 t(fs.readFileSync(path.join(root,'sources/index.html'),'utf8').includes('연장·야간·휴일근로 가산'),'기준·출처 줄');
 t(fs.readFileSync(path.join(root,'calc/wage/index.html'),'utf8').includes('href="/calc/overtime-pay/"'),'시급 계산기에서 연결');
 const sv=fr=>fr.evaluate(()=>({out:document.getElementById('ov_out').textContent,cap:document.getElementById('ov_cap').textContent,rows:document.getElementById('ov_rows').innerText.replace(/\s+/g,' ')}));

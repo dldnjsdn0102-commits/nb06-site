@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://delocalc.com/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://delocalc.com/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://delocalc.com/guide/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://delocalc.com/about/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://delocalc.com/contact/</loc><lastmod>2026-12-23</lastmod></url>
@@ -17,7 +17,7 @@
 <url><loc>https://delocalc.com/calc/return-rate/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://delocalc.com/calc/sales-target/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://delocalc.com/calc/bundle-cost/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://delocalc.com/calc/simplified-vat/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://delocalc.com/calc/simplified-vat/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://delocalc.com/calc/card-fee/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://delocalc.com/calc/reorder/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://delocalc.com/calc/wage/</loc><lastmod>2026-12-28</lastmod></url>
@@ -26,7 +26,7 @@
 <url><loc>https://delocalc.com/calc/inventory-turnover/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://delocalc.com/calc/target-price/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://delocalc.com/calc/market-compare/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://delocalc.com/calc/vat-payable/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://delocalc.com/calc/vat-payable/</loc><lastmod>2026-12-28</lastmod></url><url><loc>https://delocalc.com/calc/late-filing-penalty/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://delocalc.com/calc/import-cost/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://delocalc.com/calc/volume-weight/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://delocalc.com/calc/unit-price/</loc><lastmod>2026-12-24</lastmod></url>
@@ -93,7 +93,7 @@
 <url><loc>https://delocalc.com/guide/volume-weight-calculation/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://delocalc.com/guide/weekly-holiday-pay/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://delocalc.com/guide/where-to-check-market-fees/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://delocalc.com/guide/which-calculator/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://delocalc.com/guide/which-calculator/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://delocalc.com/guide/why-subtract-vat-in-margin/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://delocalc.com/guide/withholding-3-3-calculation/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://delocalc.com/apps/</loc><lastmod>2026-12-23</lastmod></url>
