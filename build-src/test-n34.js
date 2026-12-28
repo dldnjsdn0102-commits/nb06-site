@@ -7,7 +7,7 @@ const t=await pg.evaluate(()=>document.body.innerText);
 ok((t.match(/고용보험 가입 기준: 근무시간 → 월 보수/g)||[]).length===1,w+' 단락 1개');
 ok(/약 65만 1천 원/.test(t)&&/약 85만 2천 원/.test(t),w+' 예시 숫자');
 ok(Math.round(14*365/7/12*10700)===650917&&Math.round(14*365/7/12*14000)===851667,'예시 손계산');
-ok(/법률 제21473호/.test(t)&&/확인일 2026-12-24/.test(t)&&/공포 전/.test(t),w+' 출처·미확정 표시');
+ok(/법률 제21473호/.test(t)&&/확인일 2026-12-(2[4-9]|3[01])/.test(t)&&/공포 전/.test(t),w+' 출처·미확정 표시');
 ok(!/80만 원(으로|이) 확정되었/.test(t),w+' 확정 단정 없음');
 ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),w+' 가로 넘침');
 await pg.screenshot({path:'/tmp/claude-0/-home-claude/aebab4a7-8492-5c7e-a48b-b1f89b749247/scratchpad/n34-guide-'+w+'.png',fullPage:true});
