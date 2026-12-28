@@ -211,7 +211,7 @@ body{word-break:keep-all;overflow-wrap:break-word}/*n2*/.m4x{margin-top:14px;dis
 <label for="m_p">판매가<span class="hint">고객이 결제하는 금액(부가세 포함)</span></label><input id="m_p" inputmode="numeric" value="29,900">
 <label for="m_c">매입 원가<span class="hint">상품 1개 매입가(부가세 포함)</span></label><input id="m_c" inputmode="numeric" value="12,000">
 <label for="m_s">판매자 부담 배송비·포장비</label><input id="m_s" inputmode="numeric" value="3,000">
-<label for="m_f">플랫폼 수수료율 합계 (%)<span class="hint">판매·결제 수수료를 직접 입력(부가세 포함 요율)</span></label><input id="m_f" inputmode="decimal" value="6">
+<label for="m_f">플랫폼 수수료율 합계 (%)<span class="hint">판매·결제 수수료를 직접 입력(부가세 포함 요율) — 기본 6%는 예시</span></label><input id="m_f" inputmode="decimal" value="6">
 <!-- m3-mf --><div class="m3"><label for="m_mk">수수료율 불러오기<span class="hint">고르면 위 칸을 공식 요율(부가세 포함 환산)로 채웁니다</span></label><select id="m_mk"><option value="">직접 입력</option><option value="ss">스마트스토어 (공식 요율)</option><option value="toss">토스쇼핑 (판매 수수료 공식)</option></select><div id="m_tsbox" hidden><label for="m_tsp">결제 수수료율 (%) · VAT 별도<span class="hint">영중소 등급·토스페이 청약에 따라 달라요 — 판매자센터 정산 화면의 내 요율</span></label><input id="m_tsp" inputmode="decimal" value="0"><p class="m3n" id="m_tsn"></p></div><div id="m_ssbox" hidden><label for="m_ssg">연 매출 등급<span class="hint">네이버페이 주문관리 수수료</span></label><select id="m_ssg"><option value="y">영세 (연 매출 3억 원 이하) 1.77%</option><option value="m1">중소1 (3억~5억 원) 2.33%</option><option value="m2">중소2 (5억~10억 원) 2.48%</option><option value="m3">중소3 (10억~30억 원) 2.73%</option><option value="g">일반 (30억 원 이상) 3.3%</option></select><label for="m_ssi">스토어 종류·유입 경로<span class="hint">네이버쇼핑 판매수수료 · 마케팅 링크 = 판매자가 만든 마케팅 링크로 들어온 주문</span></label><select id="m_ssi"><option value="ss">스마트 · 네이버 유입 2.73%</option><option value="ssm">스마트 · 마케팅 링크 0.91%</option><option value="bs">브랜드 · 네이버 유입 3.64%</option><option value="bsm">브랜드 · 마케팅 링크 1.82%</option></select><p class="m3n" id="m_ssn"></p></div></div>
 <label>과세 유형<span class="hint">일반과세자는 납부할 부가세를 빼고 계산</span></label>
 <div class="seg" id="m_tax"><button aria-pressed="true" data-v="gen">일반과세자</button><button aria-pressed="false" data-v="none">부가세 미반영</button></div>
@@ -221,6 +221,7 @@ body{word-break:keep-all;overflow-wrap:break-word}/*n2*/.m4x{margin-top:14px;dis
 <div class="cap">1개 팔면 남는 돈</div>
 <div class="big" id="m_out">0원</div>
 <div class="cap" id="m_rate">마진율 0%</div>
+<div class="cap exw" id="m_exw" hidden></div>
 <div class="say" id="m_say"></div>
 <div class="bar" id="m_bar"></div>
 <div class="leg"><span style="--c:#64748b">원가</span><span style="--c:#94a3b8">배송비</span><span style="--c:#cbd5e1">수수료</span><span style="--c:#475569">부가세</span><span style="--c:#d4af37">이익</span></div>
@@ -907,7 +908,7 @@ function run(){
   const p=N($('m_p').value),c=N($('m_c').value),s=N($('m_s').value),f=N($('m_f').value),t=N($('m_t').value),gen=st.tax==='gen';
   const r=Calc.margin(p,c,s,f,gen);
   $('m_out').textContent=won(r.profit);$('m_out').classList.toggle('neg',r.profit<0);
-  $('m_rate').textContent='마진율 '+pct(r.rate)+(gen?' (부가세 제외 매출 기준)':'');
+  $('m_rate').textContent='마진율 '+pct(r.rate)+(gen?' (부가세 제외 매출 기준)':'');/*n44*/try{const w=$('m_exw'),mk=$('m_mk');if(w){if(f===6&&(!mk||!mk.value)){w.textContent='⚠ 수수료율 6%는 예시값입니다 — 마켓 요율을 불러오거나 판매자센터의 내 요율로 바꿔야 정확합니다';w.hidden=false}else{w.hidden=true;w.textContent=''}}}catch(e){}
   {const say=$('m_say');if(say){if(!(p>0)){say.textContent=''}else if(r.profit<0){const be=Calc.price(c,s,f,0);say.textContent='1개 팔 때마다 '+won(-r.profit)+' 손해예요. '+(be===null?'수수료율을 먼저 낮춰야 합니다.':'판매가를 '+won(be)+' 이상으로 올려야 손해가 없어요.')}
     else{const r2=Calc.margin(p,c,s,f+1,gen);const d=r.profit-r2.profit;say.textContent='10개 팔면 '+won(r.profit*10)+' 남아요. 수수료가 1%p 오르면 1개당 '+won(d)+'씩 줄어요.'}}}
   const parts=[[c,'#64748b'],[s,'#94a3b8'],[r.fee,'#cbd5e1'],[r.vat,'#475569'],[Math.max(r.profit,0),'#d4af37']];
