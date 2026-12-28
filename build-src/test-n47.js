@@ -34,7 +34,7 @@ const setv=async(fr,id,v)=>{await fr.fill('#'+id,v);await fr.dispatchEvent('#'+i
  await setv(fr,'lp_f','2027-06-10');await setv(fr,'lp_d','2027-05-31');await setv(fr,'lp_t','50만');await setv(fr,'lp_r','10억');s=await sv(fr);t(s.out==='51,100원','부가세면 수입금액 무시 '+s.out);
  await fr.click('#lp_k [data-v="inc"]');await pg.waitForTimeout(100);s=await sv(fr);t(s.out==='351,100원'&&/수입금액 0.07%/.test(s.rows),'종소세 수입금액 '+JSON.stringify(s));
  const link=await fr.evaluate(()=>s1link());const o2=await open(b,link.replace('https://delocalc.com','http://localhost:8857'),390,errs);const s2=await sv(o2.fr);t(s2.out===s.out&&s2.rows===s.rows&&s2.cap===s.cap,'공유 복원 '+JSON.stringify(s2));await o2.ctx.close();
- const cp=rd('app/index.html');t(/EDATE\(기한,1\)/.test(cp)&&cp.includes("수입금액*0.0007"),'엑셀 수식');
+ const cp=rd('app/index.html');t(/EDATE\(기한\+1,1\)/ /*n48: 민법 기간 계산 식으로 바뀜*/.test(cp)&&cp.includes("수입금액*0.0007"),'엑셀 수식');
  await ctx.close();
  for(const w of [390,1280]){const o=await open(b,'http://localhost:8857/calc/late-filing-penalty/',w,errs);const ov=await o.pg.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);t(ov<=0,`넘침 ${w} ${ov}`);
   const ov2=await o.fr.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);t(ov2<=0,`계산기 넘침 ${w} ${ov2}`);
