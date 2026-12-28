@@ -7,9 +7,9 @@ const rd=p=>fs.readFileSync(path.join(root,p),'utf8');const pg=rd('updates/index
 t(/<title>고친 기록 \| 셀러 계산기<\/title>/.test(pg)&&pg.includes('<link rel="canonical" href="https://delocalc.com/updates/">')&&(pg.match(/<h1>/g)||[]).length===1,'머리·h1');
 t(pg.includes('ADSENSE: 7주 차')&&pg.includes('/v.js'),'광고 자리 주석·방문 집계');
 for(const [,j] of pg.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){let o=null;try{o=JSON.parse(j)}catch(e){}t(o&&JSON.stringify(o).includes('고친 기록'),'JSON-LD')}
-const ent=[...pg.matchAll(/<div class="src"><b>(\d{4}-\d{2}-\d{2}) · <a href="([^"]+)">/g)];t(ent.length===16,'16건 '+ent.length);
+const ent=[...pg.matchAll(/<div class="src"><b>(\d{4}-\d{2}-\d{2}) · <a href="([^"]+)">/g)];t(ent.length===17,'17건 '+ent.length);
 for(const [,d,u] of ent)t(fs.existsSync(path.join(root,u,'index.html')),'링크 '+u);
-t(ent.map(x=>x[1]).join()===ent.map(x=>x[1]).sort().reverse().join(),'최근 순');t((pg.match(/근거: /g)||[]).length===16,'근거 16');
+t(ent.map(x=>x[1]).join()===ent.map(x=>x[1]).sort().reverse().join(),'최근 순');t((pg.match(/근거: /g)||[]).length===17,'근거 17');
 t(pg.includes('7월 31일까지')&&pg.includes('91일'),'핵심 숫자');
 t(rd('about/index.html').includes('<a href="/updates/">고친 기록</a>에 남깁니다')&&!rd('about/index.html').includes('해설에 남깁니다'),'소개 연결');
 t(rd('sources/index.html').includes('href="/updates/"'),'출처 연결');t(rd('sitemap.xml').includes('<loc>https://delocalc.com/updates/</loc>'),'sitemap');

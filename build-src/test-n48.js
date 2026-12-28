@@ -27,7 +27,7 @@ function ref(due,k){const [y,m,d]=due.split('-').map(Number);const s=new Date(Da
   const r=await fr.evaluate(([d])=>Calc.lpt(1e6,d,d,0,'vat'),[due]);const got=k===1?r.m1:k===3?r.m3:r.m6;t(got===exp,'lpt '+due+'+'+k+' '+got+'≠'+exp)}
  // 6/30 기한 → 7/31 신고는 50%, 8/1은 30%
  const x=await fr.evaluate(()=>[Calc.lpt(3e6,'2027-06-30','2027-07-31',0,'inc'),Calc.lpt(3e6,'2027-06-30','2027-08-01',0,'inc'),Calc.lpt(3e6,'2027-02-28','2027-03-31',0,'vat')]);
- t(x[0].red===0.5&&x[0].days===31&&x[0].total===300000+Math.floor(3e6*31*22/1e5),'6/30→7/31 50% '+JSON.stringify(x[0]));
+ t(x[0].red===0.5&&x[0].days===31&&x[0].total===300000+Math.floor(3e6*30*22/1e5),'6/30→7/31 50% '+JSON.stringify(x[0]));
  t(x[1].red===0.3,'6/30→8/1 30%');t(x[2].red===0.5,'2/28→3/31 50%');
  // 무작위 3,000건: 기한 2026~2029 아무 날 × 늦은 날 1~250일 → 감면율이 기준식과 같은지
  const cases=[];let seed=7;const rnd=n=>{seed=(seed*1103515245+12345)%2147483648;return seed%n};

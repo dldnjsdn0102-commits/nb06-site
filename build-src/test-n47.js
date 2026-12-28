@@ -20,19 +20,19 @@ const setv=async(fr,id,v)=>{await fr.fill('#'+id,v);await fr.dispatchEvent('#'+i
  const c=await fr.evaluate(()=>{const L=Calc.lpt;return {a:L(1e6,'2027-01-25','2027-02-04',0,'vat'),b31:L(1e6,'2027-01-25','2027-02-25',0,'vat'),b32:L(1e6,'2027-01-25','2027-02-26',0,'vat'),c:L(1e6,'2027-01-25','2027-03-06',0,'vat'),d:L(1e6,'2027-01-25','2027-04-25',0,'vat'),e:L(1e6,'2027-01-25','2027-05-05',0,'vat'),f:L(1e6,'2027-01-25','2027-07-25',0,'vat'),g:L(1e6,'2027-01-25','2027-08-25',0,'vat'),
   i:L(3e6,'2027-05-31','2027-06-30',0,'inc'),i2:L(3e6,'2027-05-31','2027-07-01',0,'inc'),r:L(5e5,'2027-05-31','2027-06-10',1e9,'inc'),rv:L(5e5,'2027-05-31','2027-06-10',1e9,'vat'),h:L(5e5,'2027-01-25','2027-08-25',0,'vat'),
   on:L(1e6,'2027-01-25','2027-01-25',0,'vat'),early:L(1e6,'2027-01-25','2027-01-10',0,'vat'),bad:L(1e6,'','2027-01-10',0,'vat'),neg:L(-5,'2027-01-25','2027-02-04',-3,'inc'),z:L(0,'2027-01-25','2027-02-04',0,'vat'),leap:L(1e6,'2028-01-31','2028-02-29',0,'vat'),leap2:L(1e6,'2028-01-31','2028-03-01',0,'vat')}});
- t(c.a.nf===100000&&c.a.lp===2200&&c.a.total===102200&&c.a.pay===1102200&&c.a.days===10&&c.a.later===1540,'예시1 '+JSON.stringify(c.a));
- t(c.b31.total===106820&&c.b31.red===0.5&&c.b32.red===0.3,'1개월 경계(2/25 50%, 2/26 30%)');
- t(c.c.total===148800&&c.d.total===159800&&c.d.red===0.3&&c.e.total===182000&&c.f.total===199820&&c.f.red===0.2&&c.g.total===246640&&c.g.red===0,'표 '+[c.c.total,c.d.total,c.e.total,c.f.total,c.g.total]);
- t(c.i.red===0.5&&c.i.total===319800&&c.i2.red===0.3,'5/31→6/30 한 달(말일 처리)');
- t(c.r.base===700000&&c.r.nf===350000&&c.r.total===351100&&c.r.useRev&&c.rv.base===100000&&!c.rv.useRev,'수입금액 비교(종소세만)');
- t(c.h.days===212&&c.h.total===123320,'예시4');
+ t(c.a.nf===100000&&c.a.lp===1980&&c.a.total===101980&&c.a.pay===1101980&&c.a.ld===9&&c.a.days===10&&c.a.later===1540,'예시1 '+JSON.stringify(c.a));
+ t(c.b31.total===106600&&c.b31.red===0.5&&c.b32.red===0.3,'1개월 경계(2/25 50%, 2/26 30%)');
+ t(c.c.total===148580&&c.d.total===159580&&c.d.red===0.3&&c.e.total===181780&&c.f.total===199600&&c.f.red===0.2&&c.g.total===246420&&c.g.red===0,'표 '+[c.c.total,c.d.total,c.e.total,c.f.total,c.g.total]);
+ t(c.i.red===0.5&&c.i.total===319140&&c.i2.red===0.3,'5/31→6/30 한 달(말일 처리)');
+ t(c.r.base===700000&&c.r.nf===350000&&c.r.total===350990&&c.r.useRev&&c.rv.base===100000&&!c.rv.useRev,'수입금액 비교(종소세만)');
+ t(c.h.days===212&&c.h.total===123210,'예시4');
  t(!c.on.late&&c.on.total===0&&!c.early.late&&c.bad===null,'기한 안·날짜 없음');
  t(c.neg.total===0&&c.z.total===0,'음수·0');
  t(c.leap.red===0.5&&c.leap2.red===0.3,'윤년 1/31→2/29');
- let s=await sv(fr);t(s.out==='102,200원'&&/기한 뒤 10일/.test(s.cap)&&/50% 감면/.test(s.cap)&&/1,540원 더/.test(s.cap)&&/납부지연 \(10일\) 2,200원/.test(s.rows)&&/세금\+가산세 함께 1,102,200원/.test(s.rows)&&/50% 감면 마지막 날 2027-02-25/.test(s.rows),'기본 화면 '+JSON.stringify(s));
+ let s=await sv(fr);t(s.out==='101,980원'&&/기한 뒤 10일/.test(s.cap)&&/50% 감면/.test(s.cap)&&/1,540원 더/.test(s.cap)&&/납부지연 \(9일\) 1,980원/.test(s.rows)&&/세금\+가산세 함께 1,101,980원/.test(s.rows)&&/50% 감면 마지막 날 2027-02-25/.test(s.rows),'기본 화면 '+JSON.stringify(s));
  await setv(fr,'lp_f','2027-01-25');s=await sv(fr);t(s.out==='0원'&&/기한 안/.test(s.cap),'기한 안 화면 '+JSON.stringify(s));
- await setv(fr,'lp_f','2027-06-10');await setv(fr,'lp_d','2027-05-31');await setv(fr,'lp_t','50만');await setv(fr,'lp_r','10억');s=await sv(fr);t(s.out==='51,100원','부가세면 수입금액 무시 '+s.out);
- await fr.click('#lp_k [data-v="inc"]');await pg.waitForTimeout(100);s=await sv(fr);t(s.out==='351,100원'&&/수입금액 0.07%/.test(s.rows),'종소세 수입금액 '+JSON.stringify(s));
+ await setv(fr,'lp_f','2027-06-10');await setv(fr,'lp_d','2027-05-31');await setv(fr,'lp_t','50만');await setv(fr,'lp_r','10억');s=await sv(fr);t(s.out==='50,990원','부가세면 수입금액 무시 '+s.out);
+ await fr.click('#lp_k [data-v="inc"]');await pg.waitForTimeout(100);s=await sv(fr);t(s.out==='350,990원'&&/수입금액 0.07%/.test(s.rows),'종소세 수입금액 '+JSON.stringify(s));
  const link=await fr.evaluate(()=>s1link());const o2=await open(b,link.replace('https://delocalc.com','http://localhost:8857'),390,errs);const s2=await sv(o2.fr);t(s2.out===s.out&&s2.rows===s.rows&&s2.cap===s.cap,'공유 복원 '+JSON.stringify(s2));await o2.ctx.close();
  const cp=rd('app/index.html');t(/EDATE\(기한\+1,1\)/ /*n48: 민법 기간 계산 식으로 바뀜*/.test(cp)&&cp.includes("수입금액*0.0007"),'엑셀 수식');
  await ctx.close();
