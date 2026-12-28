@@ -30,7 +30,7 @@ pre{background:#120a16;border:1px solid var(--line);border-radius:12px;padding:1
 article h2{font-size:21px}article h3{font-size:18px;margin:22px 0 8px}article p{margin:12px 0}
 .info{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:6px 18px 14px;margin:18px 0;box-shadow:var(--sh)}
 .info h2{margin:18px 0 8px}.info ol,.info ul{margin:6px 0}.ex{background:#120a16;border:1px solid var(--line);border-left:4px solid var(--rose);border-radius:0 12px 12px 0;padding:10px 14px;margin:10px 0;box-shadow:0 2px 6px rgba(0,0,0,.45) inset}
-.ex b{color:var(--rose)}.ex p{margin:4px 0}.qa{border-top:1px solid var(--line);padding:10px 0}.qa:first-of-type{border-top:0}.qa b{display:block;font-size:17px;margin-bottom:4px}.qa p{margin:0;color:var(--sub)}
+.ex b{color:var(--rose)}.ex p{margin:4px 0}.qa{border-top:1px solid var(--line);padding:10px 0}.qa:first-of-type{border-top:0}.qa b{display:block;font-size:17px;margin-bottom:4px}.qa p b{display:inline;font-size:inherit;margin:0}.qa p{margin:0;color:var(--sub)}
 .srcline{font-size:15px;color:var(--sub)}.srcline a{word-break:break-all}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* v3 B 'Ledger'(12/12 대표 선택): 밝은 바탕 + 남색 강조 카드 + 금색 포인트 — Stitch 'NB06 셀러 계산기 — 화면' 디자인 시스템 */
