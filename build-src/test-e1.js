@@ -33,7 +33,7 @@ const st=fr=>fr.evaluate(()=>({out:document.getElementById('j_out').textContent,
  await ctx.close();
  // 2027 기본(1/1 이후)
  ctx=await at(b,KST(2027,1,2,9,0),390);({pg,fr}=await open(ctx,'http://localhost:8831/calc/four-insurance/',errs));s=await st(fr);
- t(s.out==='299,840원'&&/사업주 부담 307,340원/.test(s.cap),'2027 기본 '+JSON.stringify(s));await ctx.close();
+ t(s.out==='302,840원'&&/사업주 부담 310,340원/.test(s.cap),'2027 기본 '+JSON.stringify(s));await ctx.close();
  // 폭별 넘침·버튼
  for(const w of [360,390,1280]){ctx=await at(b,KST(2026,12,23,13,0),w);({pg,fr}=await open(ctx,'http://localhost:8831/app/index.html?t=ins',errs));
   const ro=await fr.evaluate(()=>[...document.querySelectorAll('#j_rows *')].filter(e=>e.children.length===0).some(e=>{const r=e.getBoundingClientRect(),o=document.querySelector('#ins .out').getBoundingClientRect();return r.right>o.right-4}));t(!ro,`${w} 결과 줄 오른쪽 넘침`);

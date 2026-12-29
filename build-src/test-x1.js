@@ -10,7 +10,7 @@ const expect={vat:[W(C.vatFromTotal(33000).supply),W(C.vatFromSupply(1234567).va
  roas:[Math.round(C.roas(300000,1200000))+'%',Math.round(C.roas(1000000,3500000))+'%',(Math.round(C.beRoas(35)*10)/10)+'%'],
  'cost-ratio':[W(C.markup(18000,30000,40).price),(Math.round(C.markup(4500,12900,40).markup*10)/10)+'%'],
  'break-even':[C.bep(800000,3200,0,30).be+'개',C.bep(4500000,6500,3000000,26).goal.toLocaleString('ko-KR')+'개',C.bep(4500000,7500,3000000,26).goal.toLocaleString('ko-KR')+'개'],
- 'four-insurance':[W(C.ins(3000000,2026,0.9,1.05).emp),W(C.ins(3000000,2026,0.9,1.05).cost),W(C.ins(3000000,2027,0.9,1.05).emp),W(C.ins(8000000,2027,0.9,1.05).np)],
+ 'four-insurance':[W(C.ins(3000000,2026,0.9,1.05).emp),W(C.ins(3000000,2026,0.9,1.05).cost),W(C.ins(3000000,2027,1.0,1.05).emp),W(C.ins(8000000,2027,0.9,1.05).np)],
  wage:[W(C.wage(10700,40,2027).month),W(C.wage(10320,40,2026).month),W(C.wage(11000,20,2027).month),W(C.wage(11000,20,2027).minMonth),W(C.wage(11000,14,2027).month),W(C.wage(10700,15,2027).month)],
  'severance-pay':[W(C.sev('2024-03-01','2026-12-31',7500000,3000000,400000).pay),C.sev('2024-03-01','2026-12-31',7500000,3000000,400000).days.toLocaleString('ko-KR')+'일',W(C.sev('2025-11-01','2026-12-01',6300000,0,0).pay),W(C.sev('2016-12-01','2026-12-01',9000000,0,0).pay)],
  'income-tax':[W(C.itax(36000000,8000000,0).total),W(C.itax(80000000,20000000,700000).total),W(C.itax(80000000,20000000,700000).due),W(C.itax(100000000,0,0).total)],
