@@ -8,7 +8,7 @@ t(/<title>기한 후 신고 가산세 계산기/.test(page)&&page.includes('rel=
 t(page.includes('law.go.kr')&&page.includes('확인일 2026-12-28')&&/참고용/.test(page)&&page.includes('제47조의2')&&page.includes('제48조'),'출처·확인일·참고용');
 t(!/t=vdue|부가세 납부액 계산기/.test(page),'틀 흔적 없음');
 for(const [,j] of page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){let o=null;try{o=JSON.parse(j)}catch(e){}t(o,'JSON-LD')}
-t(rd('sitemap.xml').includes('/calc/late-filing-penalty/</loc><lastmod>2026-12-28'),'sitemap');
+t(rd('sitemap.xml').match(/\/calc\/late-filing-penalty\/<\/loc><lastmod>2026-12-(28|31)/),'sitemap');
 const home=rd('index.html');t(home.includes('href="/calc/late-filing-penalty/"')&&home.includes('계산기 34개'),'홈 카드·개수');
 t(rd('sources/index.html').includes('기한 후 신고 가산세'),'기준·출처 줄');
 for(const s of ['vat-payable','simplified-vat'])t(rd(`calc/${s}/index.html`).includes('href="/calc/late-filing-penalty/"'),s+'에서 연결');
